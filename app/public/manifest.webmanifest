@@ -1,6 +1,7 @@
 {
-  "name": "慢壘訓練",
-  "short_name": "慢壘訓練",
+  "name": "Platework",
+  "short_name": "Platework",
+  "description": "慢壘體能訓練",
   "lang": "zh-Hant",
   "start_url": "./",
   "scope": "./",

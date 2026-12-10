@@ -1,4 +1,4 @@
-# 慢壘訓練 app
+# Platework（慢壘體能訓練 app）
 
 Vite＋React＋TypeScript，Hash 路由。計畫見 [../docs/plan-app.md](../docs/plan-app.md)。
 
