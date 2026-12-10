@@ -467,14 +467,16 @@ button {
   flex: none;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   background: var(--card-2);
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
+}
+
+.pick-glyph svg,
+.session-letter svg {
+  display: block;
 }
 
 .pick-card[aria-pressed='true'] .pick-glyph {
@@ -489,7 +491,7 @@ button {
 }
 
 .pick-meta {
-  padding-left: 32px;
+  padding-left: 36px;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;

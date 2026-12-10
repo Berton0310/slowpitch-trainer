@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import Dose from '../../components/Dose';
 import ExerciseRow from '../../components/ExerciseRow';
 import More from '../../components/More';
+import ProgramIcon from '../../components/ProgramIcon';
 import type { ScheduleDay, ScheduleGroup } from '../../data/types';
 import { findExercise, glossary, schedule, site, warmup } from '../../lib/content';
 import { head, orderParts, parseDose, parseRest, restInNote } from '../../lib/format';
@@ -81,7 +82,7 @@ export default function TodayPage() {
                     >
                       <span className="pick-card-top">
                         <span className="pick-glyph" aria-hidden="true">
-                          {program.glyph}
+                          <ProgramIcon id={program.id} size={18} />
                         </span>
                         <span className="pick-name">{program.shortName}</span>
                       </span>
@@ -101,7 +102,7 @@ export default function TodayPage() {
         <p className="eyebrow">{day.group === 'sport' ? '慢壘專項課表' : '部位分化課表'}</p>
         <div className="session-head">
           <span className="session-letter" aria-hidden="true">
-            {day.glyph}
+            <ProgramIcon id={day.id} size={28} />
           </span>
           <div>
             <h2 id="session-title">{name}</h2>
