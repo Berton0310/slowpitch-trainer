@@ -1,0 +1,25 @@
+{
+  "id": "db-tricep-ext",
+  "durationMs": 4000,
+  "views": ["side", "angle"],
+  "hasError": false,
+  "phases": [
+    { "t0": 0, "t1": 300, "label": "雙手舉啞鈴過頭", "type": "ready" },
+    { "t0": 300, "t1": 2100, "label": "2 秒慢慢往後放", "type": "move" },
+    { "t0": 2100, "t1": 2600, "label": "底部停一下", "type": "peak" },
+    { "t0": 2600, "t1": 3600, "label": "伸直推回頭頂", "type": "return" },
+    { "t0": 3600, "t1": 4000, "label": "雙手舉啞鈴過頭", "type": "ready" }
+  ],
+  "cues": {
+    "correct": [
+      { "t0": 300, "t1": 2600, "text": "✅ 上臂夾緊耳朵，核心收緊不拱腰" },
+      { "t0": 2600, "t1": 3600, "text": "➜ 用力伸直推起，手肘不鎖死" }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": ["肱三頭肌長頭", "肱三頭肌"],
+    "assist": ["核心肌群", "前鋸肌"],
+    "fault": []
+  }
+}

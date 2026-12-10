@@ -18,5 +18,13 @@
   {
     "id": "shoulder",
     "label": "肩部"
+  },
+  {
+    "id": "back",
+    "label": "背部"
+  },
+  {
+    "id": "arms",
+    "label": "手臂"
   }
 ]

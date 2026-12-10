@@ -1,0 +1,25 @@
+{
+  "id": "hammer-curl",
+  "durationMs": 3800,
+  "views": ["angle", "side"],
+  "hasError": false,
+  "phases": [
+    { "t0": 0, "t1": 300, "label": "起始預備站穩", "type": "ready" },
+    { "t0": 300, "t1": 1100, "label": "彎肘舉起啞鈴", "type": "move" },
+    { "t0": 1100, "t1": 1600, "label": "頂端停一下", "type": "peak" },
+    { "t0": 1600, "t1": 3400, "label": "2 秒慢慢放下", "type": "return" },
+    { "t0": 3400, "t1": 3800, "label": "回到底部微彎", "type": "ready" }
+  ],
+  "cues": {
+    "correct": [
+      { "t0": 300, "t1": 1600, "text": "✅ 上臂不動，手肘貼緊兩側" },
+      { "t0": 1600, "t1": 3400, "text": "➜ 掌心全程相對，慢放不甩動" }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": ["肱肌", "肱橈肌", "肱二頭肌"],
+    "assist": ["前臂屈肌群", "核心肌群"],
+    "fault": []
+  }
+}

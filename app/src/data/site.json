@@ -8,7 +8,9 @@
     "care": "核心・護肩",
     "schedule": "一週課表",
     "chest": "胸部",
-    "shoulder": "肩部"
+    "shoulder": "肩部",
+    "back": "背部",
+    "arms": "手臂"
   },
   "sectionLabels": {
     "effect": "🎯 對慢壘有什麼幫助",

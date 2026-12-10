@@ -1,6 +1,6 @@
 // Types for app/src/data/*.json (extracted from the legacy index.html; see README.md).
 
-export type CategoryId = 'hitting' | 'throwing' | 'care' | 'chest' | 'shoulder';
+export type CategoryId = 'hitting' | 'throwing' | 'care' | 'chest' | 'shoulder' | 'back' | 'arms';
 
 /** categories.json */
 export interface Category {
@@ -11,7 +11,7 @@ export interface Category {
 
 export type WeightLevel = 'beginner' | 'intermediate';
 
-/** exercises.json — one entry per exercise (18). */
+/** exercises.json — one entry per exercise (24). */
 export interface Exercise {
   /** Also the folder name under public/motion/<id>/ */
   id: string;
