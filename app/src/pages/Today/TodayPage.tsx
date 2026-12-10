@@ -82,7 +82,7 @@ export default function TodayPage() {
                     >
                       <span className="pick-card-top">
                         <span className="pick-glyph" aria-hidden="true">
-                          <ProgramIcon id={program.id} size={18} />
+                          <ProgramIcon id={program.id} size={20} />
                         </span>
                         <span className="pick-name">{program.shortName}</span>
                       </span>
@@ -102,7 +102,7 @@ export default function TodayPage() {
         <p className="eyebrow">{day.group === 'sport' ? '慢壘專項課表' : '部位分化課表'}</p>
         <div className="session-head">
           <span className="session-letter" aria-hidden="true">
-            <ProgramIcon id={day.id} size={28} />
+            <ProgramIcon id={day.id} size={30} />
           </span>
           <div>
             <h2 id="session-title">{name}</h2>

@@ -467,8 +467,8 @@ button {
   flex: none;
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 7px;
   background: var(--card-2);
   color: var(--muted);
@@ -491,7 +491,7 @@ button {
 }
 
 .pick-meta {
-  padding-left: 36px;
+  padding-left: 38px;
   color: var(--muted);
   font-size: 13px;
   font-weight: 500;
