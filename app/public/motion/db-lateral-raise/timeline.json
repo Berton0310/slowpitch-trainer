@@ -1,0 +1,66 @@
+{
+  "id": "db-lateral-raise",
+  "durationMs": 4600,
+  "views": [
+    "front",
+    "angle"
+  ],
+  "hasError": false,
+  "phases": [
+    {
+      "t0": 0,
+      "t1": 300,
+      "label": "啞鈴垂在兩側",
+      "type": "ready"
+    },
+    {
+      "t0": 300,
+      "t1": 1300,
+      "label": "往兩邊推開",
+      "type": "move"
+    },
+    {
+      "t0": 1300,
+      "t1": 2300,
+      "label": "肩膀高度停 1 秒",
+      "type": "peak"
+    },
+    {
+      "t0": 2300,
+      "t1": 4300,
+      "label": "花 2 秒放下",
+      "type": "return"
+    },
+    {
+      "t0": 4300,
+      "t1": 4600,
+      "label": "啞鈴垂在兩側",
+      "type": "ready"
+    }
+  ],
+  "cues": {
+    "correct": [
+      {
+        "t0": 300,
+        "t1": 2300,
+        "text": "✅ 手肘比手腕高一點點"
+      },
+      {
+        "t0": 2300,
+        "t1": 4300,
+        "text": "➜ 身體不晃、不甩"
+      }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": [
+      "三角肌中束"
+    ],
+    "assist": [
+      "三角肌前束",
+      "斜方肌上束"
+    ],
+    "fault": []
+  }
+}

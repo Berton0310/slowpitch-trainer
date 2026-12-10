@@ -10,5 +10,13 @@
   {
     "id": "care",
     "label": "核心・護肩"
+  },
+  {
+    "id": "chest",
+    "label": "胸部"
+  },
+  {
+    "id": "shoulder",
+    "label": "肩部"
   }
 ]

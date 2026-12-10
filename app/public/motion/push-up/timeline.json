@@ -1,0 +1,25 @@
+{
+  "id": "push-up",
+  "durationMs": 3600,
+  "views": ["side", "angle"],
+  "hasError": false,
+  "phases": [
+    { "t0": 0, "t1": 300, "label": "手臂撐直預備", "type": "ready" },
+    { "t0": 300, "t1": 2300, "label": "花 2 秒往下", "type": "move" },
+    { "t0": 2300, "t1": 2500, "label": "胸口快碰地", "type": "peak" },
+    { "t0": 2500, "t1": 3300, "label": "用力推開地板", "type": "return" },
+    { "t0": 3300, "t1": 3600, "label": "手臂撐直預備", "type": "ready" }
+  ],
+  "cues": {
+    "correct": [
+      { "t0": 300, "t1": 2500, "text": "✅ 手肘往斜後方收，約 45 度" },
+      { "t0": 2500, "t1": 3300, "text": "➜ 腰不塌、屁股不翹" }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": ["胸大肌", "肱三頭肌", "三角肌前束"],
+    "assist": ["腹直肌", "前鋸肌"],
+    "fault": []
+  }
+}

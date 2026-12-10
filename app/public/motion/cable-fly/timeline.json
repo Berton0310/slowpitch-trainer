@@ -1,0 +1,25 @@
+{
+  "id": "cable-fly",
+  "durationMs": 4600,
+  "views": ["angle", "front"],
+  "hasError": false,
+  "phases": [
+    { "t0": 0, "t1": 300, "label": "手臂打開預備", "type": "ready" },
+    { "t0": 300, "t1": 1300, "label": "畫弧抱到胸前", "type": "move" },
+    { "t0": 1300, "t1": 2300, "label": "胸夾緊停 1 秒", "type": "peak" },
+    { "t0": 2300, "t1": 4300, "label": "花 2 秒放回", "type": "return" },
+    { "t0": 4300, "t1": 4600, "label": "手臂打開預備", "type": "ready" }
+  ],
+  "cues": {
+    "correct": [
+      { "t0": 300, "t1": 2300, "text": "✅ 手肘角度固定，只有手臂畫弧" },
+      { "t0": 2300, "t1": 4300, "text": "➜ 別被繩子拉到肩膀後面" }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": ["胸大肌", "三角肌前束"],
+    "assist": ["腹外斜肌", "前鋸肌"],
+    "fault": []
+  }
+}
