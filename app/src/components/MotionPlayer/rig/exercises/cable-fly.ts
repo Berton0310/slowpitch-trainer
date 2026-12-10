@@ -71,7 +71,7 @@ const between = (t: number, t0: number, t1: number) => t >= t0 && t < t1;
 const cableFly: Rig = {
   durationMs: 4600,
   views: [
-    { id: 'angle', yaw: 24, pitch: 42 },
+    { id: 'angle', yaw: 24, pitch: 22 },
     { id: 'front', yaw: 0, pitch: 20 },
   ],
   correct,
@@ -92,20 +92,19 @@ const cableFly: Rig = {
   },
   marks: ({ t, joints }) => {
     const marks: Mark[] = [];
-    const chest = joints.chest;
-    const front = add(chest, [0.02, 0.18, 0.62]);
-    const side = add(joints.shoulderR, [0.5, 0.16, 0.32]);
+    const front: Vec = [0.52, 0.95, 0.42];
+    const side: Vec = [0.98, 0.95, 0.18];
     if (between(t, 300, 1300)) {
-      marks.push({ kind: 'arrow', from: side, to: front, tone: 'accent', text: '抱向中間' });
+      marks.push({ kind: 'arrow', from: side, to: front, tone: 'accent', text: '抱向中間', dx: 155, dy: -48 });
     }
     if (between(t, 1300, 2300)) {
       marks.push({ kind: 'label', at: joints.head, text: '胸夾緊', tone: 'good', dy: -80 });
     }
     if (between(t, 2300, 4300)) {
-      marks.push({ kind: 'arrow', from: front, to: side, tone: 'pull', text: '慢慢放回' });
+      marks.push({ kind: 'arrow', from: front, to: side, tone: 'pull', text: '慢慢放回', dx: -155, dy: -48 });
     }
     if (between(t, 300, 4300)) {
-      marks.push({ kind: 'label', at: joints.pelvis, text: '身體不轉', tone: 'good', dy: 110 });
+      marks.push({ kind: 'label', at: [0.64, 0.52, 0.12], text: '身體不轉', tone: 'good' });
     }
     return marks;
   },

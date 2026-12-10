@@ -13,7 +13,7 @@ const start: Pose = {
   pelvis: [0, 0.54, 0],
   twist: 0,
   lean: 0,
-  bend: 0.08,
+  bend: 0.1,
   shrug: 0,
   handL: [-0.22, 0.86, 0.56],
   handR: [0.22, 0.86, 0.56],
@@ -67,9 +67,10 @@ const seatedRow: Rig = {
     { center: [0, 0.02, 0.42], size: [0.12, 0.04, 1.24] },
     { center: [0, 0.21, 0.04], size: [0.1, 0.34, 0.12] },
     { center: [0, 0.41, 0.06], size: [0.38, 0.08, 0.46], material: 'pad' },
-    // 胸墊支柱（在雙腿中間）與胸墊（z = 0.28, y = 0.86，不穿過軀幹和頭）
-    { center: [0, 0.39, 0.32], size: [0.07, 0.7, 0.07] },
-    { center: [0, 0.86, 0.28], size: [0.22, 0.28, 0.2], material: 'pad' },
+    // 胸墊支柱（立於坐墊前緣，上方橫臂連到胸墊）與胸墊（後緣 z = 0.10 貼合胸口前表面 z ≈ 0.098–0.106，寬 0.18 不碰雙手）
+    { center: [0, 0.4, 0.31], size: [0.06, 0.72, 0.06] },
+    { center: [0, 0.77, 0.24], size: [0.06, 0.06, 0.18] },
+    { center: [0, 0.86, 0.16], size: [0.18, 0.24, 0.12], material: 'pad' },
     // 踏板（z ≈ 0.55, 上緣 y = 0.14）
     { center: [0, 0.11, 0.58], size: [0.48, 0.06, 0.22] },
     // 前方滑輪塔架、橫桿與雙側滑輪座
@@ -93,22 +94,22 @@ const seatedRow: Rig = {
       tone: 'good',
       dy: -16,
     });
-    const front: Vec = [0.34, 0.96, 0.52];
-    const back: Vec = [0.34, 0.94, 0.14];
+    const front: Vec = [0.74, 0.86, 0.62];
+    const back: Vec = [0.74, 0.86, 0.25];
     if (between(t, 300, 1100)) {
-      marks.push({ kind: 'arrow', from: front, to: back, tone: 'accent', text: '往肋骨拉' });
+      marks.push({ kind: 'arrow', from: front, to: back, tone: 'accent', text: '往肋骨拉', dx: -170, dy: 38 });
     }
     if (between(t, 1100, 1900)) {
       marks.push({
         kind: 'label',
-        at: [0.22, 0.98, -0.18],
+        at: [0.26, 1.11, -0.24],
         text: '夾背停一下',
         tone: 'good',
-        dy: 12,
+        dy: -20,
       });
     }
     if (between(t, 1900, 3500)) {
-      marks.push({ kind: 'arrow', from: back, to: front, tone: 'accent', text: '2 秒放回' });
+      marks.push({ kind: 'arrow', from: back, to: front, tone: 'accent', text: '2 秒放回', dx: 185, dy: 22 });
     }
     return marks;
   },

@@ -41,12 +41,13 @@ const smooth = (k: number) => k * k * (3 - 2 * k);
  */
 function extendPose(side: 'R' | 'L', k: number): Pose {
   const s = side === 'R' ? 1 : -1;
-  // 手臂沿著肩膀畫圓弧往頭頂上方伸直（0° -> 約 82°），維持手臂筆直且離地
+  // 手臂沿著肩膀畫圓弧往頭頂上方伸直（0° -> 約 82°），r 由 0.54 伸展至 0.552（手肘約 160.6°）且離地不碰墊
   const theta = k * 1.4317;
-  const r = lerp(0.54, 0.505, k);
+  const r = lerp(0.54, 0.552, k);
   const handPos: Vec = [s * 0.19, SHOULDER_Y + r * Math.cos(theta), SHOULDER_Z - r * Math.sin(theta)];
 
-  const footPos: Vec = [-s * 0.12, lerp(0.56, 0.2, k), lerp(0.44, 0.85, k)];
+  // 對側腳往前伸直放低（頂點髖到腳踝距離約 0.878，膝蓋約 161.2°，腳踝離地約 18 cm）
+  const footPos: Vec = [-s * 0.12, lerp(0.56, 0.18, k), lerp(0.44, 0.875, k)];
   const toePos: Vec = [0, lerp(0.16, 0.14, k), lerp(0.04, 0.06, k)];
 
   if (side === 'R') {

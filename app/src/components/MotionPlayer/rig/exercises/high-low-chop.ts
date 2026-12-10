@@ -30,7 +30,7 @@ const grip = (x: number, y: number, z: number): Pick<Pose, 'handL' | 'handR'> =>
   handR: [x + 0.03, y, z],
 });
 
-/** 起點：側身站，靠機器那隻腳的腳尖轉開，身體轉向機器、微微往上伸，雙手往斜上方握住把手 */
+/** 起點：側身站，靠機器那隻腳的腳尖轉開，身體轉向機器、雙臂維持長槓桿（手肘 ≥ 139°）往斜上方握住把手 */
 const start: Pose = {
   pelvis: [0.06, 0.88, -0.06],
   twist: 0.6,
@@ -38,31 +38,42 @@ const start: Pose = {
   lean: 0.12,
   bend: 0.05,
   shrug: 0,
-  ...grip(0.08, 0.86, 0.3),
+  ...grip(0.04, 0.81, 0.39),
   footL: [-0.24, 0.08, 0.15],
   ...backFoot(0.9, 0),
 };
 
-/** 斜斬到一半：骨盆已經先轉過去，胸口剛跟上，雙手還在上面 */
+/** 斜斬到一半：骨盆已經先轉過去，胸口剛跟上，雙臂維持長槓桿在身體前方畫弧（手肘約 142°） */
 const hipsFirst = withPose(start, {
   pelvis: [0, 0.84, 0],
   twist: 0.15,
   hipTwist: -0.5,
   lean: 0,
-  bend: 0.3,
-  ...grip(0, 0.55, 0.33),
+  bend: 0.22,
+  ...grip(0, 0.54, 0.505),
   ...backFoot(0.1, 0.07),
 });
 
-/** 拉到底：身體往前下方壓、轉向另一側，雙手在另一側大腿外側，後腳跟抬起 */
+/** 拉到底：身體適度前傾、轉向另一側，雙手在另一側大腿外側（手肘 ≥ 147°），後腳跟抬起 */
 const chopped = withPose(start, {
   pelvis: [-0.1, 0.82, 0.1],
   twist: -0.7,
   hipTwist: -0.7,
-  lean: -0.2,
-  bend: 0.55,
-  ...grip(-0.08, 0.25, 0.36),
+  lean: -0.1,
+  bend: 0.32,
+  ...grip(-0.02, 0.19, 0.44),
   ...backFoot(-0.5, 0.11),
+});
+
+/** 回程中段（2700 ms）：雙手維持伸遠走外弧送回，避免直線穿過胸前變成彎舉（全程手肘 ≥ 130°） */
+const returnMid = withPose(start, {
+  pelvis: [-0.02, 0.85, 0.02],
+  twist: -0.05,
+  hipTwist: -0.2,
+  lean: 0.01,
+  bend: 0.18,
+  ...grip(0.01, 0.52, 0.515),
+  ...backFoot(0.2, 0.055),
 });
 
 const correct: Keyframe[] = [
@@ -71,7 +82,8 @@ const correct: Keyframe[] = [
   { t: 750, pose: hipsFirst, ease: 'linear' },
   { t: 1100, pose: chopped, ease: 'linear' },
   { t: 1700, pose: chopped },
-  { t: 3700, pose: start },
+  { t: 2700, pose: returnMid, ease: 'linear' },
+  { t: 3700, pose: start, ease: 'linear' },
   { t: 4000, pose: start },
 ];
 
@@ -119,10 +131,12 @@ const highLowChop: Rig = {
     if (between(t, 1700, 3700)) {
       marks.push({
         kind: 'arrow',
-        from: [-0.2, 0.8, 0.6],
-        to: [0.45, 1.5, 0.55],
+        from: [-0.12, 1.8, 0.16],
+        to: [0.34, 2.1, 0.16],
         tone: 'accent',
         text: '順繩慢慢送回',
+        dx: -95,
+        dy: -22,
       });
     }
     return marks;

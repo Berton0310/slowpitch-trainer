@@ -107,11 +107,11 @@ const wristForearm: Rig = {
       tone: 'good',
       dashed: true,
     });
-    marks.push({ kind: 'label', at: [0.14, 0.27, 0.85], text: '前臂貼著不動', tone: 'good' });
+    marks.push({ kind: 'label', at: [-0.24, 0.93, 0.55], text: '前臂貼著不動', tone: 'good' });
     if (between(t, 300, 1700)) {
-      marks.push({ kind: 'arrow', from: [0.0, 0.5, 0.8], to: [0.0, 0.9, 0.8], tone: 'accent', text: '手腕往上捲' });
+      marks.push({ kind: 'arrow', from: [-0.3, 0.42, 0.84], to: [-0.3, 0.76, 0.84], tone: 'accent', text: '手腕往上捲', dy: -30 });
     } else if (between(t, 1700, 3700)) {
-      marks.push({ kind: 'arrow', from: [0.0, 0.9, 0.8], to: [0.0, 0.5, 0.8], tone: 'accent', text: '慢慢放下' });
+      marks.push({ kind: 'arrow', from: [-0.3, 0.76, 0.84], to: [-0.3, 0.42, 0.84], tone: 'accent', text: '慢慢放下' });
     }
     return marks;
   },

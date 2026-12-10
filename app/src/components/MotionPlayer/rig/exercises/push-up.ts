@@ -7,16 +7,16 @@ import type { Mark, Rig } from '../types';
 
 const ANKLE_Z = -0.7;
 const ANKLE_Y = 0.1;
-/** 腿伸直的髖到腳踝距離（比最長 0.89 短一點點，膝蓋才不會鎖死抖動） */
-const LEG = 0.875;
-/** 雙手：比肩膀稍寬、在肩膀正下方附近 */
-const HAND_X = 0.24;
-const HAND_Z = 0.6;
+/** 腿伸直的髖到腳踝距離（含 x 差 0.02 後實距 ≈ 0.8887 < 0.8896，膝屈約 6.1°，打直且不抖動） */
+const LEG = 0.8885;
+/** 雙手：比肩膀稍寬、在最低點前臂接近垂直且手肘往斜後方約 43–45° 的支撐點 */
+const HAND_X = 0.36;
+const HAND_Z = 0.49;
 const HAND_Y = 0.03;
 
-/** 身體和地面的夾角：最上面約 20 度（手臂撐直），最下面約 4 度（胸口快碰地） */
-const ANGLE_TOP = 0.36;
-const ANGLE_BOTTOM = 0.075;
+/** 身體和地面的夾角：最上面約 19°（手臂撐直），最下面約 3°（胸口快碰地） */
+const ANGLE_TOP = 0.335;
+const ANGLE_BOTTOM = 0.05;
 
 /** k = 0 最上面、1 最下面 */
 function poseFor(k: number): Pose {
@@ -31,9 +31,9 @@ function poseFor(k: number): Pose {
     shrug: 0,
     handL: [-HAND_X, HAND_Y, HAND_Z],
     handR: [HAND_X, HAND_Y, HAND_Z],
-    // 上半身座標：往外、往腳的方向（-y）、往背的方向（-z，離開地面）
-    elbowPoleL: [-0.75, -0.55, -0.35],
-    elbowPoleR: [0.75, -0.55, -0.35],
+    // 上半身座標：往外、往腳的方向（-y）、往背的方向（-z，世界 +y），讓最低點手肘立在手腕正上方
+    elbowPoleL: [-0.45, -0.45, -0.8],
+    elbowPoleR: [0.45, -0.45, -0.8],
     footL: [-0.12, ANKLE_Y, ANKLE_Z],
     footR: [0.12, ANKLE_Y, ANKLE_Z],
     // 用腳尖撐地
@@ -77,19 +77,19 @@ const pushUp: Rig = {
   correct,
   handSpace: 'world',
   boxes: [
-    // 地墊
-    { center: [0, 0.005, -0.05], size: [0.7, 0.01, 1.8], material: 'pad' },
+    // 地墊（加長加寬以完整涵蓋最低點頭頂 z ≈ 1.00、腳跟 z ≈ -0.76 與雙手 x = ±0.36）
+    { center: [0, 0.005, 0.12], size: [0.88, 0.01, 2.0], material: 'pad' },
   ],
   marks: ({ t, joints }) => {
     const marks: Mark[] = [];
-    // 身體一直線：腳尖到頭頂
+    // 身體一直線：腳尖到頭頂（標籤往骨盆後方偏移，避免與前方推起箭頭重疊）
     const dir: Vec = [joints.head[0] - joints.ankleR[0], joints.head[1] - joints.ankleR[1], joints.head[2] - joints.ankleR[2]];
     marks.push({ kind: 'line', from: add(joints.ankleR, [0.16, 0.05, 0]), to: add(joints.head, add(scale(dir, 0.08), [0.16, 0.05, 0])), tone: 'good', dashed: true });
-    marks.push({ kind: 'label', at: add(joints.pelvis, [0, 0.3, 0]), text: '身體一直線', tone: 'good' });
+    marks.push({ kind: 'label', at: add(joints.pelvis, [-0.12, 0.34, -0.25]), text: '身體一直線', tone: 'good' });
 
-    const at = add(joints.chest, [0.3, 0, 0.12]);
+    const at = add(joints.chest, [-0.28, 0.18, 0.16]);
     if (between(t, 300, 2300)) {
-      marks.push({ kind: 'arrow', from: add(at, [0, 0.22, 0]), to: add(at, [0, -0.02, 0]), tone: 'accent', text: '2 秒往下' });
+      marks.push({ kind: 'arrow', from: add(at, [0, 0.22, 0]), to: add(at, [0, -0.02, 0]), tone: 'accent', text: '2 秒往下', dy: -175 });
     }
     if (between(t, 2500, 3300)) {
       marks.push({ kind: 'arrow', from: add(at, [0, -0.02, 0]), to: add(at, [0, 0.22, 0]), tone: 'accent', text: '推開地板' });

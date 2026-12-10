@@ -12,8 +12,8 @@ type ArmDirs = { u: Vec; f: Vec };
 
 /** 預備：雙手握繩、手臂朝滑輪伸出去（手肘微彎，繩子有張力） */
 const ARM_START: ArmDirs = { u: [0.22, -0.2, 0.9], f: [-0.3, 0.42, 0.86] };
-/** 終點：上臂往外、稍微往後，手肘略低於肩；前臂外旋往上，手在額頭兩側，像 W */
-const ARM_END: ArmDirs = { u: [0.9, -0.12, -0.3], f: [-0.3, 0.88, 0.36] };
+/** 終點：上臂往外、稍微往後，手肘略低於肩；前臂外旋立起，手腕在手肘略後方（handR.z ≈ -0.148 ≤ elbowR.z ≈ -0.113），像 W */
+const ARM_END: ArmDirs = { u: [0.9, -0.12, -0.3], f: [-0.12, 0.99, -0.08] };
 
 const lerp3 = (a: Vec, b: Vec, k: number): Vec => normalize([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]);
 
@@ -121,10 +121,17 @@ const facePull: Rig = {
       marks.push({ kind: 'line', from: joints.shoulderR, to: joints.elbowR, tone: 'good', dashed: true });
       marks.push({ kind: 'line', from: joints.elbowR, to: joints.handR, tone: 'good', dashed: true });
       marks.push({ kind: 'label', at: add(head, [0, 0.3, 0]), text: '兩手像 W', tone: 'good' });
-      marks.push({ kind: 'label', at: joints.neck, text: '肩膀不聳', tone: 'good', dy: 70 });
+      marks.push({ kind: 'label', at: [0.7, 1.34, 0.42], text: '肩膀不聳', tone: 'good' });
     }
     if (between(t, 2300, 4300)) {
-      marks.push({ kind: 'arrow', from: add(head, [0, 0.24, 0.3]), to: add(head, [0, 0.24, 0.85]), tone: 'pull', text: '慢慢送回' });
+      marks.push({
+        kind: 'arrow',
+        from: add(head, [0.16, 0.34, 0.22]),
+        to: add(head, [0.16, 0.34, 0.72]),
+        tone: 'pull',
+        text: '慢慢送回',
+        dy: -24,
+      });
     }
     return marks;
   },
