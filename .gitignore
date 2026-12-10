@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+__pycache__/
+.claude/
+
+# Blender 算圖輸出（約 190 MB），可用 motion-pipeline/blender/render.py 重新產生
+motion-pipeline/blender/out/

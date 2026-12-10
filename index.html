@@ -1,0 +1,4396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慢速壘球｜臺中北區國民運動中心重訓動畫指南</title>
+  <style>
+    :root {
+      --bg: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-alt: #EFF2EC;
+      --border: #DDE3D8;
+      --ink: #18241E;
+      --muted: #4F6358;
+      --turf: #1B5E3F;
+      --turf-soft: #E5F1EA;
+      --clay: #C85A28;
+      --clay-soft: #FBEDE6;
+      --sky: #1E5A8A;
+      --sky-soft: #E4EEF7;
+      --stage-bg: #131E18;
+      --danger: #D93838;
+      --danger-soft: #FDECEC;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .equip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--turf);
+      background: var(--turf-soft);
+      border: 1px solid #C6DFD0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--surface-alt);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(24, 36, 30, 0.08);
+    }
+
+    .tab-btn.active[data-tab="hitting"] {
+      color: var(--turf);
+    }
+
+    .tab-btn.active[data-tab="throwing"] {
+      color: var(--clay);
+    }
+
+    .tab-btn.active[data-tab="schedule"] {
+      color: var(--ink);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Left Stage Card */
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: sticky;
+      top: 14px;
+    }
+
+    .stage-viewport {
+      position: relative;
+      background: var(--stage-bg);
+      width: 100%;
+      aspect-ratio: 720 / 460;
+      overflow: hidden;
+    }
+
+    canvas#bioCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .phase-hud {
+      background: rgba(19, 30, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border-radius: 9px;
+      padding: 8px 12px;
+      min-width: 175px;
+      color: #EAF2EE;
+    }
+
+    .phase-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .phase-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .phase-label.explosive { color: #FBBF24; }
+    .phase-label.control { color: #38BDF8; }
+    .phase-label.peak { color: #34D399; }
+    .phase-label.error { color: #F87171; }
+
+    .phase-pct {
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      color: #A8BDB2;
+    }
+
+    .tempo-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .tempo-fill {
+      height: 100%;
+      width: 0%;
+      background: #34D399;
+      border-radius: 999px;
+      transition: background 0.15s ease;
+    }
+
+    .tempo-fill.error-mode {
+      background: #F87171;
+    }
+
+    .stage-badges {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .cam-badge, .mode-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(19, 30, 24, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #D2E2D9;
+    }
+
+    .mode-badge.is-correct {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+    }
+
+    .mode-badge.is-error {
+      border-color: rgba(248, 113, 113, 0.6);
+      background: rgba(90, 20, 20, 0.85);
+      color: #FCA5A5;
+    }
+
+    /* Controls Bar */
+    .controls-panel {
+      padding: 12px 14px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .ctrl-btn.primary:hover {
+      background: #273930;
+    }
+
+    .ctrl-btn.speed-active {
+      background: var(--turf-soft);
+      border-color: #9CCCB0;
+      color: var(--turf);
+    }
+
+    .form-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+
+    .form-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .form-btn.active-correct {
+      background: var(--turf);
+      color: #FFFFFF;
+    }
+
+    .form-btn.active-error {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .scrubber-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    input[type="range"].scrubber {
+      flex: 1;
+      accent-color: var(--turf);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    /* Right Panel */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .panel-heading h2 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .count-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .exercise-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      max-height: 292px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .ex-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ex-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .ex-item.active.cat-hitting {
+      background: var(--turf-soft);
+      border-color: var(--turf);
+    }
+
+    .ex-item.active.cat-throwing {
+      background: var(--clay-soft);
+      border-color: var(--clay);
+    }
+
+    .ex-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .ex-name {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ex-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .cat-tag {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-tag.hitting {
+      background: #D3EBD9;
+      color: #144A31;
+    }
+
+    .cat-tag.throwing {
+      background: #FADCD0;
+      color: #993C13;
+    }
+
+    /* Coaching Breakdown */
+    .coach-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .coach-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .coach-en {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .coach-block {
+      margin-bottom: 13px;
+    }
+
+    .coach-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .effect-box {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--turf);
+      padding: 8px 11px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.87rem;
+      color: var(--ink);
+    }
+
+    .effect-box.throwing {
+      border-left-color: var(--clay);
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 8px;
+      font-size: 0.86rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.73rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .error-box {
+      background: var(--danger-soft);
+      border: 1px solid #F5C2C2;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      color: #7A1F1F;
+    }
+
+    .error-box strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Weight Selector */
+    .weight-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .level-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 2px;
+    }
+
+    .lvl-btn {
+      border: none;
+      background: transparent;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .lvl-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .rx-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rx-cell {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .rx-k {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .rx-v {
+      font-size: 0.87rem;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weight-advice {
+      background: #F0F5F2;
+      border: 1px solid #CFE0D6;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    /* Schedule View */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .day-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .day-badge.day-a {
+      background: var(--turf-soft);
+      color: var(--turf);
+    }
+
+    .day-badge.day-b {
+      background: var(--clay-soft);
+      color: var(--clay);
+    }
+
+    .day-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .day-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .day-duration {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sched-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sched-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--bg);
+    }
+
+    .sched-row.checked {
+      opacity: 0.68;
+      background: var(--surface-alt);
+    }
+
+    .sched-check-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .sched-check-wrap input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--turf);
+      cursor: pointer;
+    }
+
+    .sched-info-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sched-info-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jump-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .jump-btn:hover {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    .schedule-footer-note {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Care category (core & shoulder) */
+    .tab-btn.active[data-tab="care"] { color: var(--sky); }
+    .ex-item.active.cat-care { background: var(--sky-soft); border-color: var(--sky); }
+    .cat-tag.care { background: #D6E6F3; color: #154A72; }
+    .effect-box.care { border-left-color: var(--sky); }
+    .tab-count { font-variant-numeric: tabular-nums; opacity: 0.75; }
+
+    .setup-box, .alt-box {
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+    .setup-box { background: var(--bg); border: 1px solid var(--border); }
+    .alt-box { background: #FFF7E6; border: 1px solid #F1D9A6; }
+
+    .video-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--surface);
+      background: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+    .video-link:hover { background: var(--turf); }
+    .cue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 6px;
+      min-height: 76px;
+      margin: 10px 0 6px;
+    }
+    .cue {
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.35;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+    .cue-error { background: var(--danger-soft); color: #8A1C1C; border-color: #F5C2C2; }
+    .cue-ok { background: var(--turf-soft); color: #144A31; border-color: #BFDCCB; }
+    .cue-hint { background: #FFF6DB; color: #7A5200; border-color: #F1DDA0; }
+    .cue-top { background: var(--sky-soft); color: var(--sky); border-color: #C5DAEC; }
+    .cue-setup { background: #FBBF24; color: #1F1300; }
+    .cue-muted { color: var(--muted); font-weight: 600; font-size: 0.85rem; padding-left: 2px; }
+    .ghost-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .ghost-legend:empty { display: none; }
+    .lg-note { color: var(--danger); font-weight: 700; }
+    .lg::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    .lg-start::before { background: #7DD3FC; }
+    .lg-end::before { background: #FCD34D; }
+    .lg-path::before { height: 0; border-top: 2px dashed #64748B; border-radius: 0; vertical-align: 3px; }
+    .ctrl-btn.toggle-on { background: var(--turf-soft); border-color: var(--turf); color: var(--turf); }
+    .ctrl-btn.setup-on { background: #FBBF24; border-color: #D69E0B; color: #1F1300; }
+    .video-note { margin-top: 6px; font-size: 0.76rem; color: var(--muted); }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .day-badge.warm { background: #FFF1D6; color: #8A5A00; }
+    .day-badge.rules { background: var(--sky-soft); color: var(--sky); }
+    .warmup-list {
+      margin-top: 6px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+    .warmup-list strong { font-weight: 800; }
+    .warmup-list span { color: var(--muted); }
+    .glossary { margin-top: 6px; font-size: 0.84rem; }
+    .glossary dt { font-weight: 800; color: var(--ink); margin-top: 6px; }
+    .glossary dd { color: var(--muted); margin: 1px 0 0; }
+
+    .reset-checks-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .reset-checks-btn:hover {
+      background: var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .stage-card {
+        position: static;
+      }
+      .schedule-grid, .guide-grid {
+        grid-template-columns: 1fr;
+      }
+      .exercise-list {
+        max-height: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cue-bar { min-height: 128px; }
+      .cue { font-size: 0.88rem; }
+      .app-shell {
+        padding: 12px 12px 28px;
+      }
+      .controls-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-group, .form-toggle {
+        justify-content: center;
+      }
+      .phase-hud {
+        min-width: 145px;
+        padding: 6px 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title">
+          <h1>慢速壘球｜臺中北區國民運動中心重訓動畫指南</h1>
+          <span class="equip-pill">依 3F 體適能中心器材清單設計｜雪橇車・下拉機・啞鈴 2–32kg・繩索機（僅 1 台）</span>
+        </div>
+        <p class="brand-sub">不用藥球。每個動作都有動畫、白話步驟、常見錯誤，以及「器材被佔用時改做什麼」。轉身類的動作在畫面右下角有「從頭頂往下看」的小圖，看得出身體怎麼轉。</p>
+      </div>
+      <nav class="nav-tabs" aria-label="訓練分類檢視">
+        <button class="tab-btn active" data-tab="all">全部動作 <span class="tab-count" data-count="all"></span></button>
+        <button class="tab-btn" data-tab="hitting">打擊力量 <span class="tab-count" data-count="hitting"></span></button>
+        <button class="tab-btn" data-tab="throwing">長傳力量 <span class="tab-count" data-count="throwing"></span></button>
+        <button class="tab-btn" data-tab="care">核心・護肩 <span class="tab-count" data-count="care"></span></button>
+        <button class="tab-btn" data-tab="schedule">一週 2 練課表</button>
+      </nav>
+    </header>
+
+    <!-- Training Workspace -->
+    <main id="workspaceView" class="workspace">
+      <!-- Left: Animation Stage -->
+      <section class="stage-card" aria-label="動作生物力學動畫區">
+        <div class="stage-viewport">
+          <canvas id="bioCanvas" width="720" height="460"></canvas>
+          <div class="hud-top">
+            <div class="phase-hud">
+              <div class="phase-row">
+                <span id="phaseLabel" class="phase-label control">起始準備</span>
+                <span id="phasePct" class="phase-pct">0%</span>
+              </div>
+              <div class="tempo-track">
+                <div id="tempoFill" class="tempo-fill"></div>
+              </div>
+            </div>
+            <div class="stage-badges">
+              <span id="camBadge" class="cam-badge">側面視角</span>
+              <span id="modeBadge" class="mode-badge is-correct">✅ 正確動作示範</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-panel">
+          <div class="controls-row">
+            <div class="btn-group">
+              <button id="playPauseBtn" class="ctrl-btn primary">⏸ 暫停</button>
+              <button id="speedBtn" class="ctrl-btn">1.0x 正常速度</button>
+              <button id="ghostBtn" class="ctrl-btn toggle-on" aria-pressed="true">起點／終點影子</button>
+              <button id="setupBtn" class="ctrl-btn" aria-pressed="false">🔧 器材怎麼調</button>
+            </div>
+            <div class="form-toggle" role="group" aria-label="正確與錯誤動作切換">
+              <button id="correctModeBtn" class="form-btn active-correct">✅ 正確動作</button>
+              <button id="errorModeBtn" class="form-btn">❌ 常見錯誤</button>
+            </div>
+          </div>
+          <div id="cueBar" class="cue-bar" aria-live="polite"></div>
+          <div id="ghostLegend" class="ghost-legend"></div>
+          <div class="scrubber-row">
+            <span class="scrubber-label">逐格檢視</span>
+            <input id="frameScrubber" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="動作進度拉桿" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Selector & Coaching Guide -->
+      <aside class="right-col">
+        <div class="panel-card">
+          <div class="panel-heading">
+            <h2>選擇訓練動作</h2>
+            <span id="listCountNote" class="count-note">顯示 8 個動作</span>
+          </div>
+          <div id="exerciseList" class="exercise-list"></div>
+        </div>
+
+        <div class="panel-card" aria-live="polite">
+          <div class="coach-title-row">
+            <div>
+              <h2 id="coachTitle" class="coach-title">啞鈴深蹲</h2>
+              <div id="coachEn" class="coach-en">Dumbbell Squat</div>
+            </div>
+            <span id="coachCatTag" class="cat-tag hitting">打擊爆發</span>
+          </div>
+
+          <div class="coach-block">
+            <div class="block-label">🎯 對慢壘有什麼幫助</div>
+            <div id="coachEffect" class="effect-box"></div>
+          </div>
+
+          <div class="coach-block">
+            <div class="block-label">🔧 器材怎麼調</div>
+            <div id="coachSetup" class="setup-box"></div>
+          </div>
+
+          <div class="coach-block">
+            <div class="block-label">📐 3 步驟正確做法</div>
+            <ol id="coachSteps" class="steps-list"></ol>
+          </div>
+
+          <div class="coach-block">
+            <div class="block-label">⚠️ 常見錯誤（按動畫下方「❌ 常見錯誤」可看錯誤動作）</div>
+            <div id="coachError" class="error-box"></div>
+          </div>
+
+          <div class="coach-block">
+            <div class="block-label">🔄 器材被佔用或沒有時，改做這個</div>
+            <div id="coachAlt" class="alt-box"></div>
+          </div>
+
+          <div class="coach-block">
+            <a id="coachVideo" class="video-link" href="#" target="_blank" rel="noopener">▶ 看真人示範影片（YouTube 搜尋結果）</a>
+            <div class="video-note">動畫是簡化的示意圖，第一次做之前建議看一次真人影片，或請現場教練看一下姿勢。</div>
+          </div>
+
+          <div class="coach-block">
+            <div class="weight-header">
+              <div class="block-label" style="margin-bottom:0;">🏋️ 重量與組數設定</div>
+              <div class="level-switch" role="group" aria-label="重訓經驗切換">
+                <button class="lvl-btn active" data-level="beginner">健身新手</button>
+                <button class="lvl-btn" data-level="intermediate">有重訓經驗</button>
+              </div>
+            </div>
+            <div id="rxGrid" class="rx-grid"></div>
+            <div id="weightAdvice" class="weight-advice"></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Schedule View -->
+    <section id="scheduleView" class="hidden" aria-label="一週兩練課表">
+      <div class="guide-grid">
+        <div class="guide-card">
+          <span class="day-badge warm">每次都先做｜熱身 8 分鐘</span>
+          <ol id="warmupList" class="warmup-list"></ol>
+        </div>
+        <div class="guide-card">
+          <span class="day-badge rules">新手先看｜課表用語與加重規則</span>
+          <dl class="glossary">
+            <dt>3 組 × 8 下</dt><dd>連續做 8 下算 1 組，休息後再做，總共 3 組。</dd>
+            <dt>每邊／每腳</dt><dd>左右兩邊各做一次這個次數。</dd>
+            <dt>「最多能做 10 下的重量」</dt><dd>試做看看：做到第 10 下剛好做不動，就是這個重量。課表只做 8 下，是故意留 2 下力氣，動作才會標準。</dd>
+            <dt>插銷、片</dt><dd>機器上那疊鐵片，插銷插得越下面越重。每台機器的標示不一樣（公斤、磅或只有編號），一律從最輕的開始試。</dd>
+            <dt>什麼時候加重</dt><dd>同一個動作連續兩次訓練，每組都做得完、動作也標準，下次就加一點：啞鈴加 1–2 kg，機器往下加一片。</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+      <div class="schedule-footer-note">
+        <div>
+          <strong>📌 排程與場館提醒：</strong>
+          排在不打球的日子（例如週末打球，就週二練 Day A、週四練 Day B）。熱身加訓練約 <strong>50 分鐘</strong>，可以在單次入場 <strong>60 分鐘</strong>內做完；進場記得帶<strong>毛巾</strong>。<br />
+          <span style="display:inline-block;margin-top:4px;"><strong>🔄 只有 1 台繩索機：</strong>課表已把繩索機動作排在一起連續做完。機器有人用時，先跳去做其他動作再回來；每個動作頁面都有「器材被佔用時改做這個」。</span><br />
+          <span style="display:inline-block;margin-top:4px;"><strong>⚾ 重訓之外：</strong>重訓是輔助，球要打得遠，還是要搭配揮棒練習（打擊場、T 座、輕重球棒交替揮）；傳得遠則要搭配遠距離傳接球，距離每週慢慢拉長。</span>
+        </div>
+        <button id="resetChecksBtn" class="reset-checks-btn">重設本週勾選紀錄</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. EXERCISE DATA (12 exercises, matched to the Taichung North Sports Center equipment list)
+      // ============================================================
+      const EXERCISES = [
+        // ---------------- 打擊力量 ----------------
+        {
+          id: 'sled-push',
+          name: '雪橇車推',
+          en: 'Sled Push',
+          category: 'hitting',
+          categoryLabel: '打擊力量',
+          equipment: '健身雪橇車',
+          camera: '側面視角',
+          cycleMs: 2400,
+          effect: '打擊跨步和跑壘，都靠「腳往後蹬地」把身體往前送。推雪橇幾乎沒有技術門檻、也不會壓到脊椎，是新手練下肢爆發最安全的選擇。',
+          setup: '先空車或放 1–2 片小槓片試推。確認前方 15–20 公尺沒有人，雙手握住雪橇的直立把手。',
+          steps: [
+            '身體往前傾約 45 度，從頭到後腳跟像一條斜線，雙手撐住把手。',
+            '用前腳掌用力往後蹬地，像衝刺一樣一步一步把雪橇推出去，每一步都蹬到底。',
+            '推完 15–20 公尺就停，走回起點休息。全程背保持平直，不要低頭駝背。'
+          ],
+          errorTitle: '常見錯誤：身體站太直 ＋ 只用手推',
+          errorDetail: '身體站直時，腳往後蹬不到力，只能用手把雪橇往前頂。腿練不到，手肘和下背反而很累。',
+          rx: {
+            rm: '推得動、但起步要用力的重量。推到後面明顯變慢，就是太重了',
+            setsReps: '4 趟 × 15–20 公尺',
+            rest: '每趟之間休息 90 秒–2 分鐘',
+            tempo: '每一步都用力蹬，越快越好'
+          },
+          weights: {
+            beginner: '建議起手：空車或加 1–2 片小槓片。能用小跑步的速度推完全程，就是對的重量。',
+            intermediate: '建議強度：一次加一片，加到還能維持「快走以上」的速度為止。重到只能慢慢挪，就練錯方向了。'
+          },
+          alt: '雪橇車被佔用：改做「啞鈴深蹲」，或用館內的「大腿推蹬機」、「掛片式 45 度斜蹬機」，每組 8 下，往上推時用力推快。',
+          video: '雪橇車推 sled push 教學'
+        },
+        {
+          id: 'db-rdl',
+          name: '啞鈴羅馬尼亞硬舉',
+          en: 'Dumbbell Romanian Deadlift',
+          category: 'hitting',
+          categoryLabel: '打擊力量',
+          equipment: '啞鈴組 (2–32kg)',
+          camera: '側面視角',
+          cycleMs: 3600,
+          effect: '練大腿後側和屁股。揮棒時髖部用力轉、傳球時後腳推地，主要都靠這群肌肉，它們和揮棒速度的關係很密切。',
+          setup: '從啞鈴架拿一對啞鈴，找一塊空地站好，雙腳與髖同寬，不需要其他器材。',
+          steps: [
+            '雙手拿啞鈴放在大腿前面，膝蓋微彎（只彎一點點，整組都保持這個角度）。',
+            '屁股往後推，上半身跟著往前倒，啞鈴貼著大腿往下滑。背保持平直，滑到大腿後側被拉緊（大約膝蓋下方）就停。',
+            '屁股往前夾、站回直立，像用屁股把門關上一樣。站直就好，不要往後仰。'
+          ],
+          errorTitle: '常見錯誤：彎腰駝背 ＋ 變成蹲下',
+          errorDetail: '背拱起來時，重量全壓在下背；膝蓋彎太多就變成深蹲，大腿後側練不到。正確是「屁股往後推、膝蓋幾乎不動」。',
+          rx: {
+            rm: '選一個做 10 下會吃力、但背還能保持平直的重量',
+            setsReps: '3 組 × 8 下',
+            rest: '組間休息 2 分鐘',
+            tempo: '3 秒慢慢往下 → 用力站起'
+          },
+          weights: {
+            beginner: '建議起手：雙手各拿 6–10 kg。第一次寧可輕一點，先找到「屁股往後推」的感覺。',
+            intermediate: '建議強度：雙手各拿 16–26 kg。啞鈴不夠重時，可以改用館內的「半掛式深蹲架」或「史密斯訓練機」做槓鈴版。'
+          },
+          alt: '啞鈴區人多：改用「史密斯訓練機」做同一個動作（槓的軌道固定，新手比較好掌握），或用館內的「下背訓練機」、「臀部訓練機」練同一群肌肉。',
+          video: '啞鈴羅馬尼亞硬舉 教學'
+        },
+        {
+          id: 'split-squat',
+          name: '保加利亞分腿蹲',
+          en: 'Bulgarian Split Squat',
+          category: 'hitting',
+          categoryLabel: '打擊力量',
+          equipment: '啞鈴組＋平椅（請現場確認）',
+          camera: '側面視角',
+          cycleMs: 3200,
+          effect: '打擊跨步後，前腳要穩穩踩住地面「煞車」。前腳煞得越穩，髖部轉動時身體才不會往前衝，力量才會集中到揮棒上。',
+          setup: '需要一張高度大約到膝蓋的平椅。館方的器材清單沒有列平椅，請先到自由訓練區確認；沒有的話改做下面的「反向弓步」。',
+          steps: [
+            '背對平椅站好，把後腳腳背輕輕放在椅面上，前腳往前跨一大步踩穩。',
+            '身體微微前傾、背打直，吸氣讓後膝蓋直直往下沉，前腳小腿盡量保持垂直。',
+            '吐氣，用前腳整個腳掌（特別是腳跟）推地站起來，感覺前腳的屁股和大腿在出力。'
+          ],
+          errorTitle: '常見錯誤：前腳站太近 ＋ 膝蓋往前衝、腳跟翹起',
+          errorDetail: '前腳離椅子太近時，蹲下去膝蓋會往前衝、腳跟離地，壓力全部跑到膝蓋，屁股和大腿反而練不到。',
+          rx: {
+            rm: '選一個每腳最多能做 10 下的重量，每組只做 6–8 下',
+            setsReps: '3 組 × 每腳 6–8 下',
+            rest: '換腳休 30 秒，組間 2 分鐘',
+            tempo: '2 秒往下沉 → 用力推起'
+          },
+          weights: {
+            beginner: '建議起手：先不拿重量練平衡，穩了再雙手各拿 4–8 kg 啞鈴。',
+            intermediate: '建議強度：雙手各拿 10–18 kg 啞鈴。專心用前腳跟踩住地面推起。'
+          },
+          alt: '沒有平椅或被佔用：改做「啞鈴反向弓步」。站直後一腳往後跨一大步、後膝往下沉，再用前腳推回站姿，兩腳輪流做。',
+          video: '保加利亞分腿蹲 教學 新手'
+        },
+        {
+          id: 'db-squat',
+          name: '啞鈴深蹲',
+          en: 'Dumbbell Squat',
+          category: 'hitting',
+          categoryLabel: '打擊力量',
+          equipment: '啞鈴組 (2–32kg)',
+          camera: '側面視角',
+          cycleMs: 3200,
+          effect: '練「腳往下踩地」的力量。課表裡由雪橇車推負責這部分，雪橇車被佔用時就改做這個。',
+          setup: '從啞鈴架拿一對啞鈴，站在空地即可。新手也可以只拿一顆、雙手捧在胸前（叫「高腳杯深蹲」），上半身比較容易保持挺直。',
+          steps: [
+            '雙腳與肩同寬踩穩，雙手拿啞鈴垂在身體兩側，胸口挺直。',
+            '吸氣，屁股往後坐，花約 2 秒蹲到大腿和地面平行，腳跟全程踩住地面。',
+            '吐氣，腳掌用力踩地、快速站起來，站直時膝蓋不要鎖死。'
+          ],
+          errorTitle: '常見錯誤：駝背往前倒 ＋ 腳跟離地',
+          errorDetail: '蹲太快或腳踝太緊，重心會往前衝、腳跟翹起、上背彎曲，力量傳不上去，還容易傷到腰和膝蓋。',
+          rx: {
+            rm: '選一個最多能做 10 下的重量，每組只做 6–8 下',
+            setsReps: '4 組 × 6–8 下',
+            rest: '組間休息 2 分鐘',
+            tempo: '2 秒蹲下 → 用力站起'
+          },
+          weights: {
+            beginner: '建議起手：雙手各拿 6–10 kg（或一顆 12–16 kg 捧在胸前）。做完 8 下覺得還能再做 2 下，就是對的重量。',
+            intermediate: '建議強度：雙手各拿 14–22 kg。啞鈴不夠重時，改用「半掛式深蹲架」做槓鈴深蹲。'
+          },
+          alt: '啞鈴區人多：改用「大腿推蹬機」、「掛片式 45 度斜蹬機」或「輔助深蹲訓練機」，機器會幫你固定軌道，新手更安全。',
+          video: '高腳杯深蹲 教學'
+        },
+        {
+          id: 'cable-rotation',
+          name: '滑輪水平轉體',
+          en: 'Cable Horizontal Rotation',
+          category: 'hitting',
+          categoryLabel: '打擊力量',
+          equipment: '多功能綜合訓練機（館內僅 1 台）',
+          camera: '正面視角＋俯視小圖',
+          cycleMs: 2600,
+          effect: '沒有藥球時，這是最接近揮棒的練法：後腳蹬轉 → 髖部帶動 → 雙手跟著轉過去。右下角的俯視小圖可以看清楚「髖先轉、肩跟著轉」。',
+          setup: '把滑輪（拉繩出來的那個輪子）調到胸口高度，接上單手握把。重量插銷先插在最輕的那片，再一片一片往下加。',
+          steps: [
+            '側身站在機器旁，雙手握住把手，雙腳微蹲，像準備打擊的姿勢。',
+            '用力時，後腳跟離地、腳尖轉動，由屁股帶著胸口和雙手，快速把把手拉過身體前方。',
+            '拉到底停一下，再花 2 秒慢慢放回去，不要讓鐵片撞在一起。'
+          ],
+          errorTitle: '常見錯誤：雙腳釘在地上 ＋ 只用手和腰硬轉',
+          errorDetail: '後腳沒有跟著轉，髖部就轉不動，只能靠腰硬扭加上手臂甩，揮棒不會變快，還很容易閃到腰。',
+          rx: {
+            rm: '選能「唰」一聲快速拉出的重量；第 5 下明顯變慢就是太重',
+            setsReps: '3 組 × 每邊 5 下（每下都全速）',
+            rest: '組間休息 90 秒',
+            tempo: '全力快速拉 → 2 秒慢慢放回'
+          },
+          weights: {
+            beginner: '建議起手：插銷從最輕的 2–3 片開始。拉起來覺得拖不動，就是太重了。',
+            intermediate: '建議強度：往下加片，加到速度開始變慢前那一片為止。這個動作練的是速度，不是重量。'
+          },
+          alt: '繩索機被佔用：先做課表裡的其他動作，再回來做。館內的坐姿「腰部旋轉訓練機」不建議拿來替代，它把骨盆固定住、只讓腰轉，跟揮棒的發力方式剛好相反。',
+          video: 'cable rotation 滑輪轉體 棒球 教學'
+        },
+        // ---------------- 長傳力量 ----------------
+        {
+          id: 'lateral-bound',
+          name: '側向單腳跳',
+          en: 'Lateral Bound',
+          category: 'throwing',
+          categoryLabel: '長傳力量',
+          equipment: '不需器材（空地）',
+          camera: '正面視角',
+          cycleMs: 3600,
+          effect: '長傳前的「墊步」，就是用後腳把體重往側邊推出去。這個動作練的正是側向推蹬，加上單腳落地站穩，讓下半身的力量接得到手臂上。',
+          setup: '找一塊左右各有 2 公尺空間的地板（伸展區或空地），穿有抓地力的球鞋。',
+          steps: [
+            '單腳站立，膝蓋和屁股微彎，把重心壓低，像準備起跑一樣。',
+            '站著的那隻腳往側邊用力推地，跳到另一邊。',
+            '用另一隻腳落地，膝蓋彎曲緩衝，停穩 2 秒不晃，再往回跳。'
+          ],
+          errorTitle: '常見錯誤：落地時膝蓋往內倒',
+          errorDetail: '落地時膝蓋往內夾、身體歪掉，代表落地沒控制好，膝蓋容易受傷。寧可跳近一點，也要穩穩停住。',
+          rx: {
+            rm: '用自己的體重就好，不用拿重量',
+            setsReps: '3 組 × 每邊 4 下',
+            rest: '組間休息 60–90 秒',
+            tempo: '用力推出 → 落地停 2 秒'
+          },
+          weights: {
+            beginner: '建議起手：先跳小一點（大約一個肩寬），重點是落地站穩、膝蓋對準腳尖。',
+            intermediate: '建議強度：慢慢跳遠一點；熟練後可以落地就馬上往回跳，練連續推蹬。'
+          },
+          alt: '空間不夠：改成原地「側向跨一大步再停住」，一樣能練推蹬和落地控制。',
+          video: 'lateral bound 側向跳 教學'
+        },
+        {
+          id: 'lat-pulldown',
+          name: '高位下拉',
+          en: 'Lat Pulldown',
+          category: 'throwing',
+          categoryLabel: '長傳力量',
+          equipment: '高位下拉訓練機（另有 2 台滑輪下拉機）',
+          camera: '側面視角',
+          cycleMs: 3200,
+          effect: '背闊肌是身體最大的「往下拉」肌肉。傳球時手臂往前往下甩、揮棒時把球棒拉過擊球區，都會用到它。館內有 3 台下拉類機器，不用跟人搶繩索機。',
+          setup: '坐下後調整大腿擋墊的高度，讓大腿剛好被壓住、拉的時候屁股不會離開椅子。握住橫桿，雙手比肩膀稍寬。',
+          steps: [
+            '坐穩、雙手握住橫桿，手臂伸直，胸口微微挺起。',
+            '先把肩膀往下壓，再用手肘往下、往身體兩側拉，把橫桿拉到下巴和上胸之間。',
+            '慢慢放回去讓手臂伸直，感覺背部兩側被拉長，再拉下一下。'
+          ],
+          errorTitle: '常見錯誤：身體往後倒 ＋ 用甩的拉',
+          errorDetail: '重量太重時，人會往後躺、用身體甩的力量把橫桿拉下來，變成手臂和下背在出力，背闊肌反而練不到。',
+          rx: {
+            rm: '選一個最多能拉 12 下的重量，每組做 10 下',
+            setsReps: '3 組 × 10 下',
+            rest: '組間休息 90 秒',
+            tempo: '1 秒拉下 → 2 秒放回'
+          },
+          weights: {
+            beginner: '建議起手：插銷從最輕的幾片開始試，能穩穩拉 12 下、身體不往後倒就對了。',
+            intermediate: '建議強度：3 組都能做到 12 下、身體也沒往後倒，下次就往下加一片。'
+          },
+          alt: '高位下拉機被佔用：改用館內的「滑輪下拉機」（2 台）或「固定式坐姿划船機」（3 台），一樣練背部。',
+          video: '高位下拉 教學 新手'
+        },
+        {
+          id: 'high-low-chop',
+          name: '滑輪高到低斜斬',
+          en: 'High-to-Low Cable Chop',
+          category: 'throwing',
+          categoryLabel: '長傳力量',
+          equipment: '多功能綜合訓練機（館內僅 1 台）',
+          camera: '正面視角＋俯視小圖',
+          cycleMs: 2800,
+          effect: '模擬長傳時「一邊肩膀往另一邊屁股」的斜向甩動，把身體轉動的力量送進傳球手臂，傳得更遠，肩膀也比較省力。',
+          setup: '滑輪調到最高，接上單手握把（或繩索）。插銷從最輕的幾片開始。',
+          steps: [
+            '側身站在機器旁，雙手往斜上方握住把手，靠機器那側的腳尖微微轉開。',
+            '像過肩傳球一樣，後腳蹬轉帶動胸口和雙手，由高往低斜斜地拉到另一側大腿外側。',
+            '拉到另一側屁股旁停一下，再花 2 秒順著繩子慢慢送回高處。'
+          ],
+          errorTitle: '常見錯誤：腳和屁股不動 ＋ 只用手往下扯',
+          errorDetail: '腳步和屁股完全不動，只用雙手往下扯，就練不到長傳需要的身體斜向轉動。',
+          rx: {
+            rm: '選能快速拉下、6–8 下都不變慢的重量',
+            setsReps: '3 組 × 每邊 6–8 下',
+            rest: '組間休息 90 秒',
+            tempo: '快速斜斬下拉 → 2 秒慢慢回位'
+          },
+          weights: {
+            beginner: '建議起手：插銷從最輕的 2–3 片開始，先找到「身體帶著手斜斬」的節奏。',
+            intermediate: '建議強度：往下加片，以速度不變慢為上限，手腕保持直直的。'
+          },
+          alt: '繩索機被佔用：先做「側向單腳跳」或「高位下拉」，等機器空出來再做。',
+          video: 'high to low cable chop 教學'
+        },
+        // ---------------- 核心・護肩 ----------------
+        {
+          id: 'pallof-press',
+          name: '帕洛夫抗旋轉推舉',
+          en: 'Pallof Press',
+          category: 'care',
+          categoryLabel: '核心・護肩',
+          equipment: '多功能綜合訓練機（館內僅 1 台）',
+          camera: '正面視角＋俯視小圖',
+          cycleMs: 3600,
+          effect: '練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。俯視小圖裡，肩膀和屁股都應該保持不動。',
+          setup: '滑輪調到胸口高度，接單手握把。可以接在「滑輪水平轉體」後面直接做，不用重新調整。',
+          steps: [
+            '側身站在機器旁約一步遠，雙手握把手貼在胸口正中間，膝蓋微彎。',
+            '肚子和屁股一起出力夾緊，把把手往正前方直直推出去，直到手臂伸直。',
+            '手伸直後頂住側邊的拉力、停 2 秒，確認身體完全沒被拉歪，再慢慢收回胸前。'
+          ],
+          errorTitle: '常見錯誤：身體被拉向機器 ＋ 聳肩',
+          errorDetail: '重量太重或肚子沒出力，推出去時身體會歪向機器那一側、肩膀聳起來，代表力量從腰部漏掉了。',
+          rx: {
+            rm: '選一個推出去能停 2 秒、身體完全不歪的重量',
+            setsReps: '2–3 組 × 每邊 8–10 下',
+            rest: '組間休息 60 秒',
+            tempo: '1 秒推出 → 停 2 秒 → 1 秒收回'
+          },
+          weights: {
+            beginner: '建議起手：插銷放最輕的 1–2 片。停的 2 秒內肩膀要保持水平、呼吸順暢。',
+            intermediate: '建議強度：往下加片，做完兩邊後側腹有緊繃感、但下背完全不痠。'
+          },
+          alt: '繩索機被佔用：改做「單手提啞鈴走」。一手提一顆較重的啞鈴走 20 公尺，身體不准往啞鈴那邊歪，換手再走。',
+          video: 'Pallof press 教學'
+        },
+        {
+          id: 'cable-ext-rot',
+          name: '滑輪肩外旋',
+          en: 'Cable External Rotation',
+          category: 'care',
+          categoryLabel: '核心・護肩',
+          equipment: '多功能綜合訓練機（館內僅 1 台）',
+          camera: '正面視角＋俯視小圖',
+          cycleMs: 3600,
+          effect: '強化肩膀深層的小肌肉（旋轉肌群）。它們負責在球出手後幫手臂「煞車」，肩膀夠穩，大腦才敢讓你用力甩臂長傳。',
+          setup: '滑輪調到和手肘一樣高，接單手握把，插銷放在最輕那片。',
+          steps: [
+            '要練的那隻手離機器遠一點、側身站好，手肘貼住腰側、彎成 90 度。',
+            '想像腋下夾著一張紙不能掉，以手肘為軸心，把前臂慢慢往外轉開。',
+            '轉到最開時停 1 秒，感覺肩膀後面有點痠緊，再花 2 秒慢慢轉回肚子前面。'
+          ],
+          errorTitle: '常見錯誤：手肘離開身體 ＋ 身體往後仰',
+          errorDetail: '重量一太重，手肘就會離開身體、或靠身體後仰甩動，變成大肌肉在出力，就失去護肩的意義了。',
+          rx: {
+            rm: '越輕越好！選一個能輕鬆做 15 下的重量',
+            setsReps: '2–3 組 × 每邊 12–15 下',
+            rest: '組間休息 60 秒',
+            tempo: '1.5 秒轉開 → 停 1 秒 → 2 秒轉回'
+          },
+          weights: {
+            beginner: '建議起手：插銷放在最輕那片。還是太重的話，改做下面的「側躺啞鈴外旋」，用 1–2 kg 就夠。',
+            intermediate: '建議強度：最輕的 1–2 片就夠了。這個動作幾乎不需要加重，手肘貼緊做到肩膀後面微熱就好。'
+          },
+          alt: '繩索機被佔用（或最輕那片還是太重）：改做「側躺啞鈴外旋」。側躺，上面那隻手拿 1–3 kg 啞鈴，手肘貼腰彎 90 度，把前臂往上轉開再慢慢放下。',
+          video: '肩外旋 啞鈴 側躺 教學'
+        },
+        {
+          id: 'face-pull',
+          name: '滑輪臉拉＋W 字外旋',
+          en: 'Cable Face Pull',
+          category: 'care',
+          categoryLabel: '核心・護肩',
+          equipment: '多功能綜合訓練機（館內僅 1 台）',
+          camera: '側面視角',
+          cycleMs: 3400,
+          effect: '改善打球常見的圓肩，練肩膀後側和上背，把肩胛骨拉回正確位置，長傳時肩膀比較不會卡卡刺痛。',
+          setup: '滑輪調到額頭高度，接「雙頭繩索」配件。不確定有沒有這個配件，可以問現場教練。',
+          steps: [
+            '雙手握住繩索兩端，往後退兩步站穩。',
+            '把雙手往額頭兩側拉開，同時大拇指往後轉，終點時兩手像比出一個「W」。',
+            '在終點夾緊肩胛骨停 1 秒，肩膀不要聳起來，再慢慢把手伸直送回去。'
+          ],
+          errorTitle: '常見錯誤：拉到胸口 ＋ 聳肩',
+          errorDetail: '拉得太低、手肘往下掉、肩膀聳起來，就變成脖子旁邊的肌肉在出力，肩膀後側練不到。',
+          rx: {
+            rm: '選一個能輕鬆做 15 下、身體不用往後仰的重量',
+            setsReps: '2–3 組 × 12–15 下',
+            rest: '組間休息 60 秒',
+            tempo: '1 秒拉開 → 停 1 秒 → 2 秒送回'
+          },
+          weights: {
+            beginner: '建議起手：插銷放最輕的 2–3 片。每一下拉到底時，手腕都要在手肘後面或同一條線上。',
+            intermediate: '建議強度：往下加片，但以身體不用往後仰為上限，專心把肩胛骨往後夾。'
+          },
+          alt: '繩索機被佔用：改做「啞鈴俯身反向飛鳥」。雙手各拿 2–4 kg 啞鈴、上身往前傾，雙手往兩側打開到和肩膀同高，再慢慢放下。',
+          video: 'face pull 教學 新手'
+        },
+        {
+          id: 'wrist-forearm',
+          name: '啞鈴手腕屈伸與旋轉',
+          en: 'DB Wrist Curl & Forearm Rotation',
+          category: 'care',
+          categoryLabel: '核心・護肩',
+          equipment: '啞鈴組＋平椅或大腿',
+          camera: '前臂特寫視角',
+          cycleMs: 3400,
+          effect: '強化前臂。可以保護手肘內側（減少傳球手肘痛），讓出手時壓腕更有力，也讓揮棒擊球時握得住球棒不晃。',
+          setup: '需要一個可以把前臂平放的地方：平椅、「坐式牧師椅訓練機」的斜墊，或是坐著把前臂放在自己大腿上都可以。',
+          steps: [
+            '坐好，把整條前臂平貼在椅面（或大腿）上，只讓手腕和手掌伸出邊緣。',
+            '掌心朝上，讓啞鈴慢慢往下垂到手指微開，再用前臂的力量把手腕往上捲。之後可以改成直握啞鈴，左右轉動手腕。',
+            '整組前臂都要貼著不動，只有手腕在動。'
+          ],
+          errorTitle: '常見錯誤：前臂離開椅面 ＋ 用整隻手臂甩',
+          errorDetail: '啞鈴太重時，整隻手臂會跟著抬起來，變成手臂前側在出力，前臂練不到，還容易拉傷手腕。',
+          rx: {
+            rm: '輕重量就好，選能做 15 下的重量',
+            setsReps: '2–3 組 × 每手 12–15 下',
+            rest: '組間休息 60 秒',
+            tempo: '1 秒捲起 → 停一下 → 2 秒慢放'
+          },
+          weights: {
+            beginner: '建議起手：3–5 kg 輕啞鈴。前臂肌腱比較細，從輕重量把動作做完整最安全。',
+            intermediate: '建議強度：6–9 kg（轉動手腕時降回 3–5 kg，握在啞鈴一端會更有感）。做到前臂微痠就好。'
+          },
+          alt: '平椅被佔用：坐在任何機器的椅子上，把前臂放在自己大腿上做，效果一樣。',
+          video: '啞鈴 手腕彎舉 教學'
+        }
+      ];
+
+      const CATEGORY_TABS = ['hitting', 'throwing', 'care'];
+
+      // Start/end keyframes for ghosts, what the dashed path follows, and equipment tags
+      const VISUAL_EXTRAS = {
+        'sled-push': { keyframes: null, setupTags: [
+          { at: 'plates', text: '空車或放 1–2 片開始', dx: 60, dy: 50 },
+          { at: 'handle', text: '雙手握住直立把手', dx: 80, dy: -70 } ] },
+        'db-rdl': { keyframes: [0.05, 0.56], pathLabel: '啞鈴貼著腿往下', setupTags: [
+          { at: 'dumbbell', text: '雙手各拿一顆啞鈴', dx: 140, dy: -40 } ] },
+        'split-squat': { keyframes: [0.0, 0.53], pathLabel: '屁股直直往下', setupTags: [
+          { at: 'bench', text: '平椅高度約到膝蓋', dx: -20, dy: 60 } ] },
+        'db-squat': { keyframes: [0.0, 0.53], pathLabel: '屁股往後、往下坐', setupTags: [
+          { at: 'dumbbell', text: '雙手各拿一顆啞鈴', dx: 140, dy: -30 } ] },
+        'cable-rotation': { keyframes: [0.05, 0.48], pathLabel: '手的路線（由屁股帶著轉）', setupTags: [
+          { at: 'pulley', text: '滑輪調到胸口高度', dx: 130, dy: -50 },
+          { at: 'pin', text: '插銷從最輕開始', dx: 140, dy: 30 } ] },
+        'lateral-bound': { keyframes: [0.05, 0.4], pathLabel: '身體移動的路線', setupTags: [
+          { at: 'space', text: '左右各留 2 公尺空地', dx: 0, dy: -50 } ] },
+        'lat-pulldown': { keyframes: [0.05, 0.43], pathLabel: '橫桿直直往下', setupTags: [
+          { at: 'thighPad', text: '擋墊剛好壓住大腿', dx: 120, dy: -50 },
+          { at: 'pin', text: '插銷從最輕開始', dx: -70, dy: 56 } ] },
+        'high-low-chop': { keyframes: [0.05, 0.5], pathLabel: '手由高往低斜拉', setupTags: [
+          { at: 'pulley', text: '滑輪調到最高', dx: 110, dy: 140 },
+          { at: 'pin', text: '插銷從最輕開始', dx: 140, dy: 30 } ] },
+        'pallof-press': { keyframes: [0.02, 0.5], pathLabel: '手直直往前推', setupTags: [
+          { at: 'pulley', text: '滑輪調到胸口高度', dx: 130, dy: -50 },
+          { at: 'pin', text: '插銷放最輕 1–2 片', dx: 140, dy: 30 } ] },
+        'cable-ext-rot': { keyframes: [0.02, 0.46], pathLabel: '手往外轉的路線', setupTags: [
+          { at: 'pulley', text: '滑輪調到手肘高度', dx: 130, dy: -50 },
+          { at: 'pin', text: '插銷放最輕那片', dx: 140, dy: 30 } ] },
+        'face-pull': { keyframes: [0.0, 0.46], pathLabel: '手拉向額頭', setupTags: [
+          { at: 'pulley', text: '滑輪調到額頭高度，接雙頭繩', dx: 170, dy: -40 },
+          { at: 'pin', text: '插銷從最輕開始', dx: 140, dy: 30 } ] },
+        'wrist-forearm': { keyframes: [0.0, 0.45], pathLabel: '手腕往上捲', setupTags: [
+          { at: 'bench', text: '前臂平放在椅面或大腿上', dx: 60, dy: -80 } ] }
+      };
+      EXERCISES.forEach((ex) => Object.assign(ex, VISUAL_EXTRAS[ex.id] || {}));
+
+
+      const WARMUP = [
+        { name: '健身車或跑步機', note: '輕鬆騎／快走 4 分鐘，身體微微出汗' },
+        { name: '弓步加轉身', note: '往前跨一步、手撐地、同側手往天花板轉開，每邊 3 下' },
+        { name: '側躺開書', note: '側躺、雙手併攏往前伸，上面那隻手像翻書一樣打開到另一側，每邊 6 下' },
+        { name: '手臂繞圈', note: '往前、往後各 10 圈，從小圈慢慢變大圈' },
+        { name: '第一個動作先試做', note: '用很輕的重量做 1 組，熟悉一下（不算在課表組數內）' }
+      ];
+
+      const SCHEDULE_DATA = [
+        {
+          id: 'dayA',
+          badge: 'Day A｜打擊日（例：週二）',
+          badgeClass: 'day-a',
+          title: '下肢推蹬 ＋ 髖部旋轉 ＋ 背部',
+          subtitle: '先做 2 個繩索機動作（趁機器空著一次做完，不用重調滑輪），再做雪橇車、硬舉和下拉。',
+          duration: '約 50 分鐘（含熱身）',
+          items: [
+            { exId: 'cable-rotation', order: '1. 旋轉爆發（繩索機）', note: '3 組 × 每邊 5 下（每下全速，休 90 秒）' },
+            { exId: 'pallof-press', order: '2. 核心穩定（繩索機，接著做）', note: '2 組 × 每邊 8 下（推出停 2 秒）' },
+            { exId: 'sled-push', order: '3. 下肢推蹬', note: '4 趟 × 15–20 公尺（休 2 分鐘）' },
+            { exId: 'db-rdl', order: '4. 大腿後側・屁股', note: '3 組 × 8 下（3 秒往下，休 2 分鐘）' },
+            { exId: 'lat-pulldown', order: '5. 背部', note: '3 組 × 10 下（休 90 秒）' }
+          ]
+        },
+        {
+          id: 'dayB',
+          badge: 'Day B｜長傳日（例：週四）',
+          badgeClass: 'day-b',
+          title: '側向推蹬 ＋ 斜向甩臂 ＋ 護肩',
+          subtitle: '先跳（體力最好時做爆發動作），再把 3 個繩索機動作連著做完，最後是單腳和前臂。',
+          duration: '約 50 分鐘（含熱身）',
+          items: [
+            { exId: 'lateral-bound', order: '1. 側向爆發', note: '3 組 × 每邊 4 下（落地停 2 秒）' },
+            { exId: 'high-low-chop', order: '2. 斜向甩臂（繩索機）', note: '3 組 × 每邊 6 下（休 90 秒）' },
+            { exId: 'face-pull', order: '3. 肩膀後側（繩索機，接著做）', note: '2 組 × 12 下' },
+            { exId: 'cable-ext-rot', order: '4. 護肩（繩索機，接著做）', note: '2 組 × 每邊 12 下（最輕重量）' },
+            { exId: 'split-squat', order: '5. 單腳煞車', note: '3 組 × 每腳 8 下（沒有平椅改做反向弓步）' },
+            { exId: 'wrist-forearm', order: '6. 前臂', note: '2 組 × 每手 12 下' }
+          ]
+        }
+      ];
+
+      // ============================================================
+      // 2. STATE & DOM REFERENCES
+      // ============================================================
+      const STORAGE_KEY = 'slowpitch_trainer_checks_v2';
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const state = {
+        activeTab: 'all', // 'all' | 'hitting' | 'throwing' | 'care' | 'schedule'
+        activeExerciseId: 'sled-push',
+        isErrorMode: false,
+        isPlaying: !prefersReducedMotion,
+        speed: 1.0,
+        progress: 0, // 0..1
+        weightLevel: 'beginner', // 'beginner' | 'intermediate'
+        showGhost: true,
+        setupMode: false,
+        lastTs: null,
+        checks: loadChecks()
+      };
+
+      function loadChecks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveChecks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checks));
+        } catch (e) {
+          // ignore storage unavailability
+        }
+      }
+
+      const canvas = document.getElementById('bioCanvas');
+      let ctx = canvas.getContext('2d');
+
+      const el = {
+        tabs: document.querySelectorAll('.tab-btn'),
+        workspaceView: document.getElementById('workspaceView'),
+        scheduleView: document.getElementById('scheduleView'),
+        scheduleGrid: document.getElementById('scheduleGrid'),
+        resetChecksBtn: document.getElementById('resetChecksBtn'),
+        phaseLabel: document.getElementById('phaseLabel'),
+        phasePct: document.getElementById('phasePct'),
+        tempoFill: document.getElementById('tempoFill'),
+        camBadge: document.getElementById('camBadge'),
+        modeBadge: document.getElementById('modeBadge'),
+        playPauseBtn: document.getElementById('playPauseBtn'),
+        speedBtn: document.getElementById('speedBtn'),
+        correctModeBtn: document.getElementById('correctModeBtn'),
+        errorModeBtn: document.getElementById('errorModeBtn'),
+        frameScrubber: document.getElementById('frameScrubber'),
+        exerciseList: document.getElementById('exerciseList'),
+        listCountNote: document.getElementById('listCountNote'),
+        coachTitle: document.getElementById('coachTitle'),
+        coachEn: document.getElementById('coachEn'),
+        coachCatTag: document.getElementById('coachCatTag'),
+        coachEffect: document.getElementById('coachEffect'),
+        coachSteps: document.getElementById('coachSteps'),
+        coachError: document.getElementById('coachError'),
+        coachSetup: document.getElementById('coachSetup'),
+        coachAlt: document.getElementById('coachAlt'),
+        coachVideo: document.getElementById('coachVideo'),
+        warmupList: document.getElementById('warmupList'),
+        tabCounts: document.querySelectorAll('.tab-count'),
+        cueBar: document.getElementById('cueBar'),
+        ghostLegend: document.getElementById('ghostLegend'),
+        ghostBtn: document.getElementById('ghostBtn'),
+        setupBtn: document.getElementById('setupBtn'),
+        rxGrid: document.getElementById('rxGrid'),
+        weightAdvice: document.getElementById('weightAdvice'),
+        lvlBtns: document.querySelectorAll('.lvl-btn')
+      };
+
+      // ============================================================
+      // 3. MATH & BIOMECHANICS KINEMATICS HELPERS
+      // ============================================================
+      function clamp(v, lo, hi) {
+        return Math.max(lo, Math.min(hi, v));
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function smoothstep(t) {
+        t = clamp(t, 0, 1);
+        return t * t * (3 - 2 * t);
+      }
+
+      function easeOutCubic(t) {
+        t = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutQuad(t) {
+        t = clamp(t, 0, 1);
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function deg2rad(deg) {
+        return (deg * Math.PI) / 180;
+      }
+
+      // Forward Kinematics: angle in degrees (0 = straight right, 90 = straight down, -90 = straight up)
+      function fkPoint(origin, length, angleDeg) {
+        const rad = deg2rad(angleDeg);
+        return {
+          x: origin.x + Math.cos(rad) * length,
+          y: origin.y + Math.sin(rad) * length
+        };
+      }
+
+      // 2-Bone Inverse Kinematics: guarantees grounded feet never slide & limbs preserve exact lengths
+      // bendDir: +1 or -1 controls knee/elbow bend direction relative to root->target vector
+      function solve2BoneIK(root, target, l1, l2, bendDir) {
+        const dx = target.x - root.x;
+        const dy = target.y - root.y;
+        const rawDist = Math.hypot(dx, dy);
+        const minD = Math.abs(l1 - l2) + 0.5;
+        const maxD = l1 + l2 - 0.5;
+        const dist = clamp(rawDist, minD, maxD);
+
+        const baseAngle = Math.atan2(dy, dx);
+        const cosA = clamp((l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist), -1, 1);
+        const offsetA = Math.acos(cosA);
+        const angle1 = baseAngle + bendDir * offsetA;
+
+        const joint = {
+          x: root.x + Math.cos(angle1) * l1,
+          y: root.y + Math.sin(angle1) * l1
+        };
+
+        // Recompute clamped end so segment 2 stays exact length
+        const scale = rawDist > 0.001 ? dist / rawDist : 1;
+        const end = {
+          x: root.x + dx * scale,
+          y: root.y + dy * scale
+        };
+
+        return { joint, end };
+      }
+
+      // ============================================================
+      // 4. CANVAS RENDERING PRIMITIVES
+      // ============================================================
+      const COLORS = {
+        bg: '#131E18',
+        grid: 'rgba(255, 255, 255, 0.045)',
+        floor: '#24352C',
+        floorLine: '#3B5648',
+        equip: '#364A3F',
+        equipStroke: '#587565',
+        equipAccent: '#86A394',
+        backLimb: '#607B6E',
+        frontLimb: '#EAF2EE',
+        torso: '#DCE9E2',
+        jointDot: '#131E18',
+        cap: '#1B5E3F',
+        capClay: '#C85A28',
+        glowHit: '#34D399',
+        glowThrow: '#FB923C',
+        arrowBlue: '#38BDF8',
+        arrowGold: '#FBBF24',
+        errorRed: '#F87171',
+        cableLine: '#9BB5A8'
+      };
+
+      function setupHiDPI() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = 720 * dpr;
+        const targetH = 460 * dpr;
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawBackdrop(floorY) {
+        if (renderMode !== 'full') return;
+        ctx.fillStyle = COLORS.bg;
+        ctx.fillRect(0, 0, 720, 460);
+
+        // Subtle measurement grid
+        ctx.strokeStyle = COLORS.grid;
+        ctx.lineWidth = 1;
+        for (let x = 40; x < 720; x += 40) {
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, floorY);
+          ctx.stroke();
+        }
+        for (let y = 40; y < floorY; y += 40) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(720, y);
+          ctx.stroke();
+        }
+
+        // Gym floor
+        ctx.fillStyle = COLORS.floor;
+        ctx.fillRect(0, floorY, 720, 460 - floorY);
+        ctx.strokeStyle = COLORS.floorLine;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, floorY);
+        ctx.lineTo(720, floorY);
+        ctx.stroke();
+        drawGhostLayer();
+      }
+
+      // ---------- Start / end ghosts and movement path ----------
+      const ghostCache = { key: '', layer: null, path: [] };
+
+      function buildGhost(ex, renderer, isError) {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const key = `${ex.id}:${isError}:${dpr}`;
+        if (ghostCache.key === key) return;
+        ghostCache.key = key;
+        ghostCache.layer = null;
+        ghostCache.path = [];
+        if (!ex.keyframes) return;
+        const [a, b] = ex.keyframes;
+        const savedCtx = ctx;
+        try {
+          ctx = measureCtx;
+          renderMode = 'measure';
+          for (let i = 0; i <= 40; i++) {
+            trackedPoint = null;
+            renderer(lerp(a, b, i / 40), isError);
+            if (trackedPoint) ghostCache.path.push(trackedPoint);
+          }
+          renderMode = 'ghost';
+          const layer = document.createElement('canvas');
+          layer.width = 720 * dpr;
+          layer.height = 460 * dpr;
+          const lctx = layer.getContext('2d');
+          [[a, '#7DD3FC'], [b, '#FCD34D']].forEach(([pp, tint]) => {
+            const tmp = document.createElement('canvas');
+            tmp.width = layer.width;
+            tmp.height = layer.height;
+            ghostDrawCtx = tmp.getContext('2d');
+            ghostDrawCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            renderer(pp, isError);
+            ghostDrawCtx.setTransform(1, 0, 0, 1, 0, 0);
+            ghostDrawCtx.globalCompositeOperation = 'source-in';
+            ghostDrawCtx.fillStyle = tint;
+            ghostDrawCtx.fillRect(0, 0, tmp.width, tmp.height);
+            lctx.globalAlpha = 0.3;
+            lctx.drawImage(tmp, 0, 0);
+          });
+          ghostCache.layer = layer;
+        } finally {
+          ctx = savedCtx;
+          renderMode = 'full';
+          ghostDrawCtx = null;
+          trackedPoint = null;
+        }
+      }
+
+      function drawGhostLayer() {
+        if (!state.showGhost || state.setupMode || !ghostCache.layer) return;
+        ctx.drawImage(ghostCache.layer, 0, 0, 720, 460);
+      }
+
+      function drawGhostPath() {
+        if (!state.showGhost || state.setupMode) return;
+        const path = ghostCache.path;
+        if (path.length < 3) return;
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.setLineDash([7, 6]);
+        const tracePath = () => {
+          ctx.beginPath();
+          ctx.moveTo(path[0].x, path[0].y);
+          path.forEach((pt) => ctx.lineTo(pt.x, pt.y));
+          ctx.stroke();
+        };
+        // Dark underlay keeps the route visible where it crosses the light-coloured body
+        ctx.strokeStyle = 'rgba(5, 10, 8, 0.75)';
+        ctx.lineWidth = 6;
+        tracePath();
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 2.5;
+        tracePath();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#7DD3FC';
+        ctx.strokeStyle = 'rgba(5, 10, 8, 0.8)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(path[0].x, path[0].y, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        const end = path[path.length - 1];
+        let prev = path[path.length - 2];
+        for (let i = path.length - 2; i >= 0; i--) {
+          prev = path[i];
+          if (Math.hypot(end.x - prev.x, end.y - prev.y) > 8) break;
+        }
+        const ang = Math.atan2(end.y - prev.y, end.x - prev.x);
+        ctx.fillStyle = '#FCD34D';
+        ctx.beginPath();
+        ctx.moveTo(end.x + Math.cos(ang) * 6, end.y + Math.sin(ang) * 6);
+        ctx.lineTo(end.x - Math.cos(ang - 0.5) * 12, end.y - Math.sin(ang - 0.5) * 12);
+        ctx.lineTo(end.x - Math.cos(ang + 0.5) * 12, end.y - Math.sin(ang + 0.5) * 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // ------------------------------------------------------------
+      // Render routing
+      //   'full'    : normal frame on the main canvas
+      //   'ghost'   : only body primitives draw (into ghostDrawCtx); equipment,
+      //               glows and text go to a throwaway canvas
+      //   'measure' : nothing visible; samples the tracked point for the path
+      // ------------------------------------------------------------
+      let renderMode = 'full';
+      let ghostDrawCtx = null;
+      let trackedPoint = null;
+      let frameCues = [];
+      let setupAnchors = {};
+      const measureCanvas = document.createElement('canvas');
+      measureCanvas.width = 2;
+      measureCanvas.height = 2;
+      const measureCtx = measureCanvas.getContext('2d');
+      const FLOOR_Y = 396;
+
+      function bodyCtx() {
+        return renderMode === 'ghost' ? ghostDrawCtx : ctx;
+      }
+
+      function track(pt) {
+        trackedPoint = { x: pt.x, y: pt.y };
+      }
+
+      function anchor(name, pt) {
+        if (renderMode === 'full') setupAnchors[name] = { x: pt.x, y: pt.y };
+      }
+
+      // Tapered capsule from p1 (radius r1) to p2 (radius r2)
+      function capsulePath(g, p1, p2, r1, r2) {
+        const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        g.beginPath();
+        g.arc(p1.x, p1.y, r1, ang + Math.PI / 2, ang - Math.PI / 2);
+        g.arc(p2.x, p2.y, r2, ang - Math.PI / 2, ang + Math.PI / 2);
+        g.closePath();
+      }
+
+      function limbHighlight(g, p1, p2, width) {
+        if (width < 8) return;
+        const ang = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+        let nx = -Math.sin(ang);
+        let ny = Math.cos(ang);
+        if (ny > 0) {
+          nx = -nx;
+          ny = -ny;
+        }
+        const off = width * 0.2;
+        g.save();
+        g.globalAlpha = 0.22;
+        g.strokeStyle = '#FFFFFF';
+        g.lineWidth = Math.max(1.5, width * 0.18);
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(p1.x + nx * off, p1.y + ny * off);
+        g.lineTo(p2.x + nx * off * 0.8, p2.y + ny * off * 0.8);
+        g.stroke();
+        g.restore();
+      }
+
+      const OUTLINE = 'rgba(5, 10, 8, 0.62)';
+
+      function drawLimb(p1, p2, width, color, glowColor, glowAlpha) {
+        const g = bodyCtx();
+        g.save();
+        g.lineCap = 'round';
+        if (renderMode === 'full' && glowColor && glowAlpha > 0.05) {
+          g.strokeStyle = glowColor;
+          g.globalAlpha = glowAlpha * 0.42;
+          g.lineWidth = width + 14;
+          g.beginPath();
+          g.moveTo(p1.x, p1.y);
+          g.lineTo(p2.x, p2.y);
+          g.stroke();
+          g.globalAlpha = 1;
+        }
+        const r1 = width / 2;
+        const r2 = r1 * 0.82;
+        capsulePath(g, p1, p2, r1 + 1.8, r2 + 1.8);
+        g.fillStyle = OUTLINE;
+        g.fill();
+        capsulePath(g, p1, p2, r1, r2);
+        g.fillStyle = color;
+        g.fill();
+        if (renderMode === 'full') limbHighlight(g, p1, p2, width);
+        g.restore();
+      }
+
+      // Side-view torso: narrower at the pelvis, fuller at the chest
+      function drawTorsoSide(hip, shoulder, width, color) {
+        const g = bodyCtx();
+        const rHip = width * 0.52;
+        const rChest = width * 0.66;
+        g.save();
+        capsulePath(g, hip, shoulder, rHip + 1.8, rChest + 1.8);
+        g.fillStyle = OUTLINE;
+        g.fill();
+        capsulePath(g, hip, shoulder, rHip, rChest);
+        g.fillStyle = color;
+        g.fill();
+        if (renderMode === 'full') limbHighlight(g, hip, shoulder, width);
+        g.restore();
+      }
+
+      // Side-view torso with a rounded (bent) back
+      function drawTorsoCurve(hip, ctrl, shoulder, width, color) {
+        const g = bodyCtx();
+        g.save();
+        g.lineCap = 'round';
+        [[OUTLINE, width + 3.6], [color, width]].forEach(([c, w]) => {
+          g.strokeStyle = c;
+          g.lineWidth = w;
+          g.beginPath();
+          g.moveTo(hip.x, hip.y);
+          g.quadraticCurveTo(ctrl.x, ctrl.y, shoulder.x, shoulder.y);
+          g.stroke();
+        });
+        g.restore();
+      }
+
+      // Front-view torso: four corners joined by gently bulging curves
+      function drawTorsoFront(hipL, hipR, shR, shL, color) {
+        const g = bodyCtx();
+        const c = {
+          x: (hipL.x + hipR.x + shR.x + shL.x) / 4,
+          y: (hipL.y + hipR.y + shR.y + shL.y) / 4
+        };
+        function bulge(a, b, amt) {
+          const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+          const dx = m.x - c.x;
+          const dy = m.y - c.y;
+          const d = Math.hypot(dx, dy) || 1;
+          return { x: m.x + (dx / d) * amt, y: m.y + (dy / d) * amt };
+        }
+        const b1 = bulge(hipL, hipR, 4);
+        const b2 = bulge(hipR, shR, 5);
+        const b3 = bulge(shR, shL, 7);
+        const b4 = bulge(shL, hipL, 5);
+        g.save();
+        g.beginPath();
+        g.moveTo(hipL.x, hipL.y);
+        g.quadraticCurveTo(b1.x, b1.y, hipR.x, hipR.y);
+        g.quadraticCurveTo(b2.x, b2.y, shR.x, shR.y);
+        g.quadraticCurveTo(b3.x, b3.y, shL.x, shL.y);
+        g.quadraticCurveTo(b4.x, b4.y, hipL.x, hipL.y);
+        g.closePath();
+        g.fillStyle = color;
+        g.fill();
+        g.strokeStyle = OUTLINE;
+        g.lineWidth = 2.2;
+        g.lineJoin = 'round';
+        g.stroke();
+        g.restore();
+      }
+
+      function drawJoint(p, r, fill, ringColor) {
+        const g = bodyCtx();
+        g.save();
+        // Default body joints blend into the limbs; explicit colours (hands, error rings) stay bold
+        g.fillStyle = fill || '#C9D8D0';
+        g.strokeStyle = ringColor || OUTLINE;
+        g.lineWidth = fill || ringColor ? 2.5 : 1.5;
+        g.beginPath();
+        g.arc(p.x, p.y, r, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+        g.restore();
+      }
+
+      function drawMuscleGlow(p, rx, ry, angleDeg, color, alpha) {
+        if (renderMode !== 'full' || alpha <= 0.04) return;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(deg2rad(angleDeg));
+        const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, Math.max(rx, ry));
+        grad.addColorStop(0, color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalAlpha = clamp(alpha, 0, 0.85);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Athlete head with a softball cap brim so facing direction is clear
+      // facingDir: +1 (right), -1 (left), 0 (front-facing)
+      function drawHeadWithCap(neck, headTiltDeg, facingDir, accentColor, isError) {
+        const g = bodyCtx();
+        const headCenter = fkPoint(neck, 24, headTiltDeg - 90);
+        g.save();
+        g.translate(headCenter.x, headCenter.y);
+        g.rotate(deg2rad(headTiltDeg));
+
+        // Neck
+        g.strokeStyle = OUTLINE;
+        g.lineWidth = 13;
+        g.lineCap = 'round';
+        g.beginPath();
+        g.moveTo(0, 14);
+        g.lineTo(0, 24);
+        g.stroke();
+        g.strokeStyle = COLORS.torso;
+        g.lineWidth = 10;
+        g.beginPath();
+        g.moveTo(0, 14);
+        g.lineTo(0, 24);
+        g.stroke();
+
+        // Head
+        g.fillStyle = '#E6F0EB';
+        g.strokeStyle = isError ? COLORS.errorRed : OUTLINE;
+        g.lineWidth = 2.2;
+        g.beginPath();
+        g.arc(0, 0, 17, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+
+        // Cap crown
+        g.fillStyle = accentColor;
+        g.beginPath();
+        g.arc(0, -2, 17.5, Math.PI * 1.05, Math.PI * 1.95);
+        g.closePath();
+        g.fill();
+
+        // Cap brim
+        g.strokeStyle = accentColor;
+        g.lineWidth = 4.5;
+        g.lineCap = 'round';
+        g.beginPath();
+        if (facingDir > 0) {
+          g.moveTo(6, -6);
+          g.lineTo(25, -4);
+        } else if (facingDir < 0) {
+          g.moveTo(-6, -6);
+          g.lineTo(-25, -4);
+        } else {
+          g.moveTo(-14, -7);
+          g.quadraticCurveTo(0, -1, 14, -7);
+        }
+        g.stroke();
+        g.restore();
+        return headCenter;
+      }
+
+      function drawDumbbell(pos, angleDeg, radiusX, radiusY, labelText) {
+        const g = bodyCtx();
+        g.save();
+        g.translate(pos.x, pos.y);
+        g.rotate(deg2rad(angleDeg));
+
+        g.strokeStyle = '#9DB5A8';
+        g.lineWidth = 4;
+        g.beginPath();
+        g.moveTo(-radiusX, 0);
+        g.lineTo(radiusX, 0);
+        g.stroke();
+
+        g.fillStyle = '#4B6357';
+        g.strokeStyle = '#CFE0D7';
+        g.lineWidth = 1.8;
+        g.beginPath();
+        g.roundRect(-radiusX - 7, -radiusY, 10, radiusY * 2, 3);
+        g.fill();
+        g.stroke();
+        g.beginPath();
+        g.roundRect(radiusX - 3, -radiusY, 10, radiusY * 2, 3);
+        g.fill();
+        g.stroke();
+
+        if (labelText && renderMode === 'full') {
+          g.fillStyle = '#FFFFFF';
+          g.font = '700 10px sans-serif';
+          g.textAlign = 'center';
+          g.fillText(labelText, 0, radiusY + 13);
+        }
+        g.restore();
+      }
+
+      // Soft contact shadow under a foot; fades as the foot leaves the floor
+      function groundShadow(x, footY, w) {
+        if (renderMode !== 'full') return;
+        const a = clamp(1 - (FLOOR_Y - footY) / 80, 0, 1) * 0.4;
+        if (a < 0.03) return;
+        ctx.save();
+        ctx.fillStyle = `rgba(0, 0, 0, ${a.toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(x, FLOOR_Y + 3, w, 4.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFoot(ankle, toeOffset, heelLift, color, isError) {
+        const g = bodyCtx();
+        const heel = { x: ankle.x - 10, y: ankle.y + 8 - heelLift };
+        const toe = { x: ankle.x + toeOffset, y: ankle.y + 8 };
+        groundShadow((heel.x + toe.x) / 2, toe.y, 24);
+        g.save();
+        g.lineCap = 'round';
+        g.strokeStyle = OUTLINE;
+        g.lineWidth = 12;
+        g.beginPath();
+        g.moveTo(heel.x, heel.y);
+        g.lineTo(toe.x, toe.y);
+        g.stroke();
+        g.strokeStyle = isError && heelLift > 3 ? COLORS.errorRed : color;
+        g.lineWidth = 9;
+        g.beginPath();
+        g.moveTo(heel.x, heel.y);
+        g.lineTo(toe.x, toe.y);
+        g.stroke();
+        g.restore();
+        return { heel, toe };
+      }
+
+      function drawFootFront(ankle, color) {
+        const g = bodyCtx();
+        groundShadow(ankle.x, ankle.y + 6, 16);
+        g.save();
+        g.lineCap = 'round';
+        g.strokeStyle = OUTLINE;
+        g.lineWidth = 12;
+        g.beginPath();
+        g.moveTo(ankle.x - 8, ankle.y + 6);
+        g.lineTo(ankle.x + 8, ankle.y + 6);
+        g.stroke();
+        g.strokeStyle = color;
+        g.lineWidth = 9;
+        g.beginPath();
+        g.moveTo(ankle.x - 8, ankle.y + 6);
+        g.lineTo(ankle.x + 8, ankle.y + 6);
+        g.stroke();
+        g.restore();
+      }
+
+      // Arrow shape is drawn now; its label becomes a cue chosen at the end of the frame
+      function drawForceArrow(x1, y1, x2, y2, color, label, alpha) {
+        if (renderMode !== 'full' || alpha <= 0.05) return;
+        ctx.save();
+        ctx.globalAlpha = clamp(alpha, 0, 1);
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 3.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+        const ang = Math.atan2(y2 - y1, x2 - x1);
+        const headLen = 11;
+        ctx.beginPath();
+        ctx.moveTo(x2, y2);
+        ctx.lineTo(x2 - headLen * Math.cos(ang - 0.45), y2 - headLen * Math.sin(ang - 0.45));
+        ctx.lineTo(x2 - headLen * Math.cos(ang + 0.45), y2 - headLen * Math.sin(ang + 0.45));
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        if (label) {
+          frameCues.push({ kind: 'arrow', text: label, x: (x1 + x2) / 2, y: Math.min(y1, y2) - 10, color, alpha });
+        }
+      }
+
+      // Callouts are collected; drawFrame shows only the most important one on the canvas
+      function drawCallout(x, y, text, type) {
+        if (renderMode !== 'full') return;
+        frameCues.push({ kind: 'callout', text, type, x, y });
+      }
+
+      function drawCalloutBox(x, y, text, type) {
+        const isWarn = type === 'error';
+        const bg = isWarn ? 'rgba(127, 29, 29, 0.94)' : 'rgba(20, 48, 34, 0.94)';
+        const border = isWarn ? '#F87171' : '#34D399';
+        const fg = isWarn ? '#FEE2E2' : '#D1FAE5';
+        ctx.save();
+        ctx.font = '700 14px "Noto Sans TC", sans-serif';
+        const w = ctx.measureText(text).width + 24;
+        const h = 30;
+        const cx = clamp(x, w / 2 + 12, 720 - w / 2 - 12);
+        const cy = clamp(y, 84, 430);
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(cx - w / 2, cy - h / 2, w, h, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, cx, cy + 0.5);
+        ctx.restore();
+      }
+
+      function drawArrowLabel(cue) {
+        ctx.save();
+        ctx.globalAlpha = clamp(cue.alpha, 0, 1);
+        ctx.font = '800 14px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(10, 18, 14, 0.85)';
+        ctx.strokeText(cue.text, cue.x, cue.y);
+        ctx.fillStyle = cue.color;
+        ctx.fillText(cue.text, cue.x, cue.y);
+        ctx.restore();
+      }
+
+      // Numbered amber tag pointing at an equipment part ("器材怎麼調" mode)
+      const CIRCLED = ['①', '②', '③', '④'];
+      function drawSetupTag(index, pt, dx, dy, text, showText) {
+        ctx.save();
+        const label = `${CIRCLED[index] || index + 1} ${text}`;
+        if (showText) {
+          ctx.font = '800 14px "Noto Sans TC", sans-serif';
+          const w = ctx.measureText(label).width + 22;
+          const h = 30;
+          const lx = clamp(pt.x + dx, w / 2 + 10, 720 - w / 2 - 10);
+          const ly = clamp(pt.y + dy, 84, 440);
+          ctx.strokeStyle = '#FBBF24';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 3]);
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(lx, ly);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#FBBF24';
+          ctx.beginPath();
+          ctx.roundRect(lx - w / 2, ly - h / 2, w, h, 7);
+          ctx.fill();
+          ctx.fillStyle = '#1F1300';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(label, lx, ly + 0.5);
+        }
+        // Pulsing ring on the part itself
+        ctx.strokeStyle = '#FBBF24';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 11, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#FBBF24';
+        ctx.font = '900 13px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (!showText) {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#1F1300';
+          ctx.font = '900 16px sans-serif';
+          ctx.fillText(String(index + 1), pt.x, pt.y + 1);
+        }
+        ctx.restore();
+      }
+
+      // Cable tower on the left: adjustable pulley carriage, height holes,
+      // weight stack with a selector pin.
+      function drawCableTower(towerX, floorY, pulleyY, stackLiftPx) {
+        const topY = 58;
+        const towerW = 68;
+
+        ctx.save();
+        ctx.fillStyle = '#25362E';
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.fillRect(towerX, floorY - 12, towerW + 18, 12);
+        ctx.strokeRect(towerX, floorY - 12, towerW + 18, 12);
+        ctx.fillRect(towerX, topY, towerW + 22, 12);
+        ctx.strokeRect(towerX, topY, towerW + 22, 12);
+
+        // Guide rods
+        ctx.strokeStyle = '#50695C';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(towerX + 18, topY + 12);
+        ctx.lineTo(towerX + 18, floorY - 12);
+        ctx.moveTo(towerX + 50, topY + 12);
+        ctx.lineTo(towerX + 50, floorY - 12);
+        ctx.stroke();
+
+        // Front upright with height-adjustment holes
+        const colX = towerX + towerW - 4;
+        ctx.fillStyle = '#33483D';
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.fillRect(colX, topY + 12, 12, floorY - topY - 24);
+        ctx.strokeRect(colX, topY + 12, 12, floorY - topY - 24);
+        ctx.fillStyle = '#16221C';
+        for (let y = topY + 26; y < floorY - 24; y += 16) {
+          ctx.beginPath();
+          ctx.arc(colX + 6, y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Weight stack: top plates move together, selector pin under them
+        const plateCount = 7;
+        const plateH = 10;
+        const plateGap = 3;
+        const baseStackY = floorY - 24 - plateCount * (plateH + plateGap);
+        const activeTopY = baseStackY - stackLiftPx;
+        for (let i = 0; i < plateCount; i++) {
+          const isMoving = i < 4;
+          const py = (isMoving ? activeTopY : baseStackY) + i * (plateH + plateGap);
+          ctx.fillStyle = isMoving ? '#4F6E5D' : '#2C3D34';
+          ctx.strokeStyle = isMoving ? '#8BB09C' : '#43594D';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(towerX + 10, py, 48, plateH, 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        const pin = { x: towerX + 62, y: activeTopY + 3 * (plateH + plateGap) + plateH / 2 };
+        ctx.fillStyle = '#F59E0B';
+        ctx.beginPath();
+        ctx.roundRect(pin.x - 6, pin.y - 2.5, 12, 5, 2);
+        ctx.fill();
+
+        // Pulley carriage clamped on the upright
+        const wheelX = towerX + towerW + 10;
+        ctx.fillStyle = '#4F6E5D';
+        ctx.strokeStyle = '#8BB09C';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(colX - 4, pulleyY - 13, 20, 26, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#6A8B7A';
+        ctx.beginPath();
+        ctx.arc(wheelX, pulleyY, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#D1E2D9';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Cable inside the tower
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(towerX + 34, activeTopY);
+        ctx.lineTo(towerX + 34, topY + 12);
+        ctx.lineTo(wheelX, topY + 12);
+        ctx.lineTo(wheelX, pulleyY);
+        ctx.stroke();
+        ctx.restore();
+
+        anchor('pulley', { x: wheelX, y: pulleyY });
+        anchor('pin', pin);
+        return { x: wheelX, y: pulleyY };
+      }
+
+      // ============================================================
+      // 5. EXERCISE-SPECIFIC BIOMECHANICAL ANIMATORS
+      //    Each returns { phaseText, phaseType }
+      // ============================================================
+      function renderDbSquat(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // 0..0.48 eccentric down, 0.48..0.60 pause, 0.60..0.88 explosive up, 0.88..1.0 reset
+        let depth = 0;
+        let phaseText = '起始準備';
+        let phaseType = 'control';
+        let explosiveGlow = 0;
+
+        if (p < 0.48) {
+          depth = easeInOutQuad(p / 0.48);
+          phaseText = '慢慢蹲下（2 秒）';
+          phaseType = 'control';
+        } else if (p < 0.58) {
+          depth = 1;
+          phaseText = '蹲到底停一下';
+          phaseType = 'peak';
+        } else if (p < 0.86) {
+          const u = (p - 0.58) / 0.28;
+          depth = 1 - easeOutCubic(u);
+          phaseText = isError ? '重心歪掉起身' : '腳跟用力踩地站起！';
+          phaseType = isError ? 'error' : 'explosive';
+          explosiveGlow = Math.sin(u * Math.PI);
+        } else {
+          depth = 0;
+          phaseText = '站直站穩';
+          phaseType = 'control';
+        }
+
+        const ankleX = 350;
+        const heelLift = isError ? depth * 15 : 0;
+        const ankle = { x: ankleX, y: floorY - 9 - heelLift };
+        const hip = {
+          x: ankleX - (isError ? 26 : 52) * depth,
+          y: lerp(236, 310, depth)
+        };
+
+        // 2-Bone IK Leg (thigh = 84, shin = 82)
+        const legIK = solve2BoneIK(hip, ankle, 84, 82, -1); // knee bends forward (+x) -> -1 in screen coords when hip->ankle goes down-right
+
+        // Torso angle: 0 is straight up (-90 in FK)
+        const torsoLean = isError ? lerp(8, 56, depth) : lerp(6, 28, depth);
+        const shoulder = fkPoint(hip, 92, -90 + torsoLean);
+
+        // Back leg slightly offset
+        const backAnkle = { x: ankle.x - 16, y: ankle.y };
+        const backHip = { x: hip.x - 10, y: hip.y };
+        const backLeg = solve2BoneIK(backHip, backAnkle, 84, 82, -1);
+        drawFoot(backAnkle, 28, heelLift, COLORS.backLimb, isError);
+        drawLimb(backHip, backLeg.joint, 14, COLORS.backLimb);
+        drawLimb(backLeg.joint, backLeg.end, 12, COLORS.backLimb);
+
+        // Muscle glows (quad & glutes)
+        if (!isError) {
+          const glow = 0.2 + depth * 0.4 + explosiveGlow * 0.5;
+          drawMuscleGlow(lerpPt(hip, legIK.joint, 0.45), 34, 18, 25, COLORS.glowHit, glow);
+          drawMuscleGlow(hip, 24, 20, 0, COLORS.glowHit, glow * 0.8);
+        } else {
+          drawMuscleGlow(lerpPt(hip, shoulder, 0.35), 24, 34, torsoLean, COLORS.errorRed, 0.4 + depth * 0.4);
+        }
+
+        // Front leg
+        drawFoot(ankle, 32, heelLift, COLORS.frontLimb, isError);
+        drawLimb(hip, legIK.joint, 16, COLORS.frontLimb);
+        drawLimb(legIK.joint, legIK.end, 14, COLORS.frontLimb);
+
+        // Torso
+        drawTorsoSide(hip, shoulder, 22, isError ? '#E8D5D5' : COLORS.torso);
+
+        // Head facing right
+        drawHeadWithCap(shoulder, torsoLean * 0.45, +1, COLORS.cap, isError);
+
+        // Arm holding dumbbell at side
+        const elbow = fkPoint(shoulder, 52, 95 + torsoLean * 0.2);
+        const hand = fkPoint(elbow, 48, 86);
+        drawLimb(shoulder, elbow, 12, COLORS.frontLimb);
+        drawLimb(elbow, hand, 10, COLORS.frontLimb);
+        drawDumbbell(hand, 0, 14, 11, '啞鈴');
+
+        drawJoint(hip, 5);
+        drawJoint(legIK.joint, 5);
+        drawJoint(shoulder, 5);
+
+        if (!isError && explosiveGlow > 0.15) {
+          drawForceArrow(hip.x - 65, hip.y + 40, hip.x - 65, hip.y - 45, COLORS.arrowGold, '腳用力踩、站起來', explosiveGlow);
+        }
+        if (isError && depth > 0.35) {
+          drawCallout(shoulder.x + 88, shoulder.y - 24, '❌ 駝背、身體往前倒', 'error');
+          drawCallout(ankle.x + 48, floorY - 30, '❌ 腳跟翹起不穩', 'error');
+        } else if (!isError && depth > 0.7) {
+          drawCallout(hip.x - 85, hip.y - 25, '✅ 屁股往後坐・腳跟踩住', 'ok');
+        }
+
+        track(hip);
+        anchor('dumbbell', hand);
+        return { phaseText, phaseType };
+      }
+
+      function renderSplitSquat(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // Draw Bench behind athlete (on left)
+        const benchX = 150;
+        const benchW = 145;
+        const benchTopY = 310;
+        ctx.save();
+        ctx.fillStyle = COLORS.equip;
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        // Bench legs
+        ctx.fillRect(benchX + 18, benchTopY + 14, 12, floorY - benchTopY - 14);
+        ctx.fillRect(benchX + benchW - 30, benchTopY + 14, 12, floorY - benchTopY - 14);
+        // Bench pad
+        ctx.beginPath();
+        ctx.roundRect(benchX, benchTopY, benchW, 18, 5);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        let depth = 0;
+        let phaseText = '起始準備';
+        let phaseType = 'control';
+        let explosiveGlow = 0;
+
+        if (p < 0.48) {
+          depth = easeInOutQuad(p / 0.48);
+          phaseText = '後膝直直往下沉';
+          phaseType = 'control';
+        } else if (p < 0.58) {
+          depth = 1;
+          phaseText = '前腳踩穩、蹲到底';
+          phaseType = 'peak';
+        } else if (p < 0.86) {
+          const u = (p - 0.58) / 0.28;
+          depth = 1 - easeOutCubic(u);
+          phaseText = isError ? '膝蓋往前衝硬撐' : '前腳跟用力推起！';
+          phaseType = isError ? 'error' : 'explosive';
+          explosiveGlow = Math.sin(u * Math.PI);
+        } else {
+          depth = 0;
+          phaseText = '站直停一下';
+          phaseType = 'control';
+        }
+
+        // Front foot planted well forward in correct, too close to bench in error
+        const frontFootX = isError ? 355 : 435;
+        const heelLift = isError ? depth * 14 : 0;
+        const frontAnkle = { x: frontFootX, y: floorY - 9 - heelLift };
+        anchor('bench', { x: benchX + benchW / 2, y: benchTopY + 4 });
+        const backAnkle = { x: benchX + benchW - 22, y: benchTopY - 6 };
+
+        const hip = {
+          x: lerp(355, isError ? 378 : 352, depth),
+          y: lerp(236, 304, depth)
+        };
+
+        // Back leg (on bench)
+        const backLeg = solve2BoneIK(hip, backAnkle, 82, 82, +1);
+        drawLimb(hip, backLeg.joint, 14, COLORS.backLimb);
+        drawLimb(backLeg.joint, backLeg.end, 12, COLORS.backLimb);
+        drawFoot(backAnkle, -18, 0, COLORS.backLimb, false);
+
+        // Front leg
+        const frontLeg = solve2BoneIK(hip, frontAnkle, 84, 82, -1);
+        if (!isError) {
+          const g = 0.2 + depth * 0.45 + explosiveGlow * 0.5;
+          drawMuscleGlow(lerpPt(hip, frontLeg.joint, 0.5), 32, 18, 20, COLORS.glowHit, g);
+        } else {
+          drawMuscleGlow(frontLeg.joint, 22, 22, 0, COLORS.errorRed, 0.35 + depth * 0.5);
+        }
+
+        drawFoot(frontAnkle, 32, heelLift, COLORS.frontLimb, isError);
+        drawLimb(hip, frontLeg.joint, 16, COLORS.frontLimb);
+        drawLimb(frontLeg.joint, frontLeg.end, 14, COLORS.frontLimb);
+
+        // Torso
+        const torsoLean = isError ? lerp(-4, -14, depth) : lerp(10, 16, depth);
+        const shoulder = fkPoint(hip, 90, -90 + torsoLean);
+        drawTorsoSide(hip, shoulder, 21, isError ? '#E8D5D5' : COLORS.torso);
+        drawHeadWithCap(shoulder, torsoLean * 0.5, +1, COLORS.cap, isError);
+
+        // Arms with dumbbells
+        const elbow = fkPoint(shoulder, 50, 95);
+        const hand = fkPoint(elbow, 46, 90);
+        drawLimb(shoulder, elbow, 12, COLORS.frontLimb);
+        drawLimb(elbow, hand, 10, COLORS.frontLimb);
+        drawDumbbell(hand, 0, 14, 10, '');
+
+        drawJoint(hip, 5);
+        drawJoint(frontLeg.joint, 5);
+        drawJoint(shoulder, 5);
+
+        if (!isError && explosiveGlow > 0.15) {
+          drawForceArrow(frontAnkle.x + 56, frontAnkle.y - 10, frontAnkle.x + 56, frontAnkle.y - 95, COLORS.arrowGold, '前腳踩穩推起', explosiveGlow);
+        }
+        if (isError && depth > 0.35) {
+          drawCallout(frontLeg.joint.x + 65, frontLeg.joint.y - 26, '❌ 站太近、膝蓋往前衝', 'error');
+          drawCallout(shoulder.x - 45, shoulder.y - 20, '❌ 身體往後仰', 'error');
+        } else if (!isError && depth > 0.6) {
+          drawCallout(frontLeg.joint.x + 62, frontLeg.joint.y - 22, '✅ 前腳小腿接近垂直・腳跟踩住', 'ok');
+        }
+
+        track(hip);
+        return { phaseText, phaseType };
+      }
+
+      function renderCableRotation(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // 0..0.18 setup, 0.18..0.44 explosive pull across, 0.44..0.56 hold, 0.56..1.0 slow controlled return
+        let rot = 0; // 0 = facing cable (left-ish), 1 = rotated right across body
+        let phaseText = '準備姿勢';
+        let phaseType = 'control';
+        let explosiveGlow = 0;
+
+        if (p < 0.15) {
+          rot = 0;
+          phaseText = '雙腳微蹲準備';
+          phaseType = 'control';
+        } else if (p < 0.42) {
+          const u = (p - 0.15) / 0.27;
+          rot = easeOutCubic(u);
+          phaseText = isError ? '只用手臂甩、腰硬扭！' : '後腳蹬轉・快速轉身！';
+          phaseType = isError ? 'error' : 'explosive';
+          explosiveGlow = Math.sin(u * Math.PI);
+        } else if (p < 0.54) {
+          rot = 1;
+          phaseText = '拉到底停住';
+          phaseType = 'peak';
+        } else {
+          rot = 1 - easeInOutQuad((p - 0.54) / 0.46);
+          phaseText = '慢慢放回（2 秒）';
+          phaseType = 'control';
+        }
+
+        const pulley = drawCableTower(74, floorY, 212, rot * 48);
+
+        // Athlete stands at X=430 facing front-left initially, rotating right
+        const baseX = 435;
+        const leftFoot = { x: baseX - 54, y: floorY - 8 };
+        const rightFoot = { x: baseX + 54, y: floorY - 8 };
+
+        // Rear foot (left foot, closer to cable) pivots on ball of foot when correct!
+        const rearHeelLift = isError ? 0 : rot * 22;
+        const leftAnkle = { x: leftFoot.x + rot * (isError ? 0 : 12), y: floorY - 12 - rearHeelLift };
+        const rightAnkle = { x: rightFoot.x, y: floorY - 12 };
+
+        const pelvisX = baseX + rot * (isError ? 6 : 22);
+        const pelvisY = 266;
+        const hipL = { x: pelvisX - 20 + rot * (isError ? 4 : 18), y: pelvisY };
+        const hipR = { x: pelvisX + 20 - rot * (isError ? 2 : 6), y: pelvisY };
+
+        const legL = solve2BoneIK(hipL, leftAnkle, 66, 66, -1);
+        const legR = solve2BoneIK(hipR, rightAnkle, 66, 66, +1);
+
+        // Pivot arc indicator on floor under rear foot
+        if (!isError && rot > 0.1) {
+          ctx.save();
+          ctx.strokeStyle = COLORS.arrowGold;
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.arc(leftFoot.x + 12, floorY - 4, 24, Math.PI * 0.9, Math.PI * (0.9 + rot * 0.6));
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Draw legs
+        drawLimb(hipL, legL.joint, 14, COLORS.backLimb);
+        drawLimb(legL.joint, legL.end, 12, COLORS.backLimb);
+        drawFoot(leftAnkle, 22, rearHeelLift, COLORS.backLimb, isError);
+
+        drawLimb(hipR, legR.joint, 16, COLORS.frontLimb);
+        drawLimb(legR.joint, legR.end, 14, COLORS.frontLimb);
+        drawFoot(rightAnkle, 24, 0, COLORS.frontLimb, false);
+
+        // Torso twisting from left toward right
+        const chestCenter = {
+          x: pelvisX + rot * 26,
+          y: 176
+        };
+        const shoulderWidth = lerp(24, 14, Math.abs(rot - 0.5) * 1.4);
+        const shL = { x: chestCenter.x - shoulderWidth + rot * 38, y: chestCenter.y };
+        const shR = { x: chestCenter.x + shoulderWidth - rot * 8, y: chestCenter.y };
+
+        // Core oblique glow
+        if (!isError) {
+          drawMuscleGlow({ x: pelvisX + 10, y: 220 }, 30, 38, 12, COLORS.glowHit, 0.2 + rot * 0.5 + explosiveGlow * 0.4);
+        } else {
+          drawMuscleGlow({ x: pelvisX, y: 245 }, 26, 22, 0, COLORS.errorRed, 0.35 + rot * 0.55);
+        }
+
+        // Draw torso polygon
+        drawTorsoFront(hipL, hipR, shR, shL, isError ? '#D9B8B8' : COLORS.torso);
+
+        // Head looking slightly toward target direction
+        drawHeadWithCap(chestCenter, 0, rot > 0.55 ? +1 : -1, COLORS.cap, isError);
+
+        // Hands sweeping across chest level
+        const hand = {
+          x: lerp(335, 530, rot),
+          y: 204 + Math.sin(rot * Math.PI) * 8
+        };
+
+        // Cable from pulley to handle
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x, pulley.y);
+        ctx.lineTo(hand.x, hand.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Arms to handle (preserve clean bend)
+        const armL = solve2BoneIK(shL, hand, 48, 46, +1);
+        const armR = solve2BoneIK(shR, hand, 48, 46, +1);
+        drawLimb(shL, armL.joint, 11, COLORS.backLimb);
+        drawLimb(armL.joint, armL.end, 10, COLORS.backLimb);
+        drawLimb(shR, armR.joint, 12, COLORS.frontLimb);
+        drawLimb(armR.joint, armR.end, 11, COLORS.frontLimb);
+        drawJoint(hand, 6, '#FBBF24', '#FFFFFF');
+
+        if (!isError && explosiveGlow > 0.15) {
+          drawForceArrow(370, 145, 520, 145, COLORS.arrowGold, '屁股轉、帶著手轉過去', explosiveGlow);
+        }
+        if (isError && rot > 0.35) {
+          drawCallout(leftAnkle.x - 10, floorY - 36, '❌ 後腳釘死沒轉開', 'error');
+          drawCallout(pelvisX, 240, '❌ 只用腰硬扭', 'error');
+        } else if (!isError && rot > 0.45) {
+          drawCallout(leftAnkle.x + 25, floorY - 46, '✅ 後腳跟順勢蹬轉', 'ok');
+        }
+        drawTopInset(isError
+          ? { hipDeg: 6 * rot, shDeg: 80 * rot, isError: true, note: '❌ 屁股沒轉，只扭腰' }
+          : { hipDeg: 80 * Math.min(1, rot * 1.25), shDeg: 90 * rot, isError: false, note: '✅ 屁股先轉，肩膀跟著轉' });
+
+        track(hand);
+        return { phaseText, phaseType };
+      }
+
+      function renderPallofPress(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // 0..0.32 press forward, 0.32..0.68 isometric 2s hold, 0.68..1.0 return
+        let ext = 0;
+        let phaseText = '起始預備';
+        let phaseType = 'control';
+
+        if (p < 0.30) {
+          ext = easeInOutQuad(p / 0.30);
+          phaseText = '筆直往前推出';
+          phaseType = 'control';
+        } else if (p < 0.70) {
+          ext = 1;
+          phaseText = isError ? '身體被滑輪拉歪！' : '頂住不被拉歪 2 秒！';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          ext = 1 - easeInOutQuad((p - 0.70) / 0.30);
+          phaseText = '穩定收回胸前';
+          phaseType = 'control';
+        }
+
+        const pulley = drawCableTower(74, floorY, 214, ext * 16);
+
+        const baseX = 430;
+        const leanErr = isError ? -24 * ext : 0; // pulled sideways toward left cable!
+        const shoulderHike = isError ? -12 * ext : 0;
+
+        const hipL = { x: baseX - 24 + leanErr * 0.4, y: 266 };
+        const hipR = { x: baseX + 24 + leanErr * 0.4, y: 266 };
+        const ankleL = { x: baseX - 38, y: floorY - 12 };
+        const ankleR = { x: baseX + 38, y: floorY - 12 };
+
+        const legL = solve2BoneIK(hipL, ankleL, 66, 66, -1);
+        const legR = solve2BoneIK(hipR, ankleR, 66, 66, +1);
+
+        drawLimb(hipL, legL.joint, 14, COLORS.backLimb);
+        drawLimb(legL.joint, legL.end, 12, COLORS.backLimb);
+        drawFoot(ankleL, 20, 0, COLORS.backLimb, false);
+
+        drawLimb(hipR, legR.joint, 15, COLORS.frontLimb);
+        drawLimb(legR.joint, legR.end, 13, COLORS.frontLimb);
+        drawFoot(ankleR, 22, 0, COLORS.frontLimb, false);
+
+        const shL = { x: baseX - 28 + leanErr, y: 174 + shoulderHike };
+        const shR = { x: baseX + 28 + leanErr, y: 174 + shoulderHike };
+        const chest = { x: (shL.x + shR.x) / 2, y: (shL.y + shR.y) / 2 };
+
+        // Core glow
+        if (!isError) {
+          drawMuscleGlow({ x: baseX, y: 222 }, 32, 36, 0, COLORS.glowHit, 0.25 + ext * 0.65);
+        } else {
+          drawMuscleGlow({ x: baseX - 18, y: 215 }, 30, 38, -12, COLORS.errorRed, 0.3 + ext * 0.6);
+        }
+
+        // Torso
+        drawTorsoFront(hipL, hipR, shR, shL, isError ? '#D9B8B8' : COLORS.torso);
+
+        drawHeadWithCap(chest, leanErr * 0.5, 0, COLORS.cap, isError);
+
+        // Hands move forward (visually slightly down-forward in 3/4 view, centered at baseX when correct)
+        const hand = {
+          x: baseX + leanErr * 1.45,
+          y: lerp(196, 212, ext)
+        };
+
+        // Cable
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x, pulley.y);
+        ctx.lineTo(hand.x, hand.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Arms (foreshortened cleanly as they extend forward)
+        const elbowL = { x: lerp(shL.x - 16, hand.x - 16, ext * 0.75), y: lerp(218, hand.y, ext) };
+        const elbowR = { x: lerp(shR.x + 16, hand.x + 16, ext * 0.75), y: lerp(218, hand.y, ext) };
+
+        drawLimb(shL, elbowL, 11, COLORS.backLimb);
+        drawLimb(elbowL, hand, 10, COLORS.backLimb);
+        drawLimb(shR, elbowR, 12, COLORS.frontLimb);
+        drawLimb(elbowR, hand, 11, COLORS.frontLimb);
+        drawJoint(hand, 6, '#38BDF8', '#FFFFFF');
+
+        if (!isError && ext > 0.6) {
+          drawForceArrow(baseX, 230, baseX + 55, 230, COLORS.arrowBlue, '肚子出力頂住側拉', ext);
+          drawCallout(baseX + 100, 145, '✅ 身體保持正直不轉', 'ok');
+        }
+        if (isError && ext > 0.45) {
+          drawCallout(chest.x - 20, 120, '❌ 身體歪向機器＋聳肩', 'error');
+        }
+        drawTopInset(isError
+          ? { hipDeg: -6 * ext, shDeg: -18 * ext, isError: true, note: '❌ 被繩子拉歪了' }
+          : { hipDeg: 0, shDeg: 0, isError: false, note: '✅ 肩膀和屁股都不轉' });
+
+        track(hand);
+        return { phaseText, phaseType };
+      }
+
+      function renderHighLowChop(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        let chop = 0; // 0 = high left reach, 1 = low right hip finish
+        let phaseText = '準備姿勢';
+        let phaseType = 'control';
+        let explosiveGlow = 0;
+
+        if (p < 0.16) {
+          chop = 0;
+          phaseText = '雙手舉高準備';
+          phaseType = 'control';
+        } else if (p < 0.44) {
+          const u = (p - 0.16) / 0.28;
+          chop = easeOutCubic(u);
+          phaseText = isError ? '只有手臂往下扯' : '斜斜往下快速拉！';
+          phaseType = isError ? 'error' : 'explosive';
+          explosiveGlow = Math.sin(u * Math.PI);
+        } else if (p < 0.56) {
+          chop = 1;
+          phaseText = '拉到另一側屁股旁停住';
+          phaseType = 'peak';
+        } else {
+          chop = 1 - easeInOutQuad((p - 0.56) / 0.44);
+          phaseText = '慢慢送回高處';
+          phaseType = 'control';
+        }
+
+        // High pulley!
+        const pulley = drawCableTower(74, floorY, 84, chop * 54);
+
+        const baseX = 435;
+        const rearHeelLift = isError ? 0 : chop * 20;
+        const ankleL = { x: baseX - 54 + (isError ? 0 : chop * 10), y: floorY - 12 - rearHeelLift };
+        const ankleR = { x: baseX + 54, y: floorY - 12 };
+
+        const hipDrop = isError ? 0 : chop * 16;
+        const hipL = { x: baseX - 20 + (isError ? 0 : chop * 16), y: 266 + hipDrop };
+        const hipR = { x: baseX + 20, y: 266 + hipDrop };
+
+        const legL = solve2BoneIK(hipL, ankleL, 66, 66, -1);
+        const legR = solve2BoneIK(hipR, ankleR, 66, 66, +1);
+
+        drawLimb(hipL, legL.joint, 14, COLORS.backLimb);
+        drawLimb(legL.joint, legL.end, 12, COLORS.backLimb);
+        drawFoot(ankleL, 20, rearHeelLift, COLORS.backLimb, isError);
+
+        drawLimb(hipR, legR.joint, 16, COLORS.frontLimb);
+        drawLimb(legR.joint, legR.end, 14, COLORS.frontLimb);
+        drawFoot(ankleR, 24, 0, COLORS.frontLimb, false);
+
+        // Torso flexes/rotates down slightly on chop when correct; rigid upright in error
+        const shL = {
+          x: baseX - 22 + (isError ? 0 : chop * 36),
+          y: 174 + (isError ? 0 : chop * 22)
+        };
+        const shR = {
+          x: baseX + 26 + (isError ? 0 : chop * 10),
+          y: 174 + (isError ? 0 : chop * 28)
+        };
+        const chest = { x: (shL.x + shR.x) / 2, y: (shL.y + shR.y) / 2 };
+
+        // Diagonal Serape Sling glow (Left shoulder -> Right hip)
+        if (!isError) {
+          drawMuscleGlow(lerpPt(shL, hipR, 0.5), 48, 18, 42, COLORS.glowThrow, 0.25 + chop * 0.45 + explosiveGlow * 0.4);
+        } else {
+          drawMuscleGlow({ x: baseX, y: 215 }, 20, 26, 0, COLORS.errorRed, 0.35 + chop * 0.4);
+        }
+
+        drawTorsoFront(hipL, hipR, shR, shL, isError ? '#D9B8B8' : COLORS.torso);
+
+        drawHeadWithCap(chest, isError ? 0 : chop * 10, chop > 0.5 ? +1 : -1, COLORS.capClay, isError);
+
+        // Handle path: from high left overhead to right hip
+        const hand = {
+          x: lerp(330, isError ? 465 : 515, chop),
+          y: lerp(120, isError ? 255 : 285, chop)
+        };
+
+        // Diagonal trajectory guide
+        ctx.save();
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.32)';
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(330, 120);
+        ctx.lineTo(515, 285);
+        ctx.stroke();
+        ctx.restore();
+
+        // Cable
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x, pulley.y);
+        ctx.lineTo(hand.x, hand.y);
+        ctx.stroke();
+        ctx.restore();
+
+        const armL = solve2BoneIK(shL, hand, 48, 48, -1);
+        const armR = solve2BoneIK(shR, hand, 48, 48, +1);
+        drawLimb(shL, armL.joint, 11, COLORS.backLimb);
+        drawLimb(armL.joint, armL.end, 10, COLORS.backLimb);
+        drawLimb(shR, armR.joint, 12, COLORS.frontLimb);
+        drawLimb(armR.joint, armR.end, 11, COLORS.frontLimb);
+        drawJoint(hand, 6, COLORS.glowThrow, '#FFFFFF');
+
+        if (!isError && explosiveGlow > 0.15) {
+          drawForceArrow(365, 130, 485, 240, COLORS.arrowGold, '由高往低斜斜拉下', explosiveGlow);
+        }
+        if (isError && chop > 0.4) {
+          drawCallout(baseX + 80, 155, '❌ 身體沒轉，只用手扯', 'error');
+        } else if (!isError && chop > 0.55) {
+          drawCallout(ankleL.x + 15, floorY - 46, '✅ 後腳轉開・全身帶動斜斬', 'ok');
+        }
+        drawTopInset(isError
+          ? { hipDeg: 0, shDeg: 12 * chop, isError: true, note: '❌ 身體沒轉，只有手在動' }
+          : { hipDeg: 55 * Math.min(1, chop * 1.25), shDeg: 75 * chop, isError: false, note: '✅ 屁股和肩膀一起轉' });
+
+        track(hand);
+        return { phaseText, phaseType };
+      }
+
+      function renderCableExtRot(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // 0..0.38 smooth external rotation, 0.38..0.58 squeeze hold, 0.58..1.0 slow 2s return
+        let rot = 0;
+        let phaseText = '手肘貼緊預備';
+        let phaseType = 'control';
+
+        if (p < 0.36) {
+          rot = easeInOutQuad(p / 0.36);
+          phaseText = isError ? '身體往後仰、用甩的！' : '前臂慢慢往外轉開';
+          phaseType = isError ? 'error' : 'explosive';
+        } else if (p < 0.56) {
+          rot = 1;
+          phaseText = isError ? '手肘離開身體了' : '轉到最開停 1 秒';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          rot = 1 - easeInOutQuad((p - 0.56) / 0.44);
+          phaseText = '慢慢放回（2 秒）';
+          phaseType = 'control';
+        }
+
+        const pulley = drawCableTower(74, floorY, 226, rot * 22);
+
+        const baseX = 430;
+        const leanBack = isError ? rot * 24 : 0;
+
+        const hipL = { x: baseX - 22, y: 266 };
+        const hipR = { x: baseX + 22, y: 266 };
+        const ankleL = { x: baseX - 32, y: floorY - 12 };
+        const ankleR = { x: baseX + 32, y: floorY - 12 };
+
+        const legL = solve2BoneIK(hipL, ankleL, 66, 66, -1);
+        const legR = solve2BoneIK(hipR, ankleR, 66, 66, +1);
+
+        drawLimb(hipL, legL.joint, 14, COLORS.backLimb);
+        drawLimb(legL.joint, legL.end, 12, COLORS.backLimb);
+        drawFoot(ankleL, 20, 0, COLORS.backLimb, false);
+
+        drawLimb(hipR, legR.joint, 15, COLORS.frontLimb);
+        drawLimb(legR.joint, legR.end, 13, COLORS.frontLimb);
+        drawFoot(ankleR, 22, 0, COLORS.frontLimb, false);
+
+        const shL = { x: baseX - 26 + leanBack, y: 170 };
+        const shR = { x: baseX + 26 + leanBack, y: 170 };
+        const chest = { x: (shL.x + shR.x) / 2, y: 170 };
+
+        // Posterior rotator cuff glow at right shoulder
+        if (!isError) {
+          drawMuscleGlow(shR, 24, 24, 0, COLORS.glowThrow, 0.25 + rot * 0.65);
+        } else {
+          drawMuscleGlow({ x: baseX + 12, y: 230 }, 24, 28, 0, COLORS.errorRed, 0.3 + rot * 0.5);
+        }
+
+        // Torso
+        drawTorsoFront(hipL, hipR, shR, shL, isError ? '#D9B8B8' : COLORS.torso);
+
+        drawHeadWithCap(chest, leanBack * 0.4, 0, COLORS.capClay, isError);
+
+        // Non-working left arm relaxed at side
+        const elbowL = fkPoint(shL, 48, 102);
+        const handL = fkPoint(elbowL, 44, 95);
+        drawLimb(shL, elbowL, 11, COLORS.backLimb);
+        drawLimb(elbowL, handL, 10, COLORS.backLimb);
+
+        // Working RIGHT arm (farther from cable on left, pulling outward to right)
+        // Correct: elbow stays strictly pinned to ribcage!
+        const elbowR = {
+          x: shR.x + (isError ? 8 + rot * 38 : 6),
+          y: shR.y + 54 - (isError ? rot * 14 : 0)
+        };
+
+        // Forearm rotates outward from across belly (pointing left) to outward right
+        const forearmLen = 54;
+        const forearmAngle = lerp(175, 10, rot); // 175=across belly left, 10=pointing out right
+        const handR = {
+          x: elbowR.x + Math.cos(deg2rad(forearmAngle)) * forearmLen * 0.95,
+          y: elbowR.y + Math.sin(deg2rad(forearmAngle)) * 14
+        };
+
+        // Cable passes smoothly in front of torso to right hand
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x, pulley.y);
+        ctx.lineTo(handR.x, handR.y);
+        ctx.stroke();
+        ctx.restore();
+
+        drawLimb(shR, elbowR, 13, COLORS.frontLimb);
+        drawLimb(elbowR, handR, 11, COLORS.frontLimb);
+        drawJoint(handR, 6, COLORS.glowThrow, '#FFFFFF');
+
+        // Pin Anchor Indicator on Right Elbow
+        ctx.save();
+        ctx.strokeStyle = isError ? COLORS.errorRed : '#34D399';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(elbowR.x, elbowR.y, 11, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        if (!isError) {
+          drawCallout(elbowR.x + 88, elbowR.y + 28, '✅ 手肘貼住腰側（像夾一張紙）', 'ok');
+          if (rot > 0.25) {
+            drawForceArrow(elbowR.x - 10, elbowR.y - 36, elbowR.x + 58, elbowR.y - 36, COLORS.arrowGold, '前臂向外旋轉', rot);
+          }
+        } else if (rot > 0.35) {
+          drawCallout(elbowR.x + 76, elbowR.y + 18, '❌ 手肘離開身體！', 'error');
+          drawCallout(chest.x + 35, 118, '❌ 身體往後仰', 'error');
+        }
+        drawTopInset(isError
+          ? { mode: 'extrot', forearmDeg: lerp(-150, -10, rot), elbowDrift: 22 * rot, isError: true, note: '❌ 手肘離開身體' }
+          : { mode: 'extrot', forearmDeg: lerp(-150, -25, rot), elbowDrift: 0, isError: false, note: '✅ 手肘貼身、只轉前臂' });
+
+        track(handR);
+        return { phaseText, phaseType };
+      }
+
+      function renderFacePull(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        let pull = 0;
+        let phaseText = '雙手伸直預備';
+        let phaseType = 'control';
+
+        if (p < 0.34) {
+          pull = easeInOutQuad(p / 0.34);
+          phaseText = isError ? '拉太低＋聳肩' : '往額頭拉開成 W 字';
+          phaseType = isError ? 'error' : 'control';
+        } else if (p < 0.58) {
+          pull = 1;
+          phaseText = isError ? '脖子旁的肌肉太用力' : '兩邊肩胛骨夾緊停 1 秒！';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          pull = 1 - easeInOutQuad((p - 0.58) / 0.42);
+          phaseText = '慢慢伸直放回（2 秒）';
+          phaseType = 'control';
+        }
+
+        const pulley = drawCableTower(74, floorY, 138, pull * 34);
+
+        // Athlete stands at X=470 facing left toward cable tower
+        const baseX = 470;
+        const ankleL = { x: baseX - 28, y: floorY - 12 };
+        const ankleR = { x: baseX + 26, y: floorY - 12 };
+        const hip = { x: baseX + 8, y: 266 };
+
+        const legL = solve2BoneIK(hip, ankleL, 68, 68, +1);
+        const legR = solve2BoneIK(hip, ankleR, 68, 68, +1);
+
+        drawLimb(hip, legL.joint, 14, COLORS.backLimb);
+        drawLimb(legL.joint, legL.end, 12, COLORS.backLimb);
+        drawFoot(ankleL, -22, 0, COLORS.backLimb, false);
+
+        drawLimb(hip, legR.joint, 16, COLORS.frontLimb);
+        drawLimb(legR.joint, legR.end, 14, COLORS.frontLimb);
+        drawFoot(ankleR, -22, 0, COLORS.frontLimb, false);
+
+        const torsoLean = isError ? -10 * pull : 6;
+        const shoulder = fkPoint(hip, 94, -90 + torsoLean);
+        const shPulled = {
+          x: shoulder.x,
+          y: shoulder.y - (isError ? pull * 14 : 0) // shoulder shrug in error!
+        };
+
+        // Rear delt & scapular glow
+        if (!isError) {
+          drawMuscleGlow(shPulled, 28, 24, 0, COLORS.glowThrow, 0.25 + pull * 0.65);
+        } else {
+          drawMuscleGlow({ x: shPulled.x + 8, y: shPulled.y - 12 }, 26, 18, 0, COLORS.errorRed, 0.35 + pull * 0.5);
+        }
+
+        drawTorsoSide(hip, shPulled, 22, isError ? '#D9B8B8' : COLORS.torso);
+        const head = drawHeadWithCap(shPulled, torsoLean * 0.3, -1, COLORS.capClay, isError);
+
+        // Arm target: Correct pulls high to forehead/ears with elbow up & hand behind elbow; Error pulls low to chest/belly
+        const elbow = {
+          x: lerp(shPulled.x - 42, isError ? shPulled.x + 12 : shPulled.x + 28, pull),
+          y: lerp(shPulled.y + 4, isError ? shPulled.y + 52 : shPulled.y - 4, pull)
+        };
+        const hand = {
+          x: lerp(shPulled.x - 86, isError ? shPulled.x - 24 : head.x + 6, pull),
+          y: lerp(shPulled.y - 8, isError ? shPulled.y + 48 : head.y - 4, pull)
+        };
+
+        // Double rope cable
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulley.x, pulley.y);
+        ctx.lineTo(hand.x - 28, hand.y + 4);
+        ctx.lineTo(hand.x, hand.y);
+        ctx.stroke();
+        ctx.restore();
+
+        drawLimb(shPulled, elbow, 13, COLORS.frontLimb);
+        drawLimb(elbow, hand, 11, COLORS.frontLimb);
+        drawJoint(hand, 6, COLORS.glowThrow, '#FFFFFF');
+        drawJoint(shPulled, 5);
+
+        if (!isError && pull > 0.55) {
+          drawForceArrow(shPulled.x - 10, shPulled.y - 38, shPulled.x + 48, shPulled.y - 38, COLORS.arrowGold, '大拇指往後轉、夾背', pull);
+          drawCallout(shPulled.x + 95, shPulled.y + 26, '✅ 手拉至額頭高度', 'ok');
+        }
+        if (isError && pull > 0.45) {
+          drawCallout(shPulled.x + 40, shPulled.y - 48, '❌ 聳肩！', 'error');
+          drawCallout(hand.x - 45, hand.y + 34, '❌ 拉太低（到胸口）', 'error');
+        }
+
+        track(hand);
+        return { phaseText, phaseType };
+      }
+
+      function renderWristForearm(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // Close-up bench setup
+        const benchX = 120;
+        const benchW = 340;
+        const benchTopY = 264;
+
+        ctx.save();
+        ctx.fillStyle = COLORS.equip;
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.fillRect(benchX + 40, benchTopY + 26, 20, floorY - benchTopY - 26);
+        ctx.fillRect(benchX + benchW - 60, benchTopY + 26, 20, floorY - benchTopY - 26);
+        ctx.beginPath();
+        ctx.roundRect(benchX, benchTopY, benchW, 28, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#9BB5A8';
+        ctx.font = '700 12px "Noto Sans TC", sans-serif';
+        ctx.fillText('平椅或大腿（前臂貼緊不動）', benchX + 20, benchTopY + 52);
+        ctx.restore();
+
+        // 0..0.38 curl up, 0.38..0.52 squeeze, 0.52..1.0 slow lower
+        let curl = 0;
+        let phaseText = '手腕放鬆伸展';
+        let phaseType = 'control';
+
+        if (p < 0.38) {
+          curl = easeInOutQuad(p / 0.38);
+          phaseText = isError ? '整條手臂離椅甩動' : '手腕往上捲';
+          phaseType = isError ? 'error' : 'explosive';
+        } else if (p < 0.52) {
+          curl = 1;
+          phaseText = isError ? '整隻手臂在借力' : '捲到最高停一下';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          curl = 1 - easeInOutQuad((p - 0.52) / 0.48);
+          phaseText = '慢速下放到底（2 秒）';
+          phaseType = 'control';
+        }
+
+        const shoulder = { x: 175, y: 145 };
+        const liftOff = isError ? curl * 38 : 0; // forearm lifts off bench in error!
+
+        anchor('bench', { x: benchX + 60, y: benchTopY + 6 });
+        const elbow = { x: 245, y: benchTopY - 12 - liftOff * 0.5 };
+        const wrist = { x: 455, y: benchTopY - 12 - liftOff };
+
+        // Forearm flexor glow
+        if (!isError) {
+          drawMuscleGlow(lerpPt(elbow, wrist, 0.42), 54, 22, 0, COLORS.glowThrow, 0.25 + curl * 0.65);
+        } else {
+          drawMuscleGlow(lerpPt(shoulder, elbow, 0.5), 34, 20, 45, COLORS.errorRed, 0.35 + curl * 0.5);
+        }
+
+        // Upper arm & thick forearm
+        drawLimb(shoulder, elbow, 26, COLORS.backLimb);
+        drawLimb(elbow, wrist, 24, COLORS.frontLimb);
+
+        // Hand & Dumbbell extending past bench edge (x=460)
+        const wristAngle = lerp(34, -46, curl);
+        const handTip = fkPoint(wrist, 46, wristAngle);
+        drawLimb(wrist, handTip, 18, COLORS.frontLimb);
+        drawDumbbell(handTip, wristAngle + 90, 22, 16, '3–6 kg');
+
+        drawJoint(elbow, 7);
+        drawJoint(wrist, 7, isError ? COLORS.errorRed : COLORS.glowThrow, '#FFFFFF');
+
+        // Bench anchor lock visual
+        if (!isError) {
+          drawCallout(345, benchTopY - 46, '✅ 前臂貼住椅面不動', 'ok');
+          if (curl > 0.2) {
+            drawForceArrow(515, 295, 515, 210, COLORS.arrowGold, '只有手腕在動', curl);
+          }
+        } else if (curl > 0.3) {
+          drawCallout(355, benchTopY - 72 - liftOff * 0.4, '❌ 前臂離開椅面，整隻手在甩', 'error');
+        }
+
+        track(handTip);
+        return { phaseText, phaseType };
+      }
+
+      // ------------------------------------------------------------
+      // Shared: top-down inset ("從頭頂往下看") for rotation exercises.
+      // The athlete faces up inside the inset. Angles in degrees,
+      // positive = clockwise (turning toward the right of the screen).
+      // ------------------------------------------------------------
+      let insetNoteText = '';
+      function drawTopInset(opts) {
+        if (renderMode !== 'full') return;
+        insetNoteText = '從頭頂往下看：' + opts.note;
+        const x0 = 556;
+        const y0 = 278;
+        const w = 152;
+        const h = 112;
+        const cx = x0 + w / 2;
+        const cy = y0 + 58;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(8, 16, 12, 0.9)';
+        ctx.strokeStyle = '#3B5648';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(x0, y0, w, h, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#9BB5A8';
+        ctx.font = '700 11px "Noto Sans TC", sans-serif';
+        ctx.textBaseline = 'alphabetic';
+        ctx.textAlign = 'left';
+        ctx.fillText('從頭頂往下看', x0 + 8, y0 + 15);
+
+        // Cable machine marker on the left edge
+        ctx.fillStyle = '#587565';
+        ctx.fillRect(x0 + 6, cy - 10, 8, 20);
+        ctx.textAlign = 'left';
+        ctx.font = '700 9px "Noto Sans TC", sans-serif';
+        ctx.fillText('繩索機', x0 + 4, cy + 22);
+
+        function bodyLine(angleDeg, len, color, width) {
+          const r = deg2rad(angleDeg);
+          const dx = (Math.cos(r) * len) / 2;
+          const dy = (Math.sin(r) * len) / 2;
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx - dx, cy - dy);
+          ctx.lineTo(cx + dx, cy + dy);
+          ctx.stroke();
+          return { x: cx + dx, y: cy + dy };
+        }
+
+        if (opts.mode === 'extrot') {
+          // Torso outline (shoulders) fixed, forearm swings out from the elbow.
+          bodyLine(0, 64, COLORS.arrowGold, 6);
+          const elbow = { x: cx + 26 + (opts.elbowDrift || 0), y: cy + 6 };
+          const hand = fkPoint(elbow, 32, opts.forearmDeg);
+          ctx.strokeStyle = '#9BB5A8';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(cx + 30, cy);
+          ctx.lineTo(elbow.x, elbow.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          drawLimb(elbow, hand, 7, COLORS.glowHit);
+          drawJoint(elbow, 4, '#131E18', opts.elbowDrift > 6 ? COLORS.errorRed : '#FFFFFF');
+          ctx.fillStyle = '#E6F0EB';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#9BB5A8';
+          ctx.font = '700 9px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('前臂', hand.x, hand.y - 6);
+        } else {
+          bodyLine(opts.hipDeg, 46, COLORS.glowHit, 8);
+          bodyLine(opts.shDeg, 64, COLORS.arrowGold, 5);
+          // Head with nose tick showing facing direction
+          ctx.fillStyle = '#E6F0EB';
+          ctx.beginPath();
+          ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+          ctx.fill();
+          const nose = fkPoint({ x: cx, y: cy }, 14, opts.shDeg - 90);
+          ctx.strokeStyle = '#E6F0EB';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.lineTo(nose.x, nose.y);
+          ctx.stroke();
+
+          // Legend (fixed position so labels never collide when the lines line up)
+          ctx.font = '800 10px "Noto Sans TC", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillStyle = COLORS.glowHit;
+          ctx.fillText('━ 屁股', x0 + w - 8, y0 + 15);
+          ctx.fillStyle = COLORS.arrowGold;
+          ctx.fillText('━ 肩膀', x0 + w - 8, y0 + 28);
+        }
+
+        ctx.font = '700 10px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = opts.isError ? '#FCA5A5' : '#86EFAC';
+        ctx.fillText(opts.note, cx, y0 + h - 7);
+        ctx.restore();
+      }
+
+      // ------------------------------------------------------------
+      // Sled Push (side view, athlete faces right; floor marks scroll)
+      // ------------------------------------------------------------
+      function renderSledPush(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        // Scrolling floor marks show forward travel
+        const travel = p * 300;
+        ctx.save();
+        ctx.strokeStyle = '#4A6A5A';
+        ctx.lineWidth = 3;
+        for (let k = 0; k < 14; k++) {
+          const x = ((((k * 60 - travel) % 780) + 780) % 780) - 30;
+          ctx.beginPath();
+          ctx.moveTo(x, floorY + 18);
+          ctx.lineTo(x + 26, floorY + 18);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        const lean = isError ? 14 : 45;
+        const hip = isError ? { x: 312, y: 234 } : { x: 292, y: 262 };
+        const shoulder = fkPoint(hip, 92, -90 + lean);
+        const hand = isError
+          ? { x: shoulder.x + 60, y: shoulder.y + 42 }
+          : { x: shoulder.x + 90, y: shoulder.y + 24 };
+
+        // Sled (drawn first so hands overlap the handle)
+        ctx.save();
+        const baseY = floorY - 22;
+        ctx.fillStyle = '#33483D';
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(hand.x - 6, baseY, 150, 16, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Upright handle post
+        ctx.strokeStyle = '#86A394';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(hand.x + 2, hand.y - 6);
+        ctx.lineTo(hand.x + 8, baseY);
+        ctx.stroke();
+        // Weight peg & plates
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(hand.x + 86, baseY);
+        ctx.lineTo(hand.x + 86, baseY - 46);
+        ctx.stroke();
+        for (let i = 0; i < 3; i++) {
+          ctx.fillStyle = '#4F6E5D';
+          ctx.strokeStyle = '#8BB09C';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(hand.x + 56, baseY - 12 - i * 11, 60, 9, 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#CFE0D7';
+        ctx.font = '700 11px "Noto Sans TC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('雪橇車', hand.x + 70, floorY + 12);
+        ctx.restore();
+        anchor('plates', { x: hand.x + 86, y: baseY - 40 });
+        anchor('handle', { x: hand.x + 4, y: hand.y + 4 });
+
+        // Gait: two strides per cycle, legs half a stride apart
+        const strideBack = isError ? -45 : -122;
+        const strideFront = isError ? 24 : 30;
+        const liftH = isError ? 24 : 48;
+
+        function legState(offset) {
+          const s = (p * 2 + offset) % 1;
+          let fx;
+          let fy = floorY - 9;
+          let heelLift = 0;
+          let push = 0;
+          if (s < 0.55) {
+            const u = s / 0.55;
+            fx = hip.x + lerp(strideFront, strideBack, u);
+            heelLift = isError ? 0 : smoothstep((u - 0.45) / 0.55) * 14;
+            push = Math.sin(u * Math.PI);
+          } else {
+            const u = (s - 0.55) / 0.45;
+            fx = hip.x + lerp(strideBack, strideFront, easeInOutQuad(u));
+            fy -= Math.sin(u * Math.PI) * liftH;
+          }
+          const ik = solve2BoneIK(hip, { x: fx, y: fy }, 84, 82, -1);
+          return { knee: ik.joint, ankle: ik.end, heelLift, push };
+        }
+
+        const far = legState(0.5);
+        const near = legState(0);
+
+        // Far leg
+        drawLimb(hip, far.knee, 14, COLORS.backLimb);
+        drawLimb(far.knee, far.ankle, 12, COLORS.backLimb);
+        drawFoot(far.ankle, 26, far.heelLift, COLORS.backLimb, false);
+
+        // Far arm
+        const farHand = { x: hand.x - 4, y: hand.y + 2 };
+        const farArm = solve2BoneIK(shoulder, farHand, 52, 48, +1);
+        drawLimb(shoulder, farArm.joint, 11, COLORS.backLimb);
+        drawLimb(farArm.joint, farArm.end, 10, COLORS.backLimb);
+
+        // Muscle glow on whichever leg is pushing
+        if (!isError) {
+          const pusher = near.push >= far.push ? near : far;
+          drawMuscleGlow(lerpPt(hip, pusher.knee, 0.45), 34, 18, 30, COLORS.glowHit, 0.25 + pusher.push * 0.55);
+          drawMuscleGlow(hip, 24, 20, 0, COLORS.glowHit, 0.2 + pusher.push * 0.4);
+        } else {
+          drawMuscleGlow(lerpPt(shoulder, hand, 0.5), 30, 16, 20, COLORS.errorRed, 0.55);
+        }
+
+        // Near leg
+        drawLimb(hip, near.knee, 16, COLORS.frontLimb);
+        drawLimb(near.knee, near.ankle, 14, COLORS.frontLimb);
+        drawFoot(near.ankle, 28, near.heelLift, COLORS.frontLimb, false);
+
+        // Torso & head
+        drawTorsoSide(hip, shoulder, 22, isError ? '#E8D5D5' : COLORS.torso);
+        drawHeadWithCap(shoulder, lean * 0.8, +1, COLORS.cap, isError);
+
+        // Near arm
+        const nearArm = solve2BoneIK(shoulder, hand, 52, 48, +1);
+        drawLimb(shoulder, nearArm.joint, 12, COLORS.frontLimb);
+        drawLimb(nearArm.joint, nearArm.end, 11, COLORS.frontLimb);
+        drawJoint(hand, 6, '#FBBF24', '#FFFFFF');
+        drawJoint(hip, 5);
+        drawJoint(near.knee, 5);
+        drawJoint(shoulder, 5);
+
+        let phaseText;
+        let phaseType;
+        if (isError) {
+          phaseText = '身體太直、只用手推';
+          phaseType = 'error';
+          drawCallout(shoulder.x - 10, shoulder.y - 62, '❌ 身體站太直，腳蹬不到力', 'error');
+          drawCallout(hand.x + 80, hand.y - 30, '❌ 只靠手往前頂', 'error');
+        } else {
+          phaseText = '一步一步往後蹬地！';
+          phaseType = 'explosive';
+          const pusher = near.push >= far.push ? near : far;
+          drawForceArrow(pusher.ankle.x + 14, floorY - 30, pusher.ankle.x - 52, floorY - 30, COLORS.arrowGold, '往後蹬地', pusher.push);
+          drawCallout(shoulder.x - 30, shoulder.y - 70, '✅ 身體前傾 45 度・背打直', 'ok');
+        }
+
+        return { phaseText, phaseType };
+      }
+
+      // ------------------------------------------------------------
+      // Dumbbell Romanian Deadlift (side view, faces right)
+      // ------------------------------------------------------------
+      function renderDbRdl(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        let h = 0;
+        let phaseText = '站直・膝蓋微彎';
+        let phaseType = 'control';
+        let explosive = 0;
+        let lowering = false;
+
+        if (p < 0.1) {
+          h = 0;
+        } else if (p < 0.52) {
+          h = easeInOutQuad((p - 0.1) / 0.42);
+          lowering = true;
+          phaseText = isError ? '彎腰駝背往下' : '屁股往後推（3 秒）';
+          phaseType = isError ? 'error' : 'control';
+        } else if (p < 0.6) {
+          h = 1;
+          phaseText = isError ? '背拱起來了！' : '大腿後側拉緊';
+          phaseType = isError ? 'error' : 'peak';
+        } else if (p < 0.8) {
+          const u = (p - 0.6) / 0.2;
+          h = 1 - easeOutCubic(u);
+          explosive = Math.sin(u * Math.PI);
+          phaseText = '屁股往前夾・站起！';
+          phaseType = 'explosive';
+        } else {
+          h = 0;
+          phaseText = '站直就好，不要往後仰';
+        }
+
+        const ankle = { x: 360, y: floorY - 9 };
+        const hip = isError
+          ? { x: 348 - 30 * h, y: 238 + 58 * h }
+          : { x: 348 - 62 * h, y: 238 + 16 * h };
+        const lean = isError ? lerp(4, 58, h) : lerp(4, 72, h);
+        const shoulder = fkPoint(hip, 92, -90 + lean);
+
+        // Back leg
+        const backHip = { x: hip.x - 10, y: hip.y };
+        const backAnkle = { x: ankle.x - 16, y: ankle.y };
+        const backLeg = solve2BoneIK(backHip, backAnkle, 84, 82, -1);
+        drawFoot(backAnkle, 28, 0, COLORS.backLimb, false);
+        drawLimb(backHip, backLeg.joint, 14, COLORS.backLimb);
+        drawLimb(backLeg.joint, backLeg.end, 12, COLORS.backLimb);
+
+        const leg = solve2BoneIK(hip, ankle, 84, 82, -1);
+
+        if (!isError) {
+          const g = 0.2 + h * 0.45 + explosive * 0.4;
+          drawMuscleGlow({ x: lerp(hip.x, leg.joint.x, 0.5) - 8, y: lerp(hip.y, leg.joint.y, 0.5) }, 32, 16, 60, COLORS.glowHit, g);
+          drawMuscleGlow({ x: hip.x - 8, y: hip.y }, 24, 20, 0, COLORS.glowHit, g * 0.9);
+        } else {
+          drawMuscleGlow(lerpPt(hip, shoulder, 0.3), 24, 30, lean, COLORS.errorRed, 0.3 + h * 0.5);
+        }
+
+        // Front leg
+        drawFoot(ankle, 32, 0, COLORS.frontLimb, false);
+        drawLimb(hip, leg.joint, 16, COLORS.frontLimb);
+        drawLimb(leg.joint, leg.end, 14, COLORS.frontLimb);
+
+        // Torso: straight when correct, rounded (bulging up) when wrong
+        if (isError) {
+          const mid = lerpPt(hip, shoulder, 0.5);
+          const dx = shoulder.x - hip.x;
+          const dy = shoulder.y - hip.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const bulge = 30 * h;
+          const ctrl = { x: mid.x + (dy / len) * bulge, y: mid.y + (-dx / len) * bulge };
+          drawTorsoCurve(hip, ctrl, shoulder, 22, '#E8D5D5');
+        } else {
+          drawTorsoSide(hip, shoulder, 22, COLORS.torso);
+          if (h > 0.5) {
+            // Straight-edge guide along the back
+            ctx.save();
+            ctx.strokeStyle = COLORS.glowHit;
+            ctx.globalAlpha = (h - 0.5) * 1.6;
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 5]);
+            const a = fkPoint(hip, -24, -90 + lean);
+            const b = fkPoint(hip, 120, -90 + lean);
+            ctx.beginPath();
+            ctx.moveTo(a.x - 4, a.y - 12);
+            ctx.lineTo(b.x - 4, b.y - 12);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        drawHeadWithCap(shoulder, lean * (isError ? 1.0 : 0.7), +1, COLORS.cap, isError);
+
+        // Arms hang straight down holding dumbbells
+        const elbow = fkPoint(shoulder, 52, 90);
+        const hand = fkPoint(elbow, 48, 90);
+        drawLimb(shoulder, elbow, 12, COLORS.frontLimb);
+        drawLimb(elbow, hand, 10, COLORS.frontLimb);
+        drawDumbbell(hand, 0, 14, 11, '啞鈴');
+
+        drawJoint(hip, 5);
+        drawJoint(leg.joint, 5);
+        drawJoint(shoulder, 5);
+
+        if (!isError && lowering && h > 0.1) {
+          drawForceArrow(hip.x + 20, hip.y - 46, hip.x - 44, hip.y - 46, COLORS.arrowBlue, '屁股往後推', 0.85);
+        }
+        if (!isError && explosive > 0.15) {
+          drawForceArrow(hip.x - 50, hip.y - 46, hip.x + 14, hip.y - 46, COLORS.arrowGold, '屁股往前夾', explosive);
+        }
+        if (h > 0.7) {
+          if (isError) {
+            drawCallout(lerp(hip.x, shoulder.x, 0.45), shoulder.y - 72, '❌ 駝背彎腰', 'error');
+            drawCallout(leg.joint.x + 96, leg.joint.y, '❌ 膝蓋彎太多變成蹲', 'error');
+          } else {
+            drawCallout(lerp(hip.x, shoulder.x, 0.45), shoulder.y - 72, '✅ 背是平的', 'ok');
+            drawCallout(leg.joint.x + 90, leg.joint.y, '✅ 膝蓋只微彎', 'ok');
+          }
+        }
+
+        track(hand);
+        anchor('dumbbell', hand);
+        return { phaseText, phaseType };
+      }
+
+      // ------------------------------------------------------------
+      // Lateral Bound (front view, athlete faces the camera)
+      // ------------------------------------------------------------
+      function renderLateralBound(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        const padL = 250;
+        const padR = 470;
+        ctx.save();
+        [padL, padR].forEach((x) => {
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.16)';
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.ellipse(x, floorY + 6, 36, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        const goingRight = p < 0.5;
+        const q = goingRight ? p / 0.5 : (p - 0.5) / 0.5;
+        const from = goingRight ? padL : padR;
+        const to = goingRight ? padR : padL;
+        const dir = goingRight ? 1 : -1;
+
+        let cx;
+        let lift = 0;
+        let depth;
+        let airborne = false;
+        let landed = false;
+        let push = 0;
+        let phaseText;
+        let phaseType = 'control';
+
+        if (q < 0.22) {
+          const u = q / 0.22;
+          cx = from;
+          depth = easeInOutQuad(u);
+          push = smoothstep((u - 0.5) / 0.5);
+          phaseText = '單腳壓低準備';
+        } else if (q < 0.46) {
+          const u = (q - 0.22) / 0.24;
+          cx = lerp(from, to, easeInOutQuad(u));
+          lift = Math.sin(u * Math.PI) * 46;
+          depth = 0.35;
+          airborne = true;
+          push = 1 - u;
+          phaseText = '往側邊用力推出！';
+          phaseType = 'explosive';
+        } else if (q < 0.6) {
+          const u = (q - 0.46) / 0.14;
+          cx = to;
+          depth = easeOutCubic(u);
+          landed = true;
+          phaseText = isError ? '膝蓋往內倒！' : '落地緩衝';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          cx = to;
+          depth = 1 - 0.35 * easeInOutQuad((q - 0.6) / 0.4);
+          landed = true;
+          phaseText = isError ? '站不穩、身體晃' : '停穩 2 秒';
+          phaseType = isError ? 'error' : 'peak';
+        }
+
+        // Which screen-side leg supports the body right now
+        const stanceSide = landed ? dir : -dir;
+        const wobble = isError && landed ? Math.sin(q * 46) * 7 : 0;
+        const pelvisY = 258 + depth * 28 - lift;
+        const pelvisX = cx + wobble;
+
+        const legs = [-1, 1].map((side) => {
+          const hipPt = { x: pelvisX + side * 18, y: pelvisY };
+          const isStance = !airborne && side === stanceSide;
+          let target;
+          if (isStance) {
+            target = { x: cx + side * 22, y: floorY - 10 };
+          } else if (airborne) {
+            target = { x: hipPt.x + side * 8, y: pelvisY + 112 };
+          } else {
+            target = { x: hipPt.x + side * 6, y: pelvisY + 84 };
+          }
+          const caveIn = isError && isStance && landed;
+          const ik = solve2BoneIK(hipPt, target, 66, 66, caveIn ? side : -side);
+          let knee = ik.joint;
+          if (!caveIn) {
+            const mid = lerpPt(hipPt, ik.end, 0.5);
+            knee = { x: lerp(mid.x, knee.x, 0.25), y: knee.y };
+          }
+          return { side, hipPt, knee, ankle: ik.end, isStance, caveIn };
+        });
+
+        // Glow on the working leg
+        const work = legs.find((l) => l.isStance);
+        if (work) {
+          const color = work.caveIn ? COLORS.errorRed : COLORS.glowThrow;
+          drawMuscleGlow(lerpPt(work.hipPt, work.knee, 0.5), 18, 30, 0, color, 0.3 + depth * 0.45);
+        }
+
+        legs.forEach((l) => {
+          const color = l.isStance ? COLORS.frontLimb : COLORS.backLimb;
+          drawLimb(l.hipPt, l.knee, 15, color);
+          drawLimb(l.knee, l.ankle, 13, color);
+          drawFootFront(l.ankle, color);
+          drawJoint(l.knee, 5, COLORS.jointDot, l.caveIn ? COLORS.errorRed : COLORS.frontLimb);
+        });
+
+        // Torso (front view polygon)
+        const shY = pelvisY - 92;
+        const shCx = pelvisX + (isError && landed ? dir * 12 : 0);
+        const hipL = { x: pelvisX - 20, y: pelvisY };
+        const hipR = { x: pelvisX + 20, y: pelvisY };
+        const shL = { x: shCx - 27, y: shY };
+        const shR = { x: shCx + 27, y: shY };
+        drawTorsoFront(hipL, hipR, shR, shL, isError && landed ? '#D9B8B8' : COLORS.torso);
+
+        drawHeadWithCap({ x: shCx, y: shY }, 0, 0, COLORS.capClay, isError && landed);
+
+        // Arms: out for balance in the air, relaxed when loading/landing
+        const armsOut = airborne ? 0.85 : landed ? 0.45 : 0.2;
+        [[shL, -1], [shR, 1]].forEach(([sh, side]) => {
+          const hand = { x: sh.x + side * (14 + 40 * armsOut), y: sh.y + 86 - 46 * armsOut };
+          const arm = solve2BoneIK(sh, hand, 44, 42, -side);
+          drawLimb(sh, arm.joint, 11, COLORS.frontLimb);
+          drawLimb(arm.joint, arm.end, 10, COLORS.frontLimb);
+        });
+
+        if (push > 0.1 && !landed) {
+          const foot = legs.find((l) => l.side === -dir);
+          drawForceArrow(foot.ankle.x, floorY - 18, foot.ankle.x + dir * 86, floorY - 74, COLORS.arrowGold, '往側邊推地', push);
+        }
+        if (landed && depth > 0.6) {
+          const lw = legs.find((l) => l.isStance);
+          if (isError) {
+            drawCallout(lw.knee.x - dir * 90, lw.knee.y - 6, '❌ 膝蓋往內倒', 'error');
+          } else {
+            drawCallout(lw.knee.x + dir * 110, lw.knee.y - 6, '✅ 膝蓋對準腳尖・停穩', 'ok');
+          }
+        }
+
+        track({ x: pelvisX, y: pelvisY });
+        anchor('space', { x: (padL + padR) / 2, y: floorY - 4 });
+        return { phaseText, phaseType };
+      }
+
+      // ------------------------------------------------------------
+      // Lat Pulldown (side view, seated, faces right)
+      // ------------------------------------------------------------
+      function renderLatPulldown(p, isError) {
+        const floorY = 396;
+        drawBackdrop(floorY);
+
+        let pull = 0;
+        let explosive = 0;
+        let phaseText = '手臂伸直預備';
+        let phaseType = 'control';
+
+        if (p < 0.1) {
+          pull = 0;
+        } else if (p < 0.38) {
+          const u = (p - 0.1) / 0.28;
+          pull = easeInOutQuad(u);
+          explosive = Math.sin(u * Math.PI);
+          phaseText = isError ? '身體往後倒、用甩的' : '手肘往下拉！';
+          phaseType = isError ? 'error' : 'explosive';
+        } else if (p < 0.48) {
+          pull = 1;
+          phaseText = isError ? '拉到肚子了' : '拉到上胸，停一下';
+          phaseType = isError ? 'error' : 'peak';
+        } else {
+          pull = 1 - easeInOutQuad((p - 0.48) / 0.52);
+          phaseText = '2 秒慢慢放回';
+        }
+
+        // Machine: weight stack on the left, overhead beam & pulley above the athlete
+        drawCableTower(150, floorY, 66, pull * 58);
+        const pulleyX = 368;
+        ctx.save();
+        ctx.fillStyle = '#25362E';
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.fillRect(236, 58, pulleyX - 226, 12);
+        ctx.strokeRect(236, 58, pulleyX - 226, 12);
+        ctx.fillStyle = '#6A8B7A';
+        ctx.beginPath();
+        ctx.arc(pulleyX, 80, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#D1E2D9';
+        ctx.stroke();
+        ctx.restore();
+
+        // Seat & thigh pad
+        const hip = { x: 360, y: 300 };
+        const knee = { x: 438, y: 298 };
+        const ankle = { x: 452, y: floorY - 9 };
+        ctx.save();
+        ctx.fillStyle = '#33483D';
+        ctx.strokeStyle = COLORS.equipStroke;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(318, 308, 84, 12, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillRect(352, 320, 10, floorY - 320);
+        ctx.restore();
+
+        const lean = isError ? lerp(-6, -42, pull) : lerp(-6, -14, pull);
+        const shoulder = fkPoint(hip, 92, -90 + lean);
+        const barTop = { x: pulleyX - 2, y: 110 };
+        const barBottom = isError
+          ? { x: shoulder.x + 40, y: shoulder.y + 18 }
+          : { x: shoulder.x + 22, y: shoulder.y - 6 };
+        const bar = lerpPt(barTop, barBottom, pull);
+
+        // Cable from overhead pulley to the bar
+        ctx.save();
+        ctx.strokeStyle = COLORS.cableLine;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(pulleyX, 88);
+        ctx.lineTo(bar.x, bar.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Far arm
+        const farArm = solve2BoneIK(shoulder, { x: bar.x - 4, y: bar.y + 2 }, 52, 48, +1);
+        drawLimb(shoulder, farArm.joint, 11, COLORS.backLimb);
+        drawLimb(farArm.joint, farArm.end, 10, COLORS.backLimb);
+
+        // Lat glow
+        if (!isError) {
+          drawMuscleGlow(lerpPt(hip, shoulder, 0.62), 16, 34, lean, COLORS.glowThrow, 0.2 + pull * 0.45 + explosive * 0.3);
+        } else {
+          drawMuscleGlow(lerpPt(hip, shoulder, 0.2), 18, 26, lean, COLORS.errorRed, 0.3 + pull * 0.5);
+        }
+
+        // Legs
+        drawLimb(hip, knee, 16, COLORS.frontLimb);
+        drawLimb(knee, ankle, 14, COLORS.frontLimb);
+        drawFoot(ankle, 26, 0, COLORS.frontLimb, false);
+        ctx.save();
+        ctx.fillStyle = '#4B6357';
+        ctx.strokeStyle = '#CFE0D7';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(knee.x - 26, knee.y - 26, 48, 15, 6);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // Torso & head
+        drawTorsoSide(hip, shoulder, 22, isError ? '#E8D5D5' : COLORS.torso);
+        drawHeadWithCap(shoulder, lean * 0.5, +1, COLORS.cap, isError);
+
+        // Near arm & bar
+        const arm = solve2BoneIK(shoulder, bar, 52, 48, +1);
+        drawLimb(shoulder, arm.joint, 12, COLORS.frontLimb);
+        drawLimb(arm.joint, arm.end, 11, COLORS.frontLimb);
+        ctx.save();
+        ctx.fillStyle = '#9DB5A8';
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(bar.x - 16, bar.y - 4, 32, 8, 4);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+        drawJoint(arm.joint, 5);
+        drawJoint(shoulder, 5);
+        drawJoint(hip, 5);
+
+        if (!isError && explosive > 0.15) {
+          drawForceArrow(arm.joint.x + 34, arm.joint.y - 40, arm.joint.x + 34, arm.joint.y + 12, COLORS.arrowGold, '手肘往下拉', explosive);
+        }
+        if (pull > 0.6) {
+          if (isError) {
+            drawCallout(shoulder.x - 60, shoulder.y - 70, '❌ 身體往後躺、用甩的', 'error');
+            drawCallout(bar.x + 120, bar.y + 10, '❌ 拉到肚子', 'error');
+          } else {
+            drawCallout(shoulder.x - 70, shoulder.y - 70, '✅ 身體只微微後仰', 'ok');
+            drawCallout(bar.x + 120, bar.y - 6, '✅ 拉到上胸', 'ok');
+          }
+        }
+
+        track(bar);
+        anchor('thighPad', { x: knee.x - 2, y: knee.y - 19 });
+        return { phaseText, phaseType };
+      }
+
+      function lerpPt(a, b, t) {
+        return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) };
+      }
+
+      const RENDERERS = {
+        'sled-push': renderSledPush,
+        'db-rdl': renderDbRdl,
+        'lateral-bound': renderLateralBound,
+        'lat-pulldown': renderLatPulldown,
+        'db-squat': renderDbSquat,
+        'split-squat': renderSplitSquat,
+        'cable-rotation': renderCableRotation,
+        'pallof-press': renderPallofPress,
+        'high-low-chop': renderHighLowChop,
+        'cable-ext-rot': renderCableExtRot,
+        'face-pull': renderFacePull,
+        'wrist-forearm': renderWristForearm
+      };
+
+      // ============================================================
+      // 6. UI RENDERING & EVENT HANDLERS
+      // ============================================================
+      function getActiveExercise() {
+        return EXERCISES.find((ex) => ex.id === state.activeExerciseId) || EXERCISES[0];
+      }
+
+      function renderExerciseList() {
+        const filtered = EXERCISES.filter((ex) => {
+          if (CATEGORY_TABS.includes(state.activeTab)) return ex.category === state.activeTab;
+          return true;
+        });
+
+        el.listCountNote.textContent = `顯示 ${filtered.length} 個動作`;
+        el.exerciseList.innerHTML = '';
+
+        filtered.forEach((ex) => {
+          const btn = document.createElement('button');
+          btn.className = `ex-item cat-${ex.category}` + (ex.id === state.activeExerciseId ? ' active' : '');
+          btn.innerHTML = `
+            <div class="ex-left">
+              <span class="ex-name">${ex.name}</span>
+              <span class="ex-meta">器材：${ex.equipment} ・ ${ex.camera}</span>
+            </div>
+            <span class="cat-tag ${ex.category}">${ex.categoryLabel}</span>
+          `;
+          btn.addEventListener('click', () => selectExercise(ex.id));
+          el.exerciseList.appendChild(btn);
+        });
+      }
+
+      function renderCoachingCard() {
+        const ex = getActiveExercise();
+        el.coachTitle.textContent = ex.name;
+        el.coachEn.textContent = `${ex.en}｜器材：${ex.equipment}`;
+
+        el.coachCatTag.textContent = ex.categoryLabel;
+        el.coachCatTag.className = `cat-tag ${ex.category}`;
+
+        el.coachEffect.textContent = ex.effect;
+        el.coachEffect.className = `effect-box ${ex.category}`;
+
+        el.coachSteps.innerHTML = ex.steps
+          .map((step, i) => `<li><span class="step-num">${i + 1}</span><span>${step}</span></li>`)
+          .join('');
+
+        el.coachError.innerHTML = `<strong>${ex.errorTitle}</strong>${ex.errorDetail}`;
+        el.coachSetup.textContent = ex.setup || '';
+        el.coachAlt.textContent = ex.alt || '';
+        el.coachVideo.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.video || ex.name + ' 教學');
+
+        el.rxGrid.innerHTML = `
+          <div class="rx-cell"><div class="rx-k">重量怎麼選</div><div class="rx-v">${ex.rx.rm}</div></div>
+          <div class="rx-cell"><div class="rx-k">組數 × 次數</div><div class="rx-v">${ex.rx.setsReps}</div></div>
+          <div class="rx-cell"><div class="rx-k">組間休息</div><div class="rx-v">${ex.rx.rest}</div></div>
+          <div class="rx-cell"><div class="rx-k">動作節奏</div><div class="rx-v">${ex.rx.tempo}</div></div>
+        `;
+
+        el.weightAdvice.textContent = ex.weights[state.weightLevel];
+        el.camBadge.textContent = ex.camera;
+        updateGhostLegend();
+      }
+
+      function renderSchedule() {
+        el.warmupList.innerHTML = WARMUP
+          .map((w) => `<li><strong>${w.name}</strong>：<span>${w.note}</span></li>`)
+          .join('');
+        el.scheduleGrid.innerHTML = '';
+        SCHEDULE_DATA.forEach((day) => {
+          const card = document.createElement('div');
+          card.className = 'day-card';
+          const itemsHtml = day.items
+            .map((item) => {
+              const ex = EXERCISES.find((e) => e.id === item.exId);
+              const key = `${day.id}:${item.exId}`;
+              const checked = !!state.checks[key];
+              return `
+                <div class="sched-row ${checked ? 'checked' : ''}">
+                  <label class="sched-check-wrap">
+                    <input type="checkbox" data-check-key="${key}" ${checked ? 'checked' : ''} />
+                    <div>
+                      <div class="sched-info-title">${item.order}：${ex ? ex.name : item.exId}</div>
+                      <div class="sched-info-meta">${item.note}</div>
+                    </div>
+                  </label>
+                  <button class="jump-btn" data-jump="${item.exId}">看動畫</button>
+                </div>
+              `;
+            })
+            .join('');
+
+          card.innerHTML = `
+            <div class="day-head">
+              <div>
+                <span class="day-badge ${day.badgeClass}">${day.badge}</span>
+                <h2 class="day-title">${day.title}</h2>
+                <p class="day-sub">${day.subtitle}</p>
+              </div>
+              <span class="day-duration">${day.duration}</span>
+            </div>
+            <div class="sched-list">${itemsHtml}</div>
+          `;
+          el.scheduleGrid.appendChild(card);
+        });
+
+        el.scheduleGrid.querySelectorAll('input[data-check-key]').forEach((cb) => {
+          cb.addEventListener('change', (e) => {
+            const key = e.target.getAttribute('data-check-key');
+            state.checks[key] = e.target.checked;
+            saveChecks();
+            e.target.closest('.sched-row').classList.toggle('checked', e.target.checked);
+          });
+        });
+
+        el.scheduleGrid.querySelectorAll('button[data-jump]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.getAttribute('data-jump');
+            switchTab('all');
+            selectExercise(id);
+          });
+        });
+      }
+
+      function selectExercise(id) {
+        state.activeExerciseId = id;
+        state.progress = 0;
+        renderExerciseList();
+        renderCoachingCard();
+        drawFrame();
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        el.tabs.forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tab));
+
+        if (tab === 'schedule') {
+          el.workspaceView.classList.add('hidden');
+          el.scheduleView.classList.remove('hidden');
+          renderSchedule();
+        } else {
+          el.scheduleView.classList.add('hidden');
+          el.workspaceView.classList.remove('hidden');
+
+          // Auto-select first matching exercise if current doesn't belong to filtered tab
+          const current = getActiveExercise();
+          if (tab !== 'all' && current.category !== tab) {
+            const firstMatch = EXERCISES.find((ex) => ex.category === tab);
+            if (firstMatch) state.activeExerciseId = firstMatch.id;
+            state.progress = 0;
+          }
+          renderExerciseList();
+          renderCoachingCard();
+          drawFrame();
+        }
+      }
+
+      function updateFormButtons() {
+        el.correctModeBtn.className = 'form-btn' + (!state.isErrorMode ? ' active-correct' : '');
+        el.errorModeBtn.className = 'form-btn' + (state.isErrorMode ? ' active-error' : '');
+        el.modeBadge.textContent = state.isErrorMode ? '❌ 常見錯誤示範' : '✅ 正確動作示範';
+        el.modeBadge.className = 'mode-badge ' + (state.isErrorMode ? 'is-error' : 'is-correct');
+        el.tempoFill.classList.toggle('error-mode', state.isErrorMode);
+        updateGhostLegend();
+      }
+
+      function updatePlayButton() {
+        el.playPauseBtn.textContent = state.isPlaying ? '⏸ 暫停' : '▶ 播放';
+      }
+
+      // Wire events
+      el.tabs.forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      el.playPauseBtn.addEventListener('click', () => {
+        if (state.setupMode) {
+          state.setupMode = false;
+          updateToggleButtons();
+          state.isPlaying = true;
+          state.lastTs = null;
+          updatePlayButton();
+          return;
+        }
+        state.isPlaying = !state.isPlaying;
+        state.lastTs = null;
+        updatePlayButton();
+      });
+
+      el.speedBtn.addEventListener('click', () => {
+        state.speed = state.speed === 1.0 ? 0.5 : 1.0;
+        el.speedBtn.textContent = state.speed === 0.5 ? '0.5x 慢動作' : '1.0x 正常速度';
+        el.speedBtn.classList.toggle('speed-active', state.speed === 0.5);
+      });
+
+      el.correctModeBtn.addEventListener('click', () => {
+        state.isErrorMode = false;
+        updateFormButtons();
+        drawFrame();
+      });
+
+      el.errorModeBtn.addEventListener('click', () => {
+        state.isErrorMode = true;
+        updateFormButtons();
+        drawFrame();
+      });
+
+      el.ghostBtn.addEventListener('click', () => {
+        state.showGhost = !state.showGhost;
+        updateToggleButtons();
+        drawFrame();
+      });
+
+      el.setupBtn.addEventListener('click', () => {
+        state.setupMode = !state.setupMode;
+        if (state.setupMode) {
+          state.isPlaying = false;
+          state.progress = getActiveExercise().setupP || 0;
+          updatePlayButton();
+        }
+        updateToggleButtons();
+        drawFrame();
+      });
+
+      el.frameScrubber.addEventListener('input', (e) => {
+        if (state.setupMode) {
+          state.setupMode = false;
+          updateToggleButtons();
+        }
+        state.isPlaying = false;
+        updatePlayButton();
+        state.progress = Number(e.target.value) / 1000;
+        drawFrame();
+      });
+
+      el.lvlBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.weightLevel = btn.getAttribute('data-level');
+          el.lvlBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          renderCoachingCard();
+        });
+      });
+
+      el.resetChecksBtn.addEventListener('click', () => {
+        state.checks = {};
+        saveChecks();
+        renderSchedule();
+      });
+
+      // ============================================================
+      // 7. ANIMATION LOOP (60fps)
+      // ============================================================
+      let lastCueHtml = '';
+      function updateCueBar(ex) {
+        const items = [];
+        const seen = new Set();
+        const add = (cls, text) => {
+          if (!text || seen.has(text)) return;
+          seen.add(text);
+          items.push(`<span class="cue ${cls}">${text}</span>`);
+        };
+        if (state.setupMode) {
+          (ex.setupTags || []).forEach((t, i) => add('cue-setup', `${CIRCLED[i]} ${t.text}`));
+          items.push('<span class="cue cue-muted">按「▶ 播放」回到動作</span>');
+        } else {
+          frameCues.filter((c) => c.kind === 'callout' && c.type === 'error').forEach((c) => add('cue-error', c.text));
+          frameCues.filter((c) => c.kind === 'callout' && c.type !== 'error').forEach((c) => add('cue-ok', c.text));
+          frameCues.filter((c) => c.kind === 'arrow' && c.alpha > 0.3).forEach((c) => add('cue-hint', '➜ ' + c.text));
+          if (insetNoteText) add(insetNoteText.includes('❌') ? 'cue-error' : 'cue-top', insetNoteText);
+          if (!items.length) items.push('<span class="cue cue-muted">重點會在這裡出現；拉下方進度條可以逐格看</span>');
+        }
+        const html = items.join('');
+        if (html !== lastCueHtml) {
+          el.cueBar.innerHTML = html;
+          lastCueHtml = html;
+        }
+      }
+
+      function updateGhostLegend() {
+        const ex = getActiveExercise();
+        el.ghostLegend.innerHTML = state.showGhost && !state.setupMode && ex.keyframes
+          ? `<span class="lg lg-start">淡藍影子＝起點</span><span class="lg lg-end">淡黃影子＝終點</span><span class="lg lg-path">虛線＝${ex.pathLabel}</span>${state.isErrorMode ? '<span class="lg-note">影子和虛線都是「正確動作」，對照看錯在哪</span>' : ''}`
+          : '';
+      }
+
+      function updateToggleButtons() {
+        el.ghostBtn.classList.toggle('toggle-on', state.showGhost);
+        el.ghostBtn.setAttribute('aria-pressed', String(state.showGhost));
+        el.setupBtn.classList.toggle('setup-on', state.setupMode);
+        el.setupBtn.setAttribute('aria-pressed', String(state.setupMode));
+        updateGhostLegend();
+      }
+
+      function drawFrame() {
+        setupHiDPI();
+        const ex = getActiveExercise();
+        const renderer = RENDERERS[ex.id] || renderDbSquat;
+        if (state.showGhost) buildGhost(ex, renderer, false);
+
+        insetNoteText = '';
+        frameCues = [];
+        setupAnchors = {};
+        const info = renderer(state.progress, state.isErrorMode);
+        drawGhostPath();
+
+        // On small screens canvas text is unreadable: the cue bar below carries it instead
+        const wide = canvas.clientWidth >= 520;
+        if (state.setupMode) {
+          (ex.setupTags || []).forEach((t, i) => {
+            const pt = setupAnchors[t.at];
+            if (pt) drawSetupTag(i, pt, t.dx || 0, t.dy || -50, t.text, wide);
+          });
+        } else if (wide) {
+          const primary = frameCues.find((c) => c.kind === 'callout' && c.type === 'error')
+            || frameCues.find((c) => c.kind === 'callout')
+            || frameCues.find((c) => c.kind === 'arrow' && c.alpha > 0.3);
+          if (primary) {
+            if (primary.kind === 'callout') drawCalloutBox(primary.x, primary.y, primary.text, primary.type);
+            else drawArrowLabel(primary);
+          }
+        }
+        updateCueBar(ex);
+
+        el.phaseLabel.textContent = state.setupMode ? '器材怎麼調' : info.phaseText;
+        el.phaseLabel.className = `phase-label ${state.setupMode ? 'peak' : info.phaseType}`;
+        const pct = Math.round(state.progress * 100);
+        el.phasePct.textContent = `${pct}%`;
+        el.tempoFill.style.width = `${pct}%`;
+        el.frameScrubber.value = Math.round(state.progress * 1000);
+      }
+
+      function tick(ts) {
+        if (state.isPlaying && state.activeTab !== 'schedule') {
+          if (state.lastTs !== null) {
+            const dt = Math.min(ts - state.lastTs, 80); // cap delta when tab wakes up
+            const ex = getActiveExercise();
+            state.progress = (state.progress + (dt * state.speed) / ex.cycleMs) % 1;
+          }
+          state.lastTs = ts;
+          drawFrame();
+        } else {
+          state.lastTs = null;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Initialize
+      el.tabCounts.forEach((span) => {
+        const cat = span.getAttribute('data-count');
+        const n = cat === 'all' ? EXERCISES.length : EXERCISES.filter((ex) => ex.category === cat).length;
+        span.textContent = `(${n})`;
+      });
+      updatePlayButton();
+      updateFormButtons();
+      updateToggleButtons();
+      renderExerciseList();
+      renderCoachingCard();
+      drawFrame();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

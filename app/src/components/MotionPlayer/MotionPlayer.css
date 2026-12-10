@@ -1,0 +1,200 @@
+.player {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 9:16，高度上限讓控制列在手機上看得到 */
+.player-stage {
+  position: relative;
+  width: min(100%, calc(62vh * 9 / 16));
+  width: min(100%, calc(62dvh * 9 / 16));
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.player-stage.is-error {
+  box-shadow: 0 0 0 2px var(--bad);
+}
+
+.player-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.player-tap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+
+.player-tap:focus-visible {
+  outline-offset: -3px;
+}
+
+.player-play {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(11, 34, 25, 0.7);
+}
+
+/* 疊字放在影片留白區：上方 12%、下方 18%（motion-contract 第 2 節） */
+.player-phase,
+.player-cue {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.player-phase {
+  top: 3%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 17px;
+}
+
+.is-error .player-phase {
+  background: var(--bad);
+  color: #2b0505;
+}
+
+.player-cue {
+  bottom: 4%;
+  border-radius: var(--radius-sm);
+  background: rgba(11, 34, 25, 0.82);
+  font-size: 16px;
+}
+
+.player-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 16px 16px;
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: center;
+}
+
+.player-placeholder .art {
+  width: 180px;
+  height: 180px;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.player-placeholder p {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-placeholder p span {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.player-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-controls:empty {
+  display: none;
+}
+
+.player-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.player-row .btn {
+  flex: none;
+}
+
+.player-scrub {
+  flex: 1;
+  min-width: 0;
+  height: var(--tap);
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* 肌肉標籤：一律粉筆白框線，主要出力加粗、代償用紅色；黃色只留給播放器的目前階段 */
+.muscles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.muscles div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.muscles dt {
+  width: 5em;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.muscles dd {
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.muscles-primary dd {
+  font-weight: 700;
+}
+
+.muscles-fault dd {
+  box-shadow: inset 0 0 0 1px var(--bad);
+  color: var(--bad);
+}
+
+.muscles-fault.is-active dd {
+  background: var(--bad);
+  color: #2b0505;
+  font-weight: 700;
+}
+
+/* 2D 示範人偶 */
+.rig {
+  display: block;
+}
+
+.rig-label {
+  font-size: 34px;
+  font-weight: 800;
+}

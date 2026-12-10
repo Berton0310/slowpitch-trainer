@@ -1,0 +1,60 @@
+{
+  "id": "wrist-forearm",
+  "durationMs": 3700,
+  "views": [
+    "side",
+    "angle"
+  ],
+  "hasError": false,
+  "phases": [
+    {
+      "t0": 0,
+      "t1": 300,
+      "label": "手腕垂下預備",
+      "type": "ready"
+    },
+    {
+      "t0": 300,
+      "t1": 1300,
+      "label": "手腕往上捲",
+      "type": "move"
+    },
+    {
+      "t0": 1300,
+      "t1": 1700,
+      "label": "頂端停一下",
+      "type": "peak"
+    },
+    {
+      "t0": 1700,
+      "t1": 3700,
+      "label": "慢慢放下 2 秒",
+      "type": "return"
+    }
+  ],
+  "cues": {
+    "correct": [
+      {
+        "t0": 300,
+        "t1": 1700,
+        "text": "✅ 前臂貼住不動，只有手腕在動"
+      },
+      {
+        "t0": 1700,
+        "t1": 3700,
+        "text": "➜ 慢慢放下，讓啞鈴垂到手指微開"
+      }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": [
+      "前臂屈肌群"
+    ],
+    "assist": [
+      "前臂伸肌群",
+      "握力肌群"
+    ],
+    "fault": []
+  }
+}

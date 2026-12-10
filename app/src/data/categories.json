@@ -1,0 +1,14 @@
+[
+  {
+    "id": "hitting",
+    "label": "打擊力量"
+  },
+  {
+    "id": "throwing",
+    "label": "長傳力量"
+  },
+  {
+    "id": "care",
+    "label": "核心・護肩"
+  }
+]

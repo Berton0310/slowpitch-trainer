@@ -1,0 +1,67 @@
+{
+  "id": "pallof-press",
+  "durationMs": 4400,
+  "views": [
+    "angle",
+    "front"
+  ],
+  "hasError": false,
+  "phases": [
+    {
+      "t0": 0,
+      "t1": 260,
+      "label": "起始預備",
+      "type": "ready"
+    },
+    {
+      "t0": 260,
+      "t1": 1320,
+      "label": "筆直往前推出",
+      "type": "move"
+    },
+    {
+      "t0": 1320,
+      "t1": 3080,
+      "label": "頂住不被拉歪 2 秒！",
+      "type": "peak"
+    },
+    {
+      "t0": 3080,
+      "t1": 4140,
+      "label": "穩定收回胸前",
+      "type": "return"
+    },
+    {
+      "t0": 4140,
+      "t1": 4400,
+      "label": "起始預備",
+      "type": "ready"
+    }
+  ],
+  "cues": {
+    "correct": [
+      {
+        "t0": 1320,
+        "t1": 3080,
+        "text": "✅ 身體保持正直不轉"
+      },
+      {
+        "t0": 1320,
+        "t1": 3080,
+        "text": "➜ 肚子出力頂住側邊的拉力"
+      }
+    ],
+    "error": []
+  },
+  "muscles": {
+    "primary": [
+      "腹外斜肌",
+      "腹直肌"
+    ],
+    "assist": [
+      "三角肌",
+      "臀大肌"
+    ],
+    "fault": []
+  }
+}

@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>慢壘訓練：介面風格預覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Barlow+Condensed:wght@500;600;700&family=Big+Shoulders+Display:wght@600;800;900&family=Graduate&display=swap" rel="stylesheet" />
+<style>
+/* ======================================================
+   預覽頁外框（中性灰，不搶畫面）
+   ====================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #d9dbde;
+  color: #202326;
+  font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+img { display: block; }
+
+.doc { max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; }
+.doc-head h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.01em; }
+.doc-head p { margin-top: 8px; max-width: 46em; color: #50565d; line-height: 1.7; }
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.jump a { padding: 8px 14px; border-radius: 8px; background: #fff; color: #202326; text-decoration: none; font-weight: 700; }
+
+.variant { margin-top: 56px; padding-top: 32px; border-top: 1px solid rgba(0,0,0,.12); scroll-margin-top: 16px; }
+.v-meta { display: grid; grid-template-columns: 64px 1fr; gap: 0 20px; align-items: start; }
+.v-letter { grid-row: span 3; font: 900 56px/1 'Noto Sans TC', sans-serif; color: #202326; }
+.v-meta h2 { font-size: 24px; font-weight: 900; }
+.v-meta p { margin-top: 6px; max-width: 52em; color: #50565d; line-height: 1.7; }
+.swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.sw { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border-radius: 8px; background: rgba(255,255,255,.7); font-size: 13px; color: #3b4046; }
+.sw i { width: 22px; height: 22px; border-radius: 5px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+
+.phones { display: flex; flex-wrap: wrap; gap: 40px; margin-top: 28px; padding-left: 84px; }
+.phone {
+  position: relative;
+  width: 375px;
+  height: 780px;
+  border-radius: 40px;
+  overflow: hidden;
+  box-shadow: 0 0 0 10px #1c1e21, 0 24px 48px rgba(0,0,0,.25);
+}
+.screen { position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.cap { margin-top: 18px; font-size: 13px; color: #61676e; text-align: center; }
+
+/* 線條人偶（共用） */
+.fig { display: block; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.fig .h { fill: var(--fig-body); }
+.fig .b { stroke: var(--fig-body); stroke-width: 7; }
+.fig .f { stroke: var(--fig-far); stroke-width: 7; }
+.fig .g { stroke: var(--fig-gear); stroke-width: 3.5; }
+.fig .w { stroke: var(--fig-gear); stroke-width: 5; }
+.fig .p { stroke: var(--fig-gear); stroke-width: 2.5; opacity: .75; }
+.fig .pl, .fig .fl { fill: var(--fig-gear); }
+
+@media (max-width: 860px) { .phones { padding-left: 0; justify-content: center; } }
+
+/* ======================================================
+   A　計分本：白紙、藍黑墨水、縫線紅、鉛筆字
+   ====================================================== */
+.va {
+  --paper: #eceee7;
+  --sheet: #f8f9f4;
+  --ink: #1b2a44;
+  --ink-2: #4b5669;
+  --ink-3: #7a8291;
+  --rule: rgba(27,42,68,.14);
+  --rule-strong: rgba(27,42,68,.38);
+  --stitch: #c4302b;
+  --fig-body: var(--ink); --fig-far: #9aa2ae; --fig-gear: var(--stitch);
+  background: var(--paper); color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.va .num { font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.va .hand { font-family: 'LXGW WenKai TC', 'Noto Sans TC', serif; }
+.va .pad { padding: 52px 20px 120px; }
+.a-tabs { display: flex; gap: 4px; }
+.a-tabs button {
+  flex: 1; min-height: 48px; border: 0; border-radius: 10px 10px 0 0;
+  background: transparent; color: var(--ink-3); font-weight: 700; text-align: left; padding: 0 16px;
+}
+.a-tabs button[aria-pressed=true] { background: var(--sheet); color: var(--ink); }
+.a-sheet { background: var(--sheet); border-radius: 0 0 10px 10px; padding: 20px 16px 8px; box-shadow: 0 1px 2px rgba(27,42,68,.06); }
+.a-sheet.first { border-top-right-radius: 10px; }
+.a-title { display: flex; align-items: baseline; gap: 10px; }
+.a-title h1 { font-size: 34px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+.a-title .num { font-size: 22px; font-weight: 600; color: var(--ink-3); }
+.a-fields { display: grid; grid-template-columns: 1.5fr 1fr 0.9fr; margin-top: 16px; border: 1px solid var(--rule-strong); border-radius: 4px; }
+.a-fields div { padding: 6px 10px 4px; }
+.a-fields div + div { border-left: 1px solid var(--rule-strong); }
+.a-fields small { display: block; font-size: 12px; color: var(--ink-3); line-height: 1.3; }
+.a-fields .hand { font-size: 18px; line-height: 1.4; white-space: nowrap; }
+.a-note { margin: 14px 2px 0; font-size: 17px; color: #5f6876; transform: rotate(-1.2deg); transform-origin: left; }
+.a-note::before { content: '— '; }
+.a-warm { display: flex; justify-content: space-between; align-items: center; min-height: 52px; margin-top: 16px; padding: 0 14px; border: 1.5px dashed var(--rule-strong); border-radius: 6px; font-weight: 700; }
+.a-warm span:last-child { color: var(--ink-3); font-weight: 500; font-size: 15px; }
+.a-head-row, .a-row { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; }
+.a-head-row { margin-top: 20px; padding: 0 4px 6px; border-bottom: 1.5px solid var(--ink); font-size: 12px; color: var(--ink-3); }
+.a-row { padding: 14px 4px; border-bottom: 1px solid var(--rule); }
+.a-row .ord { font-size: 30px; font-weight: 700; color: var(--ink); text-align: center; line-height: 1; }
+.a-row h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.a-row p { font-size: 13px; color: var(--ink-3); line-height: 1.4; margin-top: 2px; }
+.a-sets { text-align: right; }
+.a-sets .boxes { display: flex; gap: 4px; justify-content: flex-end; }
+.a-sets .boxes i { width: 22px; height: 22px; border: 1.5px solid var(--rule-strong); border-radius: 3px; }
+.a-sets .rep { display: block; margin-top: 3px; font-size: 15px; color: var(--ink-2); line-height: 1.2; }
+.a-row.next .ord { color: var(--stitch); }
+.a-row.next h3::after { content: '下一個'; margin-left: 8px; padding: 1px 6px; border-radius: 3px; background: var(--stitch); color: #fff; font-size: 12px; font-weight: 700; vertical-align: 2px; }
+.a-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; padding: 0 20px 22px; background: var(--paper); border-top: 1px solid var(--rule-strong); }
+.a-bar a { display: flex; justify-content: center; align-items: center; height: 56px; color: var(--ink-3); font-weight: 700; text-decoration: none; }
+.a-bar a.on { color: var(--ink); box-shadow: inset 0 3px 0 var(--ink); }
+/* A 動作頁 */
+.a-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); font-weight: 700; text-decoration: none; }
+.a-ex-title h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; }
+.a-ex-title p { color: var(--ink-3); font-size: 15px; }
+.a-player { position: relative; margin-top: 14px; padding: 8px; background: var(--sheet); border-radius: 8px; box-shadow: 0 1px 2px rgba(27,42,68,.08); }
+.a-player img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; }
+.a-player .cue { position: absolute; top: 20px; left: 20px; padding: 4px 10px; background: var(--stitch); color: #fff; font-weight: 700; font-size: 15px; border-radius: 3px; }
+.a-player .scrub { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px 4px 2px; }
+.a-player .scrub button { min-height: 44px; padding: 0 14px; border: 1.5px solid var(--ink); border-radius: 4px; background: transparent; font-weight: 700; }
+.a-player .track { height: 3px; background: var(--rule-strong); position: relative; }
+.a-player .track::after { content: ''; position: absolute; left: 38%; top: -7px; width: 3px; height: 17px; background: var(--stitch); }
+.a-view { display: flex; gap: 0; margin-top: 12px; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.a-view button { flex: 1; min-height: 46px; border: 0; background: transparent; font-weight: 700; color: var(--ink-2); }
+.a-view button[aria-pressed=true] { background: var(--ink); color: var(--sheet); }
+.a-table { margin-top: 18px; width: 100%; border-collapse: collapse; font-size: 15px; }
+.a-table th { width: 92px; padding: 8px 0; text-align: left; font-weight: 500; color: var(--ink-3); vertical-align: top; }
+.a-table td { padding: 8px 0; font-weight: 700; }
+.a-table tr + tr { border-top: 1px solid var(--rule); }
+.a-table .bad { color: var(--stitch); }
+.a-sec { margin-top: 28px; font-size: 20px; font-weight: 900; }
+.a-body { margin-top: 6px; color: var(--ink-2); }
+.a-margin { margin-top: 10px; font-size: 18px; color: var(--stitch); }
+
+/* ======================================================
+   B　夜場打序：夜間外野草皮、粉筆線、螢光黃球
+   ====================================================== */
+.vb {
+  --field: #0f2a21;
+  --field-2: #143426;
+  --turf: #1b4231;
+  --chalk: #eef2e8;
+  --chalk-2: #a9b9ae;
+  --chalk-3: #6f8578;
+  --line: rgba(238,242,232,.16);
+  --ball: #e6f05a;
+  --ball-ink: #1c2400;
+  --clay: #d9774b;
+  --fig-body: var(--chalk); --fig-far: #5f7a6b; --fig-gear: var(--ball);
+  background: var(--field); color: var(--chalk);
+  font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.vb .sb { font-family: 'Big Shoulders Display', 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.vb .pad { padding: 0 0 120px; }
+.b-hero { position: relative; padding: 56px 20px 24px; overflow: hidden; }
+.b-hero svg.diamond { position: absolute; right: -60px; top: 18px; width: 290px; height: 290px; }
+.b-day { display: flex; gap: 0; width: max-content; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.b-day button { min-height: 44px; padding: 0 16px; border: 0; background: transparent; color: var(--chalk-2); font-weight: 700; }
+.b-day button[aria-pressed=true] { background: var(--chalk); color: var(--field); }
+.b-hero .sb.big { margin-top: 28px; font-size: 96px; font-weight: 900; line-height: .85; letter-spacing: -0.01em; color: var(--chalk); }
+.b-hero h1 { margin-top: 6px; font-size: 32px; font-weight: 900; line-height: 1.2; position: relative; }
+.b-hero .sub { margin-top: 6px; color: var(--chalk-2); position: relative; }
+.b-hero .sub .sb { font-size: 22px; font-weight: 800; color: var(--chalk); }
+.b-lineup { margin: 8px 16px 0; background: var(--field-2); border-radius: 12px; overflow: hidden; }
+.b-lineup header { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.b-lineup header h2 { font-size: 17px; font-weight: 900; }
+.b-lineup header span { color: var(--chalk-3); font-size: 14px; }
+.b-warm { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--chalk-2); }
+.b-row { display: grid; grid-template-columns: 44px 1fr 52px; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.b-row:last-child { border-bottom: 0; }
+.b-row .sb { font-size: 40px; font-weight: 800; line-height: 1; color: var(--chalk-3); text-align: center; }
+.b-row h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.b-row p { font-size: 14px; color: var(--chalk-2); line-height: 1.4; }
+.b-row p .sb { font-size: 19px; font-weight: 800; color: var(--chalk); }
+.b-row .thumb { width: 52px; height: 52px; }
+.b-row.up { background: var(--turf); }
+.b-row.up > .sb { color: var(--ball); }
+.b-start { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 56px; margin: 16px; border: 0; border-radius: 12px; width: calc(100% - 32px); background: var(--ball); color: var(--ball-ink); font-weight: 900; font-size: 17px; }
+.b-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; padding: 4px 24px 22px; background: var(--field); border-top: 1px solid var(--line); }
+.b-bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 54px; color: var(--chalk-3); text-decoration: none; font-weight: 700; font-size: 15px; }
+.b-bar a.on { color: var(--chalk); }
+.b-bar a.on::after { content: ''; width: 6px; height: 6px; margin-top: 4px; border-radius: 50%; background: var(--ball); }
+/* B 動作頁 */
+.b-top { display: flex; align-items: center; gap: 8px; padding: 48px 12px 8px; }
+.b-top a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--chalk); text-decoration: none; font-size: 22px; }
+.b-top div { line-height: 1.3; }
+.b-top h1 { font-size: 20px; font-weight: 900; }
+.b-top small { color: var(--chalk-3); font-size: 13px; }
+.b-stage { position: relative; }
+.b-stage img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.b-stage .corner { position: absolute; width: 22px; height: 22px; border-color: var(--chalk); border-style: solid; opacity: .7; }
+.b-stage .c1 { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+.b-stage .c2 { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.b-stage .c3 { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+.b-stage .c4 { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+.b-stage .cue { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 16px; background: linear-gradient(transparent, rgba(15,42,33,.92)); font-size: 22px; font-weight: 900; }
+.b-phases { display: grid; grid-template-columns: 1fr 1fr 1.7fr 1fr; gap: 3px; padding: 12px 16px 0; }
+.b-phases div { padding-top: 8px; border-top: 3px solid var(--line); font-size: 13px; color: var(--chalk-3); line-height: 1.35; }
+.b-phases div.now { border-color: var(--ball); color: var(--chalk); font-weight: 700; }
+.b-ctrl { display: flex; gap: 8px; padding: 16px; }
+.b-ctrl button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--chalk-2); font-weight: 700; }
+.b-ctrl button[aria-pressed=true] { border-color: var(--chalk); color: var(--chalk); }
+.b-ctrl .sb { font-size: 18px; }
+.b-musc { margin: 0 16px; padding: 4px 16px; background: var(--field-2); border-radius: 12px; }
+.b-musc div { display: grid; grid-template-columns: 84px 1fr; padding: 10px 0; font-size: 15px; }
+.b-musc div + div { border-top: 1px solid var(--line); }
+.b-musc dt { color: var(--chalk-3); }
+.b-musc dd { margin: 0; font-weight: 700; }
+.b-musc .warn { color: var(--clay); }
+.b-sec { margin: 28px 20px 0; font-size: 20px; font-weight: 900; }
+.b-body { margin: 6px 20px 0; color: var(--chalk-2); }
+
+/* ======================================================
+   C　球衣：球隊寶藍、白、背號黃
+   ====================================================== */
+.vc {
+  --court: #ffffff;
+  --mist: #edf1fb;
+  --team: #1f3fbf;
+  --team-deep: #152d8c;
+  --trim: #ffc83d;
+  --ink: #0e1530;
+  --ink-2: #48506a;
+  --ink-3: #7c839a;
+  --fig-body: var(--ink); --fig-far: #a5adc4; --fig-gear: var(--team);
+  background: var(--court); color: var(--ink);
+  font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.vc .jn { font-family: 'Graduate', 'Noto Sans TC', serif; font-variant-numeric: tabular-nums; }
+.vc .pad { padding-bottom: 120px; }
+.c-hero { position: relative; padding: 52px 20px 28px; background: var(--team); color: #fff; overflow: hidden; }
+.c-hero .jn.ghost { position: absolute; right: -14px; top: 26px; font-size: 230px; line-height: 1; color: transparent; -webkit-text-stroke: 3px var(--trim); opacity: .9; }
+.c-day { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--team-deep); position: relative; }
+.c-day button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #b9c4ee; font-weight: 700; }
+.c-day button[aria-pressed=true] { background: #fff; color: var(--team); }
+.c-hero h1 { position: relative; margin-top: 40px; font-size: 46px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.c-hero p { position: relative; margin-top: 10px; color: #dbe2fb; }
+.c-up { margin: -0px 16px 0; transform: translateY(-14px); display: grid; grid-template-columns: 1fr 112px; gap: 8px; padding: 18px 16px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(14,21,48,.06), 0 8px 24px rgba(14,21,48,.12); }
+.c-up small { color: var(--team); font-weight: 700; font-size: 14px; }
+.c-up h2 { font-size: 22px; font-weight: 900; line-height: 1.25; margin-top: 2px; }
+.c-up .dose { margin-top: 8px; font-size: 15px; color: var(--ink-2); }
+.c-up .dose b { font-size: 22px; color: var(--ink); }
+.c-up .art { width: 112px; height: 112px; background: var(--mist); border-radius: 12px; padding: 6px; }
+.c-up .go { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; min-height: 52px; margin-top: 8px; border: 0; border-radius: 12px; background: var(--team); color: #fff; font-weight: 900; font-size: 17px; }
+.c-list { padding: 4px 16px 0; }
+.c-list h3.lbl { font-size: 15px; font-weight: 700; color: var(--ink-3); margin: 6px 4px 4px; }
+.c-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; padding: 12px 4px; }
+.c-row + .c-row { border-top: 1px solid #e6e9f2; }
+.c-row .jn { font-size: 34px; color: var(--team); text-align: center; line-height: 1; }
+.c-row h4 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.c-row p { font-size: 14px; color: var(--ink-3); line-height: 1.35; }
+.c-row .dose { text-align: right; font-size: 13px; color: var(--ink-2); line-height: 1.2; }
+.c-row .dose b { display: block; font-size: 22px; color: var(--ink); }
+.c-bar { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; padding: 0 20px 20px; background: var(--team-deep); }
+.c-bar a { display: flex; justify-content: center; align-items: center; height: 58px; color: #9fb0ea; text-decoration: none; font-weight: 700; }
+.c-bar a.on { color: #fff; box-shadow: inset 0 -3px 0 var(--trim); }
+/* C 動作頁 */
+.c-ex-head { position: relative; padding: 48px 20px 84px; background: var(--team); color: #fff; overflow: hidden; }
+.c-ex-head a { display: inline-flex; align-items: center; min-height: 44px; color: #dbe2fb; text-decoration: none; font-weight: 700; }
+.c-ex-head h1 { font-size: 30px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; position: relative; }
+.c-ex-head p { color: #b9c4ee; position: relative; }
+.c-ex-head .jn.ghost { position: absolute; right: -6px; top: 34px; font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 2px var(--trim); opacity: .8; }
+.c-player { position: relative; margin: -68px 16px 0; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 28px rgba(14,21,48,.25); }
+.c-player img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.c-player .cue { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 999px; background: var(--trim); color: var(--ink); font-weight: 900; font-size: 15px; }
+.c-ctrl { display: flex; gap: 8px; padding: 16px; }
+.c-ctrl button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--mist); color: var(--ink-2); font-weight: 700; }
+.c-ctrl button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.c-musc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 16px; }
+.c-musc div { padding: 12px 14px; border-radius: 12px; background: var(--mist); }
+.c-musc div.wide { grid-column: 1 / -1; background: #fff3d6; }
+.c-musc small { display: block; font-size: 13px; color: var(--ink-3); }
+.c-musc b { font-size: 16px; }
+.c-sec { margin: 28px 20px 0; font-size: 22px; font-weight: 900; }
+.c-body { margin: 6px 20px 0; color: var(--ink-2); }
+
+/* ======================================================
+   D　現有方向精修：石墨灰、橘色只留給主要動作
+   ====================================================== */
+.vd {
+  --graphite: #1b1d20;
+  --slate: #24272b;
+  --slate-2: #2d3136;
+  --line: rgba(255,255,255,.08);
+  --text: #eceef0;
+  --text-2: #b4b9bf;
+  --text-3: #858b93;
+  --orange: #ff8a1f;
+  --orange-ink: #1f1000;
+  --fig-body: var(--text); --fig-far: #646a73; --fig-gear: var(--orange);
+  background: var(--graphite); color: var(--text);
+  font-family: 'Noto Sans TC', sans-serif; font-size: 16px; line-height: 1.65;
+}
+.vd .num { font-family: 'Barlow Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.vd .pad { padding: 52px 16px 120px; }
+.d-date { color: var(--text-3); font-size: 15px; }
+.d-head { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2px; }
+.d-head h1 { font-size: 32px; font-weight: 900; line-height: 1.2; letter-spacing: -0.02em; }
+.d-seg { display: flex; padding: 3px; border-radius: 10px; background: var(--slate); }
+.d-seg button { min-width: 48px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--text-3); font-weight: 700; }
+.d-seg button[aria-pressed=true] { background: var(--slate-2); color: var(--text); }
+.d-sum { margin-top: 6px; color: var(--text-2); }
+.d-sum .num { font-size: 20px; font-weight: 700; color: var(--text); }
+.d-cta { display: flex; justify-content: space-between; align-items: center; min-height: 60px; margin-top: 20px; padding: 0 20px; border: 0; border-radius: 14px; width: 100%; background: var(--orange); color: var(--orange-ink); font-weight: 900; font-size: 17px; }
+.d-cta span:last-child { font-weight: 700; font-size: 15px; opacity: .75; }
+.d-group { margin-top: 24px; border-radius: 16px; background: var(--slate); overflow: hidden; }
+.d-group h2 { padding: 14px 16px 4px; font-size: 14px; font-weight: 700; color: var(--text-3); }
+.d-row { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 10px 16px; }
+.d-row + .d-row { box-shadow: inset 0 1px 0 var(--line); }
+.d-row .art { width: 56px; height: 56px; padding: 4px; border-radius: 10px; background: var(--slate-2); }
+.d-row h3 { font-size: 17px; font-weight: 700; line-height: 1.35; }
+.d-row p { font-size: 14px; color: var(--text-3); line-height: 1.4; }
+.d-row .dose { text-align: right; color: var(--text-3); font-size: 13px; line-height: 1.15; }
+.d-row .dose b { display: block; font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; color: var(--text); }
+.d-bar { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: grid; grid-template-columns: 1fr 1fr; width: 240px; padding: 4px; border-radius: 16px; background: rgba(45,49,54,.92); box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgba(0,0,0,.4); }
+.d-bar a { display: flex; justify-content: center; align-items: center; height: 48px; border-radius: 12px; color: var(--text-3); text-decoration: none; font-weight: 700; }
+.d-bar a.on { background: rgba(255,255,255,.08); color: var(--text); }
+/* D 動作頁 */
+.d-top { display: flex; align-items: center; gap: 4px; margin: -8px 0 0 -10px; }
+.d-top a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--text); text-decoration: none; font-size: 22px; }
+.d-top small { color: var(--text-3); font-size: 14px; }
+.d-ex h1 { font-size: 28px; font-weight: 900; line-height: 1.2; letter-spacing: -0.01em; }
+.d-ex .en { color: var(--text-3); font-size: 15px; }
+.d-player { position: relative; margin-top: 14px; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.d-player img { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
+.d-player .cue { position: absolute; left: 12px; top: 12px; padding: 4px 12px; border-radius: 8px; background: rgba(27,29,32,.85); box-shadow: inset 0 0 0 1px rgba(255,138,31,.6); color: var(--orange); font-weight: 700; font-size: 15px; }
+.d-player .bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.d-player .bar button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: rgba(27,29,32,.8); color: var(--text); font-weight: 700; }
+.d-player .track { height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); position: relative; }
+.d-player .track::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 2px; background: var(--orange); }
+.d-view { margin-top: 12px; }
+.d-view .d-seg button { flex: 1; }
+.d-musc { margin-top: 16px; border-radius: 16px; background: var(--slate); padding: 4px 16px; }
+.d-musc div { display: grid; grid-template-columns: 84px 1fr; padding: 10px 0; font-size: 15px; }
+.d-musc div + div { box-shadow: inset 0 1px 0 var(--line); }
+.d-musc dt { color: var(--text-3); }
+.d-musc dd { margin: 0; font-weight: 700; }
+.d-musc .warn { color: #ff7b6b; }
+.d-sec { margin-top: 28px; font-size: 20px; font-weight: 900; }
+.d-body { margin-top: 6px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header class="doc-head">
+    <h1>慢壘訓練：四種介面風格</h1>
+    <p>每一版都用同樣的兩個畫面：「今天」（Day A 打擊日）和「帕洛夫抗旋轉推舉」的動作教學頁，內容都是 app 裡的真實資料。手機框裡面可以上下捲動。挑一版喜歡的，也可以說「A 的配色加上 B 的列表」這種混搭。</p>
+    <nav class="jump"><a href="#a">A 計分本</a><a href="#b">B 夜場打序</a><a href="#c">C 球衣背號</a><a href="#d">D 現有方向精修</a></nav>
+  </header>
+
+  <!-- ================= A ================= -->
+  <section class="variant" id="a">
+    <div class="v-meta">
+      <div class="v-letter">A</div>
+      <h2>計分本</h2>
+      <p>像球隊的紀錄本：淺色紙、藍黑墨水、球縫線的紅色。每個動作的「組數」畫成一排空格（3 組就 3 格），之後第二版做組數勾選時，可以直接在格子裡打勾。教練的提醒用手寫字放在頁邊。最安靜、最好讀，在健身房強光下也清楚。</p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#eceee7"></i>紙 #ECEEE7</span>
+        <span class="sw"><i style="background:#1b2a44"></i>墨水 #1B2A44</span>
+        <span class="sw"><i style="background:#c4302b"></i>縫線紅 #C4302B</span>
+        <span class="sw">字體：思源黑體＋霞鶩文楷（手寫）＋Barlow Condensed</span>
+      </div>
+    </div>
+    <div class="phones">
+      <div>
+        <div class="phone va"><div class="screen"><div class="pad">
+          <div class="a-tabs"><button aria-pressed="true">Day A　打擊日</button><button aria-pressed="false">Day B　長傳日</button></div>
+          <div class="a-sheet">
+            <div class="a-title"><h1>打擊日</h1><span class="num">DAY A</span></div>
+            <div class="a-fields">
+              <div><small>日期</small><span class="hand">12／10 週四</span></div>
+              <div><small>時間</small><span class="hand">約 50 分</span></div>
+              <div><small>動作</small><span class="hand">5 個</span></div>
+            </div>
+            <p class="a-note hand">繩索機空著時，先把 1、2 一次做完</p>
+            <div class="a-warm"><span>先熱身 8 分鐘</span><span>展開 ▾</span></div>
+            <div class="a-head-row"><span>棒次</span><span>動作</span><span>組數 × 次數</span></div>
+            <ul>
+              <li class="a-row next"><span class="ord num">1</span><div><h3>滑輪水平轉體</h3><p>多功能綜合訓練機</p></div><div class="a-sets"><div class="boxes"><i></i><i></i><i></i></div><span class="rep num">每邊 5 下</span></div></li>
+              <li class="a-row"><span class="ord num">2</span><div><h3>帕洛夫抗旋轉推舉</h3><p>同一台，接著做</p></div><div class="a-sets"><div class="boxes"><i></i><i></i></div><span class="rep num">每邊 8 下</span></div></li>
+              <li class="a-row"><span class="ord num">3</span><div><h3>雪橇車推</h3><p>健身雪橇車</p></div><div class="a-sets"><div class="boxes"><i></i><i></i><i></i><i></i></div><span class="rep num">15–20 公尺</span></div></li>
+              <li class="a-row"><span class="ord num">4</span><div><h3>啞鈴羅馬尼亞硬舉</h3><p>啞鈴組</p></div><div class="a-sets"><div class="boxes"><i></i><i></i><i></i></div><span class="rep num">8 下</span></div></li>
+              <li class="a-row"><span class="ord num">5</span><div><h3>高位下拉</h3><p>高位下拉訓練機</p></div><div class="a-sets"><div class="boxes"><i></i><i></i><i></i></div><span class="rep num">10 下</span></div></li>
+            </ul>
+          </div>
+        </div></div>
+        <nav class="a-bar"><a class="on" href="#a">今天</a><a href="#a">動作庫</a></nav>
+        </div>
+        <p class="cap">今天</p>
+      </div>
+      <div>
+        <div class="phone va"><div class="screen"><div class="pad" style="padding-top:44px">
+          <a class="a-back" href="#a">‹ 今天</a>
+          <div class="a-ex-title"><h1>帕洛夫抗旋轉推舉</h1><p>Pallof Press　核心・護肩</p></div>
+          <div class="a-player">
+            <img src="../app/public/motion/pallof-press/poster.jpg" alt="帕洛夫抗旋轉推舉示範" />
+            <span class="cue">筆直往前推出</span>
+            <div class="scrub"><button>0.5× 慢動作</button><div class="track"></div></div>
+          </div>
+          <div class="a-view"><button aria-pressed="true">斜前方</button><button aria-pressed="false">正面</button></div>
+          <table class="a-table">
+            <tr><th>主要出力</th><td>腹外斜肌、腹直肌</td></tr>
+            <tr><th>輔助穩定</th><td>三角肌、臀大肌</td></tr>
+            <tr><th>做錯會用到</th><td class="bad">斜方肌上部（聳肩）</td></tr>
+          </table>
+          <h2 class="a-sec">練什麼</h2>
+          <p class="a-body">練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。</p>
+          <p class="a-margin hand">肩膀和屁股都要保持不動！</p>
+        </div></div>
+        <nav class="a-bar"><a class="on" href="#a">今天</a><a href="#a">動作庫</a></nav>
+        </div>
+        <p class="cap">動作教學</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= B ================= -->
+  <section class="variant" id="b">
+    <div class="v-meta">
+      <div class="v-letter">B</div>
+      <h2>夜場打序</h2>
+      <p>晚上的球場：深綠色外野草皮、白色粉筆線、螢光黃的壘球。今天的動作排成一張「打序表」，下一個要做的那棒會亮起來。動作頁把影片的四個階段（預備、推出、頂住、收回）做成像記分板的進度條，看得出現在播到哪一段。</p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#0f2a21"></i>夜間草皮 #0F2A21</span>
+        <span class="sw"><i style="background:#eef2e8"></i>粉筆白 #EEF2E8</span>
+        <span class="sw"><i style="background:#e6f05a"></i>球黃 #E6F05A</span>
+        <span class="sw">字體：思源黑體＋Big Shoulders Display（記分板數字）</span>
+      </div>
+    </div>
+    <div class="phones">
+      <div>
+        <div class="phone vb"><div class="screen"><div class="pad">
+          <div class="b-hero">
+            <svg class="diamond" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="rgba(238,242,232,.22)" stroke-width=".8">
+              <path d="M50 92 12 54 50 16 88 54Z" /><path d="M50 92 2 44M50 92 98 44" stroke-dasharray="1.5 1.5" /><circle cx="50" cy="56" r="4" />
+              <rect x="47.5" y="13.5" width="5" height="5" transform="rotate(45 50 16)" fill="rgba(238,242,232,.22)" stroke="none"/>
+            </svg>
+            <div class="b-day"><button aria-pressed="true">A　打擊日</button><button aria-pressed="false">B　長傳日</button></div>
+            <div class="sb big">DAY A</div>
+            <h1>打擊日</h1>
+            <p class="sub">下肢推蹬、髖部旋轉、背部<br /><span class="sb">5</span> 個動作，約 <span class="sb">50</span> 分鐘</p>
+          </div>
+          <section class="b-lineup">
+            <header><h2>今日打序</h2><span>組 × 次</span></header>
+            <div class="b-warm"><span>先熱身 8 分鐘</span><span>▾</span></div>
+            <ol>
+              <li class="b-row up"><span class="sb">1</span><div><h3>滑輪水平轉體</h3><p><span class="sb">3</span> 組 × 每邊 <span class="sb">5</span> 下</p></div><span class="thumb" data-fig="cable-rotation"></span></li>
+              <li class="b-row"><span class="sb">2</span><div><h3>帕洛夫抗旋轉推舉</h3><p><span class="sb">2</span> 組 × 每邊 <span class="sb">8</span> 下</p></div><span class="thumb" data-fig="pallof-press"></span></li>
+              <li class="b-row"><span class="sb">3</span><div><h3>雪橇車推</h3><p><span class="sb">4</span> 趟 × <span class="sb">15–20</span> 公尺</p></div><span class="thumb" data-fig="sled-push"></span></li>
+              <li class="b-row"><span class="sb">4</span><div><h3>啞鈴羅馬尼亞硬舉</h3><p><span class="sb">3</span> 組 × <span class="sb">8</span> 下</p></div><span class="thumb" data-fig="db-rdl"></span></li>
+              <li class="b-row"><span class="sb">5</span><div><h3>高位下拉</h3><p><span class="sb">3</span> 組 × <span class="sb">10</span> 下</p></div><span class="thumb" data-fig="lat-pulldown"></span></li>
+            </ol>
+          </section>
+          <button class="b-start">看第 1 棒：滑輪水平轉體</button>
+        </div></div>
+        <nav class="b-bar"><a class="on" href="#b">今天</a><a href="#b">動作庫</a></nav>
+        </div>
+        <p class="cap">今天</p>
+      </div>
+      <div>
+        <div class="phone vb"><div class="screen"><div class="pad">
+          <div class="b-top"><a href="#b">‹</a><div><h1>帕洛夫抗旋轉推舉</h1><small>Pallof Press　核心・護肩</small></div></div>
+          <div class="b-stage">
+            <img src="../app/public/motion/pallof-press/poster.jpg" alt="帕洛夫抗旋轉推舉示範" />
+            <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+            <div class="cue">頂住不被拉歪 2 秒！</div>
+          </div>
+          <div class="b-phases"><div>預備</div><div>推出</div><div class="now">頂住 2 秒</div><div>收回</div></div>
+          <div class="b-ctrl"><button aria-pressed="true">斜前方</button><button aria-pressed="false">正面</button><button aria-pressed="false" style="margin-left:auto"><span class="sb">0.5×</span> 慢動作</button></div>
+          <dl class="b-musc">
+            <div><dt>主要出力</dt><dd>腹外斜肌、腹直肌</dd></div>
+            <div><dt>輔助穩定</dt><dd>三角肌、臀大肌</dd></div>
+            <div><dt>做錯會用到</dt><dd class="warn">斜方肌上部（聳肩）</dd></div>
+          </dl>
+          <h2 class="b-sec">練什麼</h2>
+          <p class="b-body">練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。</p>
+        </div></div>
+        <nav class="b-bar"><a class="on" href="#b">今天</a><a href="#b">動作庫</a></nav>
+        </div>
+        <p class="cap">動作教學</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= C ================= -->
+  <section class="variant" id="c">
+    <div class="v-meta">
+      <div class="v-letter">C</div>
+      <h2>球衣背號</h2>
+      <p>球隊制服的感覺：寶藍色、白色、背號的黃色鑲邊，數字用大學球衣那種粗體字。最有精神、最像一個「隊伍」的 app。今天頁最上面直接放「下一個動作」，大圖加一個按鈕，其他動作排在下面。</p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#1f3fbf"></i>球隊藍 #1F3FBF</span>
+        <span class="sw"><i style="background:#ffffff"></i>白 #FFFFFF</span>
+        <span class="sw"><i style="background:#ffc83d"></i>背號黃 #FFC83D</span>
+        <span class="sw">字體：思源黑體＋Graduate（球衣背號）</span>
+      </div>
+    </div>
+    <div class="phones">
+      <div>
+        <div class="phone vc"><div class="screen"><div class="pad">
+          <div class="c-hero">
+            <span class="jn ghost" aria-hidden="true">A</span>
+            <div class="c-day"><button aria-pressed="true">Day A</button><button aria-pressed="false">Day B</button></div>
+            <h1>打擊日</h1>
+            <p>下肢推蹬、髖部旋轉、背部<br />5 個動作，約 50 分鐘</p>
+          </div>
+          <div class="c-up">
+            <div><small>下一個</small><h2>滑輪水平轉體</h2><p class="dose"><b>3</b> 組 × 每邊 <b>5</b> 下</p></div>
+            <div class="art" data-fig="cable-rotation"></div>
+            <button class="go">看怎麼做</button>
+          </div>
+          <div class="c-list">
+            <h3 class="lbl">接下來</h3>
+            <div class="c-row"><span class="jn">2</span><div><h4>帕洛夫抗旋轉推舉</h4><p>同一台，接著做</p></div><div class="dose"><b>2×8</b>每邊</div></div>
+            <div class="c-row"><span class="jn">3</span><div><h4>雪橇車推</h4><p>健身雪橇車</p></div><div class="dose"><b>4 趟</b>15–20 公尺</div></div>
+            <div class="c-row"><span class="jn">4</span><div><h4>啞鈴羅馬尼亞硬舉</h4><p>啞鈴組</p></div><div class="dose"><b>3×8</b>下</div></div>
+            <div class="c-row"><span class="jn">5</span><div><h4>高位下拉</h4><p>高位下拉訓練機</p></div><div class="dose"><b>3×10</b>下</div></div>
+          </div>
+        </div></div>
+        <nav class="c-bar"><a class="on" href="#c">今天</a><a href="#c">動作庫</a></nav>
+        </div>
+        <p class="cap">今天</p>
+      </div>
+      <div>
+        <div class="phone vc"><div class="screen"><div class="pad">
+          <div class="c-ex-head">
+            <span class="jn ghost" aria-hidden="true">2</span>
+            <a href="#c">‹ 今天</a>
+            <h1>帕洛夫抗旋轉推舉</h1>
+            <p>Pallof Press　核心・護肩</p>
+          </div>
+          <div class="c-player">
+            <img src="../app/public/motion/pallof-press/poster.jpg" alt="帕洛夫抗旋轉推舉示範" />
+            <span class="cue">筆直往前推出</span>
+          </div>
+          <div class="c-ctrl"><button aria-pressed="true">斜前方</button><button aria-pressed="false">正面</button><button aria-pressed="false">0.5× 慢動作</button></div>
+          <div class="c-musc">
+            <div><small>主要出力</small><b>腹外斜肌、腹直肌</b></div>
+            <div><small>輔助穩定</small><b>三角肌、臀大肌</b></div>
+            <div class="wide"><small>做錯會用到</small><b>斜方肌上部（聳肩）</b></div>
+          </div>
+          <h2 class="c-sec">練什麼</h2>
+          <p class="c-body">練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。</p>
+        </div></div>
+        <nav class="c-bar"><a class="on" href="#c">今天</a><a href="#c">動作庫</a></nav>
+        </div>
+        <p class="cap">動作教學</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= D ================= -->
+  <section class="variant" id="d">
+    <div class="v-meta">
+      <div class="v-letter">D</div>
+      <h2>現有方向精修</h2>
+      <p>保留現在的深色和橘色，只拿掉「AI 感」的部分：不用漸層大卡、不用每個動作各一張圓角卡，改成一整組清單；橘色只留給「開始」按鈕和進度，其他都用灰階分層。改動最小，風險最低。</p>
+      <div class="swatches">
+        <span class="sw"><i style="background:#1b1d20"></i>石墨 #1B1D20</span>
+        <span class="sw"><i style="background:#24272b"></i>深灰 #24272B</span>
+        <span class="sw"><i style="background:#ff8a1f"></i>橘 #FF8A1F</span>
+        <span class="sw">字體：思源黑體＋Barlow Condensed</span>
+      </div>
+    </div>
+    <div class="phones">
+      <div>
+        <div class="phone vd"><div class="screen"><div class="pad">
+          <p class="d-date">12 月 10 日 週四</p>
+          <div class="d-head"><h1>打擊日</h1><div class="d-seg"><button aria-pressed="true">A</button><button aria-pressed="false">B</button></div></div>
+          <p class="d-sum"><span class="num">5</span> 個動作，約 <span class="num">50</span> 分鐘。下肢推蹬、髖部旋轉、背部</p>
+          <button class="d-cta"><span>從熱身開始</span><span>8 分鐘</span></button>
+          <section class="d-group">
+            <h2>繩索機，趁空著一起做</h2>
+            <div class="d-row"><div class="art" data-fig="cable-rotation"></div><div><h3>滑輪水平轉體</h3><p>多功能綜合訓練機</p></div><div class="dose"><b>3×5</b>每邊</div></div>
+            <div class="d-row"><div class="art" data-fig="pallof-press"></div><div><h3>帕洛夫抗旋轉推舉</h3><p>接著做，不用調滑輪</p></div><div class="dose"><b>2×8</b>每邊</div></div>
+          </section>
+          <section class="d-group">
+            <h2>接下來</h2>
+            <div class="d-row"><div class="art" data-fig="sled-push"></div><div><h3>雪橇車推</h3><p>健身雪橇車</p></div><div class="dose"><b>4 趟</b>15–20 m</div></div>
+            <div class="d-row"><div class="art" data-fig="db-rdl"></div><div><h3>啞鈴羅馬尼亞硬舉</h3><p>啞鈴組</p></div><div class="dose"><b>3×8</b>下</div></div>
+            <div class="d-row"><div class="art" data-fig="lat-pulldown"></div><div><h3>高位下拉</h3><p>高位下拉訓練機</p></div><div class="dose"><b>3×10</b>下</div></div>
+          </section>
+        </div></div>
+        <nav class="d-bar"><a class="on" href="#d">今天</a><a href="#d">動作庫</a></nav>
+        </div>
+        <p class="cap">今天</p>
+      </div>
+      <div>
+        <div class="phone vd"><div class="screen"><div class="pad">
+          <div class="d-top"><a href="#d">‹</a><small>今天</small></div>
+          <div class="d-ex"><h1>帕洛夫抗旋轉推舉</h1><p class="en">Pallof Press　核心・護肩</p></div>
+          <div class="d-player">
+            <img src="../app/public/motion/pallof-press/poster.jpg" alt="帕洛夫抗旋轉推舉示範" />
+            <span class="cue">筆直往前推出</span>
+            <div class="bar"><button>0.5×</button><div class="track"></div></div>
+          </div>
+          <div class="d-view"><div class="d-seg"><button aria-pressed="true">斜前方</button><button aria-pressed="false">正面</button></div></div>
+          <dl class="d-musc">
+            <div><dt>主要出力</dt><dd>腹外斜肌、腹直肌</dd></div>
+            <div><dt>輔助穩定</dt><dd>三角肌、臀大肌</dd></div>
+            <div><dt>做錯會用到</dt><dd class="warn">斜方肌上部（聳肩）</dd></div>
+          </dl>
+          <h2 class="d-sec">練什麼</h2>
+          <p class="d-body">練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。</p>
+        </div></div>
+        <nav class="d-bar"><a class="on" href="#d">今天</a><a href="#d">動作庫</a></nav>
+        </div>
+        <p class="cap">動作教學</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// 線條人偶，路徑取自 app/src/components/Pictogram.tsx
+const tower = (y) => `<path class="g" d="M9 10V91M4 91h14"/><circle class="pl" cx="11" cy="${y}" r="4"/>`;
+const head = (x, y) => `<circle class="h" cx="${x}" cy="${y}" r="7"/>`;
+const P = (c, d) => `<path class="${c}" d="${d}"/>`;
+const weight = (x, y) => P('w', `M${x - 7} ${y}h14M${x - 7} ${y - 4}v8M${x + 7} ${y - 4}v8`);
+const FIG = {
+  'cable-rotation': tower(41) + P('g', 'M14 41 77 43') + P('f', 'M51 56 39 72 34 90h-6') + P('b', 'M54 33 51 56 65 72 67 90h8M54 36 65 47 77 43') + head(55, 21) + P('p', 'M62 22q22 0 26 17m-7-3 7 5 3-9'),
+  'pallof-press': tower(43) + P('g', 'M14 43h70') + P('b', 'M47 31v26M47 57 36 73 33 90h-6M47 57 60 73 63 90h6M47 39 63 47 84 43') + head(47, 19) + P('p', 'M65 27h25m-7-6 7 6-7 6'),
+  'sled-push': P('f', 'M34 59 23 74 10 90') + P('g', 'M62 88h30M68 88V40') + '<rect class="fl" x="75" y="69" width="15" height="15" rx="3"/>' + P('b', 'M49 42 34 59 48 70 41 90M49 42 57 53 68 47') + head(56, 31),
+  'db-rdl': P('f', 'M37 52 34 70 31 90h7') + P('b', 'M61 40 37 52 45 70 44 90h9M61 40 60 66') + head(72, 34) + weight(60, 69) + P('p', 'M76 50v26m-4-5 4 5 4-5'),
+  'lat-pulldown': P('g', 'M50 3v10M20 13h60M33 74h34M50 74v16') + P('b', 'M50 43v24M50 46 31 40 28 14M50 46 69 40 72 14M50 66 34 71v19M50 66 66 71v19') + head(50, 31) + P('p', 'M13 24v18m-4-5 4 5 4-5M87 24v18m-4-5 4 5 4-5'),
+};
+document.querySelectorAll('[data-fig]').forEach((el) => {
+  el.innerHTML = `<svg class="fig" viewBox="0 0 100 100" aria-hidden="true">${FIG[el.dataset.fig] || ''}</svg>`;
+});
+</script>
+</body>
+</html>
