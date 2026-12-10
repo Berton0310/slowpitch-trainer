@@ -38,7 +38,7 @@ https://berton0310.github.io/slowpitch-trainer/
 
 ## 還沒做
 
-- P6：PWA 圖示、manifest、離線快取
+- P6：離線快取、在手機實際「加到主畫面」測試（圖示和 manifest 已做，改圖示改 `scripts/make-icons.py` 再執行）
 - 第二版：帶練、組數勾選、休息倒數、訓練紀錄
 
 ## 等人決定的文字
