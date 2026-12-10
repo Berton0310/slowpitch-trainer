@@ -113,7 +113,10 @@ export default function ExercisePage() {
       </More>
 
       <a className="btn btn-primary btn-block" href={youtubeSearchUrl(exercise)} target="_blank" rel="noreferrer">
-        ▶ 看真人示範（YouTube）
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.5v13l11-6.5z" />
+        </svg>
+        看真人示範（YouTube）
       </a>
       <p className="video-note">{site.videoNote}</p>
     </article>

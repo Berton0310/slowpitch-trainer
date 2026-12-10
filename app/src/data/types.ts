@@ -69,6 +69,8 @@ export interface ScheduleDay {
   title: string;
   subtitle: string;
   duration: string;
+  /** 建議星期幾練：1＝週一 … 7＝週日（和 badge 裡的「例：週二」一致） */
+  weekday: number;
   items: ScheduleItem[];
 }
 
@@ -122,4 +124,6 @@ export interface Site {
   warmupBadge: string;
   glossaryBadge: string;
   scheduleNotes: ScheduleNote[];
+  /** 通常打球的日子（1＝週一 … 7＝週日），週曆上標「賽」 */
+  gameDays: number[];
 }

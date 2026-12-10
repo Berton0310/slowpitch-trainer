@@ -1,5 +1,5 @@
-import { Link, useSearchParams } from 'react-router-dom';
-import ExerciseArt from '../../components/ExerciseArt';
+import { useSearchParams } from 'react-router-dom';
+import ExerciseRow from '../../components/ExerciseRow';
 import { categories, exercises } from '../../lib/content';
 import { head } from '../../lib/format';
 
@@ -20,7 +20,10 @@ export default function LibraryPage() {
 
   return (
     <>
-      <h1 className="page-title">動作庫</h1>
+      <header className="app-head">
+        <p className="eyebrow">{exercises.length} 個動作・{categories.length} 個分類</p>
+        <h1 className="page-title">動作庫</h1>
+      </header>
 
       <input
         type="search"
@@ -43,16 +46,15 @@ export default function LibraryPage() {
         const items = matches.filter((e) => e.category === category.id);
         if (items.length === 0) return null;
         return (
-          <section key={category.id}>
-            <h2 className="section-title">{category.label}</h2>
-            <ul className="grid">
+          <section key={category.id} className="lib-group">
+            <h2 className="label lib-group-head">
+              {category.label}
+              <span>{items.length}</span>
+            </h2>
+            <ul className="list">
               {items.map((e) => (
                 <li key={e.id}>
-                  <Link to={`/exercise/${e.id}`} className="tile">
-                    <ExerciseArt id={e.id} />
-                    <strong>{e.name}</strong>
-                    <span>{head(e.equipment)}</span>
-                  </Link>
+                  <ExerciseRow id={e.id} eyebrow={head(e.equipment)} title={e.name} detail={<span className="en">{e.en}</span>} />
                 </li>
               ))}
             </ul>

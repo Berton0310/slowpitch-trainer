@@ -21,7 +21,7 @@ const TONES: Record<Tone, string> = {
   pull: '#8fb8ff',
 };
 /** 人偶和器材的外框色，比背景（夜場深綠）再暗一點，像貼紙的描邊 */
-const INK = '#06140e';
+const INK = '#08090a';
 
 type RGB = [number, number, number];
 /** [近的顏色, 遠的顏色] */
@@ -396,9 +396,9 @@ export default function RigStage({ rig, view, t, title }: Props) {
     <svg className="player-media rig" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={title}>
       <defs>
         <radialGradient id={`${uid}bg`} cx="50%" cy="36%" r="75%">
-          <stop offset="0" stopColor="#1d4734" />
-          <stop offset="0.55" stopColor="#123023" />
-          <stop offset="1" stopColor="#0b2219" />
+          <stop offset="0" stopColor="#26292e" />
+          <stop offset="0.55" stopColor="#17191c" />
+          <stop offset="1" stopColor="#0d0e10" />
         </radialGradient>
         <radialGradient id={`${uid}floor`} cx={fx} cy={fy} r={1.5 * s} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#fff" stopOpacity="1" />
@@ -444,7 +444,7 @@ function Pill({ x, y, text, color }: { x: number; y: number; text: string; color
   return (
     <g>
       <rect x={cx - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} fill={color} stroke={INK} strokeWidth={4} />
-      <text x={cx} y={y + 1} className="rig-label" fill="#0b2219" textAnchor="middle" dominantBaseline="middle">
+      <text x={cx} y={y + 1} className="rig-label" fill="#101113" textAnchor="middle" dominantBaseline="middle">
         {text}
       </text>
     </g>

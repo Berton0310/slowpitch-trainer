@@ -1,6 +1,6 @@
 """產生 app icon：public/icon.svg、apple-touch-icon.png、icon-192.png、icon-512.png。
 
-壘球黃的球、紅色縫線，深綠底（和 global.css 的 --bg、--accent 同色）。
+壘球黃的球、紅色縫線，石墨黑底（和 global.css 的 --bg、--accent 同色）。
 球半徑 176/512，落在 Android 自適應圖示的安全圓（半徑 204.8）裡，被裁成圓形也不會切到球。
 
     python scripts/make-icons.py
@@ -12,7 +12,7 @@ from PIL import Image, ImageChops, ImageDraw
 
 OUT = Path(__file__).resolve().parent.parent / 'public'
 
-BG = '#0f2a21'
+BG = '#0d0e10'
 BALL = '#e6f05a'
 SHADE = '#c9d43a'
 SEAM = '#c4302b'

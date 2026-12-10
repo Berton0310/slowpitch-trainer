@@ -30,6 +30,22 @@ export function parseRest(text: string): { value: string; unit: string } | null 
   return simple ? { value: simple[1], unit: simple[2] } : { value: last, unit: '' };
 }
 
+/** 課表備註裡寫的休息：「（每下全速，休 90 秒）」→ 90 秒。沒寫就回傳 null */
+export function restInNote(note: string): string | null {
+  const m = note.match(/休\s*(\d+(?:–\d+)?)\s*(秒|分鐘)/);
+  return m ? `${m[1]} ${m[2]}` : null;
+}
+
+/** 「2. 核心穩定（繩索機，接著做）」→ 目的「核心穩定」、器材「繩索機」、要不要接著前一個做 */
+export function orderParts(order: string): { purpose: string; gear?: string; chained: boolean } {
+  const purpose = head(order.replace(/^\d+\.\s*/, ''));
+  const inner = order.match(/[（(]([^）)]*)[）)]/)?.[1] ?? '';
+  const bits = inner.split(/[，,]/).map((s) => s.trim()).filter(Boolean);
+  const chained = bits.some((b) => b.includes('接著做'));
+  const gear = bits.find((b) => !b.includes('接著做'));
+  return { purpose, gear, chained };
+}
+
 /** 「1 秒推出 → 停 2 秒 → 1 秒收回」 */
 export function tempoSteps(text: string): string[] {
   return text.split('→').map((s) => s.trim());
