@@ -56,6 +56,8 @@ slowpitch-trainer/
 
 ## 工作拆分
 
+> **2026-12-10 進度：** P1–P5 完成。儲存庫 https://github.com/Berton0310/slowpitch-trainer ，推到 `main` 自動部署到 https://berton0310.github.io/slowpitch-trainer/ 。還沒做的是 P6。
+
 | # | 工作 | 需要先完成 |
 |---|---|---|
 | P1 | 建立 GitHub 儲存庫、Vite 專案、部署流程，先上線一個空白頁確認網址可開 | 使用者同意建立公開儲存庫 |

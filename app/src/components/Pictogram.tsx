@@ -1,5 +1,4 @@
 // 12 個動作的線條圖示。白色是身體、灰色是遠側手腳、橘色是器材和移動方向。
-// 有 poster.jpg 的動作會改用照片（見 ExerciseArt）。
 import type { ReactNode } from 'react';
 
 const head = (x: number, y: number) => <circle className="pg-head" cx={x} cy={y} r="7" />;
