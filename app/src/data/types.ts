@@ -62,15 +62,23 @@ export interface ScheduleItem {
   note: string;
 }
 
+/** 課表分組：慢壘專項／部位分化 */
+export type ScheduleGroup = 'sport' | 'split';
+
 export interface ScheduleDay {
-  /** 'dayA' | 'dayB' */
+  /** 'dayA' .. 'dayF' */
   id: string;
+  group: ScheduleGroup;
+  /** 1 字徽章（顯示在課表主卡左側方塊）：打／傳／胸／背／肩／腿 */
+  glyph: string;
+  /** 選擇器卡片短名：打擊／長傳／胸＋三頭／背＋二頭／肩＋核心／腿＋核心 */
+  shortName: string;
   badge: string;
   title: string;
   subtitle: string;
   duration: string;
-  /** 建議星期幾練：1＝週一 … 7＝週日（和 badge 裡的「例：週二」一致） */
-  weekday: number;
+  /** 選用：不再綁定固定星期 */
+  weekday?: number;
   items: ScheduleItem[];
 }
 

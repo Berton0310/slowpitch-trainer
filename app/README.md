@@ -23,7 +23,7 @@ https://berton0310.github.io/slowpitch-trainer/
 
 | 位置 | 內容 |
 |---|---|
-| `src/pages/` | 今天（`#/`）、動作庫（`#/library`）、動作教學（`#/exercise/<id>`） |
+| `src/pages/` | 今天（`#/`，可自選慢壘專項 2 套＋部位分化 4 套共 6 套課表）、動作庫（`#/library`，24 動作・7 分類）、動作教學（`#/exercise/<id>`） |
 | `src/components/MotionPlayer/` | 影片播放器，照 [../docs/motion-contract.md](../docs/motion-contract.md) 讀 `motion/<id>/` |
 | `src/components/MotionPlayer/rig/` | 2D 示範人偶：24 個動作都在 `rig/exercises/<id>.ts`（放進去就自動登記），播放器改用程式畫人偶，不讀影片。做法見 [../docs/rig-guide.md](../docs/rig-guide.md)；開發時可開 `#/rig-sheet/<id>` 看整支動作的格子圖 |
 | `src/components/Pictogram.tsx` | 24 個動作的線條圖示，動作庫和今天頁的縮圖都用它 |

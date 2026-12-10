@@ -3,18 +3,21 @@ import { Link } from 'react-router-dom';
 import Dose from '../../components/Dose';
 import ExerciseRow from '../../components/ExerciseRow';
 import More from '../../components/More';
-import type { ScheduleDay } from '../../data/types';
+import type { ScheduleDay, ScheduleGroup } from '../../data/types';
 import { findExercise, glossary, schedule, site, warmup } from '../../lib/content';
 import { head, orderParts, parseDose, parseRest, restInNote } from '../../lib/format';
 import { useStoredChoice } from '../../lib/useStoredChoice';
 
 const dayIds = schedule.map((d) => d.id);
 const WEEK = ['一', '二', '三', '四', '五', '六', '日'];
+const GROUPS: readonly { id: ScheduleGroup; label: string }[] = [
+  { id: 'sport', label: '慢壘專項' },
+  { id: 'split', label: '部位分化' },
+];
 
-/** 「Day A｜打擊日（例：週二）」→ A、打擊日 */
+/** 「慢壘｜打擊日」→ 打擊日 */
 function dayName(day: ScheduleDay) {
-  const [code, rest = ''] = day.badge.split('｜');
-  return { letter: code.replace(/^Day\s*/, ''), name: head(rest) };
+  return day.badge.split('｜')[1] ?? day.shortName;
 }
 
 /** 1＝週一 … 7＝週日 */
@@ -35,11 +38,10 @@ let pickedThisVisit: string | null = null;
 export default function TodayPage() {
   const now = new Date();
   const today = isoWeekday(now);
-  const todayDay = schedule.find((d) => d.weekday === today);
 
-  // 這次自己點過就照點的；否則今天有排課先打開今天的；都沒有就打開上次看的
+  // 這次自己點過就照點的；否則帶出上次選的課表
   const [stored, store] = useStoredChoice('slowpitch.day', dayIds, dayIds[0]);
-  const [dayId, setDayId] = useState(() => pickedThisVisit ?? todayDay?.id ?? stored);
+  const [dayId, setDayId] = useState(() => pickedThisVisit ?? stored);
   const choose = (id: string) => {
     pickedThisVisit = id;
     setDayId(id);
@@ -47,10 +49,9 @@ export default function TodayPage() {
   };
 
   const day = schedule.find((d) => d.id === dayId) ?? schedule[0];
-  const { letter, name } = dayName(day);
+  const name = dayName(day);
   const minutes = day.duration.match(/\d+/)?.[0];
   const first = findExercise(day.items[0].exId);
-  const isToday = day.weekday === today;
 
   return (
     <>
@@ -58,40 +59,49 @@ export default function TodayPage() {
         <p className="eyebrow">
           {now.getMonth() + 1} 月 {now.getDate()} 日・週{WEEK[today - 1]}
         </p>
-        <h1 className="page-title">訓練</h1>
+        <h1 className="page-title">今天練什麼</h1>
       </header>
 
-      <ol className="week" aria-label="一週安排">
-        {WEEK.map((label, i) => {
-          const weekday = i + 1;
-          const program = schedule.find((d) => d.weekday === weekday);
-          const game = site.gameDays.includes(weekday);
+      <section className="picker" aria-label="選擇今天要練的課表">
+        {GROUPS.map((group) => {
+          const programs = schedule.filter((d) => d.group === group.id);
           return (
-            <li key={label} className={weekday === today ? 'is-today' : undefined}>
-              <span className="week-name">{label}</span>
-              {program ? (
-                <button
-                  type="button"
-                  className="week-slot"
-                  aria-pressed={program.id === day.id}
-                  aria-label={`週${label}：${dayName(program).name}`}
-                  onClick={() => choose(program.id)}
-                >
-                  {dayName(program).letter}
-                </button>
-              ) : (
-                <span className={`week-slot ${game ? 'is-game' : 'is-rest'}`}>{game ? '賽' : '休'}</span>
-              )}
-            </li>
+            <div key={group.id} className="pick-group">
+              <h2 className="label pick-group-label">{group.label}</h2>
+              <div className="pick-grid" role="group" aria-label={group.label}>
+                {programs.map((program) => {
+                  const mins = program.duration.match(/\d+/)?.[0];
+                  return (
+                    <button
+                      key={program.id}
+                      type="button"
+                      className="pick-card"
+                      aria-pressed={program.id === day.id}
+                      onClick={() => choose(program.id)}
+                    >
+                      <span className="pick-card-top">
+                        <span className="pick-glyph" aria-hidden="true">
+                          {program.glyph}
+                        </span>
+                        <span className="pick-name">{program.shortName}</span>
+                      </span>
+                      <span className="pick-meta">
+                        {program.items.length} 動作{mins ? ` · ${mins} 分` : ''}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           );
         })}
-      </ol>
+      </section>
 
       <section className="session" aria-labelledby="session-title">
-        <p className="eyebrow">{isToday ? '今天的課表' : `建議週${WEEK[day.weekday - 1]}練`}</p>
+        <p className="eyebrow">{day.group === 'sport' ? '慢壘專項課表' : '部位分化課表'}</p>
         <div className="session-head">
           <span className="session-letter" aria-hidden="true">
-            {letter}
+            {day.glyph}
           </span>
           <div>
             <h2 id="session-title">{name}</h2>
@@ -189,7 +199,7 @@ export default function TodayPage() {
       </section>
 
       <section className="notes" aria-label="訓練須知">
-        <More className="card" label="這天為什麼這樣排">
+        <More className="card" label="這套為什麼這樣排">
           <p>{day.subtitle}</p>
         </More>
         <More className="card" label="排程與場館提醒">
