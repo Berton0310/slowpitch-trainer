@@ -3,7 +3,7 @@
 // 動作內容照 exercises.json 的 steps：手臂伸直舉高 → 先壓肩 → 手肘往下往兩側拉 → 慢慢放回。
 // 手用世界座標，橫桿的 x／z 全程不變，所以橫桿「直直往下」；身體（骨盆、前彎）全程不動，不往後倒。
 import { add, mid, sub, withPose, type Keyframe, type Pose, type Vec } from '../skeleton';
-import type { Mark, Rig } from '../types';
+import type { Mark, Prop, Rig } from '../types';
 
 /** 橫桿的位置：正前方約 16 公分，雙手各在中心外 30 公分（比肩膀稍寬） */
 const BAR_Z = 0.16;
@@ -85,9 +85,23 @@ const latPulldown: Rig = {
     const grip = mid(joints.handL, joints.handR);
     // 橫桿比兩手各再長一點，兩端微微彎的樣子省略
     const ext: Vec = [0.17, 0, 0];
+    // 兩手都是正手握（掌心朝前）：前臂在橫桿後面、手指從上面包過來。
+    // 整條手臂是一個圖層，斜前方看時近側手臂會排到橫桿前、遠側排到後面，看起來像一正一反；
+    // 所以橫桿往前多推一點蓋過兩條前臂，再在兩手各補一段包住橫桿的手指，兩手畫法一致。
+    const fist: Vec = [0.045, 0, 0];
+    const fingers = (hand: Vec): Prop => ({
+      kind: 'rod',
+      a: sub(hand, fist),
+      b: add(hand, fist),
+      r: 0.03,
+      material: 'skin',
+      depth: 0.5,
+    });
     return [
       { kind: 'cable', from: PULLEY, to: grip, wheel: true },
-      { kind: 'rod', a: sub(joints.handL, ext), b: add(joints.handR, ext), r: 0.02, depth: 0.01 },
+      { kind: 'rod', a: sub(joints.handL, ext), b: add(joints.handR, ext), r: 0.02, depth: 0.15 },
+      fingers(joints.handL),
+      fingers(joints.handR),
     ];
   },
   marks: ({ t, joints }) => {
