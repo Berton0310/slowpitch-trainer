@@ -2,6 +2,7 @@
 // 0–300 曲膝抬腿預備、300–1500 右手左腳伸直、1500–2000 停頓確認腰貼地、2000–2800 收回、
 // 2800–4000 左手右腳伸直、4000–4500 停頓確認腰貼地、4500–5300 收回、5300–5600 預備。
 // 仰躺在地墊上：bend = -PI/2（頭在 -z、雙腳在 +z），手部用世界座標確保伸直與弧線清楚。
+// 注意：人偶仰躺且頭在 -z、面向天花板（+y）時，-x（skeleton.ts 裡的 *L）是人偶真正的右側、+x（*R）是人偶真正的左側。
 import { add, withPose, type Keyframe, type Pose, type Vec } from '../skeleton';
 import type { Mark, Rig } from '../types';
 
@@ -37,10 +38,11 @@ const smooth = (k: number) => k * k * (3 - 2 * k);
 
 /**
  * 計算對側手腳延伸姿勢（k = 0 為預備姿勢、k = 1 為完全伸展）。
- * side = 'R'：右手後伸 + 左腳前伸；side = 'L'：左手後伸 + 右腳前伸。
+ * side = 'R'：人偶右手（handL，-x）後伸 + 人偶左腳（footR，+x）前伸；
+ * side = 'L'：人偶左手（handR，+x）後伸 + 人偶右腳（footL，-x）前伸。
  */
 function extendPose(side: 'R' | 'L', k: number): Pose {
-  const s = side === 'R' ? 1 : -1;
+  const s = side === 'R' ? -1 : 1;
   // 手臂沿著肩膀畫圓弧往頭頂上方伸直（0° -> 約 82°），r 由 0.54 伸展至 0.552（手肘約 160.6°）且離地不碰墊
   const theta = k * 1.4317;
   const r = lerp(0.54, 0.552, k);
@@ -51,9 +53,9 @@ function extendPose(side: 'R' | 'L', k: number): Pose {
   const toePos: Vec = [0, lerp(0.16, 0.14, k), lerp(0.04, 0.06, k)];
 
   if (side === 'R') {
-    return withPose(tabletop, { handR: handPos, footL: footPos, toeL: toePos });
+    return withPose(tabletop, { handL: handPos, footR: footPos, toeR: toePos });
   }
-  return withPose(tabletop, { handL: handPos, footR: footPos, toeR: toePos });
+  return withPose(tabletop, { handR: handPos, footL: footPos, toeL: toePos });
 }
 
 function sweep(side: 'R' | 'L', t0: number, t1: number, from: number, to: number, steps: number): Keyframe[] {
@@ -115,26 +117,8 @@ const deadBug: Rig = {
       dy: 28,
     });
 
-    // 右手 + 左腳延伸
+    // 右手（-x）+ 左腳（+x）延伸
     if (between(t, 300, 2000)) {
-      marks.push({
-        kind: 'arrow',
-        from: [0.24, 0.62, -0.58],
-        to: [0.24, 0.42, -0.94],
-        tone: 'accent',
-        text: '對側延伸',
-        dy: -38,
-      });
-      marks.push({
-        kind: 'arrow',
-        from: [-0.16, 0.58, 0.54],
-        to: [-0.16, 0.36, 0.84],
-        tone: 'accent',
-      });
-    }
-
-    // 左手 + 右腳延伸
-    if (between(t, 2800, 4500)) {
       marks.push({
         kind: 'arrow',
         from: [-0.24, 0.62, -0.58],
@@ -147,6 +131,24 @@ const deadBug: Rig = {
         kind: 'arrow',
         from: [0.16, 0.58, 0.54],
         to: [0.16, 0.36, 0.84],
+        tone: 'accent',
+      });
+    }
+
+    // 左手（+x）+ 右腳（-x）延伸
+    if (between(t, 2800, 4500)) {
+      marks.push({
+        kind: 'arrow',
+        from: [0.24, 0.62, -0.58],
+        to: [0.24, 0.42, -0.94],
+        tone: 'accent',
+        text: '對側延伸',
+        dy: -38,
+      });
+      marks.push({
+        kind: 'arrow',
+        from: [-0.16, 0.58, 0.54],
+        to: [-0.16, 0.36, 0.84],
         tone: 'accent',
       });
     }
