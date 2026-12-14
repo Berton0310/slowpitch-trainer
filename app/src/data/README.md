@@ -18,7 +18,7 @@
 
 `id, name, en, category, categoryLabel, equipment, effect, setup, steps, errorTitle, errorDetail, rx{rm,setsReps,rest,tempo}, weights{beginner,intermediate}, alt, video` 原樣照搬。另加兩個來自 `VISUAL_EXTRAS` 的文字欄位：
 
-- `pathLabel`：虛線路徑的說明文字（`sled-push` 原本就沒有，所以該筆沒有這個欄位）。
+- `pathLabel`：虛線路徑的說明文字（原本沒有的動作就沒有這個欄位）。
 - `setupTags`：只留每個 tag 的 `text`，變成字串陣列（`VISUAL_EXTRAS` 裡 `setupTags` 的順序不變；原本沒有的動作為空陣列）。
 
 `video` 是 YouTube 搜尋關鍵字，舊版連結為 `https://www.youtube.com/results?search_query=` ＋ `encodeURIComponent(video)`（`video` 為空則用 `name + ' 教學'`；12 筆都有值）。

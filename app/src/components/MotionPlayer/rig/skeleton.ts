@@ -184,7 +184,7 @@ export interface Keyframe {
   /** 毫秒，要和 timeline.json 的階段對齊 */
   t: number;
   pose: Pose;
-  /** 從上一格到這一格怎麼變化：smooth＝緩入緩出（預設）、linear＝等速（連續動作如跑步、雪橇推用） */
+  /** 從上一格到這一格怎麼變化：smooth＝緩入緩出（預設）、linear＝等速（連續動作如跑步用） */
   ease?: 'smooth' | 'linear';
 }
 

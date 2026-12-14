@@ -46,7 +46,7 @@ export interface Exercise {
   alt: string;
   /** YouTube search keywords (old UI linked to youtube.com/results?search_query=<video>). */
   video: string;
-  /** Label of the dashed motion path in the old animation. Absent for some exercises (e.g. sled-push). */
+  /** Label of the dashed motion path in the old animation. Absent for some exercises. */
   pathLabel?: string;
   /** Equipment-setup hints, text only (old tags' anchor/offset coordinates dropped). Empty array if none. */
   setupTags: string[];

@@ -143,7 +143,7 @@ function useFit(rig: Rig, view: RigView) {
       const pose = poseAt(rig.correct, t);
       const j = solvePose(pose, rig.handSpace);
       points.push(...Object.values(j), add(j.head, [0, 0.14, 0]));
-      // 會動的器材（雪橇、橫桿、啞鈴）也要放進畫面
+      // 會動的器材（橫桿、啞鈴）也要放進畫面
       for (const prop of rig.props?.({ t, pose, joints: j }) ?? []) {
         if (prop.kind === 'rod') points.push(prop.a, prop.b);
         else if (prop.kind === 'cable') points.push(prop.from, prop.to);
