@@ -16,15 +16,6 @@ const tower = (pulleyY: number) => (
 );
 
 const FIGURES: Record<string, ReactNode> = {
-  'sled-push': (
-    <>
-      {far('M34 59 23 74 10 90')}
-      {gear('M62 88h30M68 88V40')}
-      <rect className="pg-fill" x="75" y="69" width="15" height="15" rx="3" />
-      {body('M49 42 34 59 48 70 41 90M49 42 57 53 68 47')}
-      {head(56, 31)}
-    </>
-  ),
   'db-rdl': (
     <>
       {far('M37 52 34 70 31 90h7')}
