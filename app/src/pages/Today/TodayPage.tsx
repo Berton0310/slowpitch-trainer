@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Dose from '../../components/Dose';
 import ExerciseRow from '../../components/ExerciseRow';
 import More from '../../components/More';
@@ -42,12 +42,23 @@ export default function TodayPage() {
 
   // 這次自己點過就照點的；否則帶出上次選的課表
   const [stored, store] = useStoredChoice('slowpitch.day', dayIds, dayIds[0]);
-  const [dayId, setDayId] = useState(() => pickedThisVisit ?? stored);
+  // 從半馬分頁「去看課表」進來時，網址會帶 ?day=dayF，直接選那套
+  const [params, setParams] = useSearchParams();
+  const asked = params.get('day');
+  const linked = asked && dayIds.includes(asked) ? asked : null;
+  const [dayId, setDayId] = useState(() => linked ?? pickedThisVisit ?? stored);
   const choose = (id: string) => {
     pickedThisVisit = id;
     setDayId(id);
     store(id);
   };
+
+  useEffect(() => {
+    if (!linked) return;
+    choose(linked);
+    setParams({}, { replace: true });
+    // 只在帶著 ?day= 進來時做一次
+  }, [linked]);
 
   const day = schedule.find((d) => d.id === dayId) ?? schedule[0];
   const name = dayName(day);
