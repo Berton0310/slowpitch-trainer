@@ -710,6 +710,12 @@
         "上坡跑 3 分鐘，小步慢慢走下來當休息，共 4 趟",
         "輕鬆跑 5 分鐘，再慢走 5 分鐘"
       ]
+    },
+    "crossOpt": {
+      "kind": "recover",
+      "title": "休息，或騎車 30 分鐘",
+      "short": "休息",
+      "lead": "腿不痠可以騎車或游泳 30 分鐘，累了就完全休息"
     }
   },
   "weeks": [
@@ -747,15 +753,15 @@
       "start": "2026-12-28",
       "phase": "基礎",
       "days": [
-        "rest",
+        "easy20",
         "easy30s",
         "gym",
         "rest",
         "easy30",
         "rest",
-        "long7"
+        "long6"
       ],
-      "longKm": 7
+      "longKm": 6
     },
     {
       "start": "2027-01-04",
@@ -778,7 +784,7 @@
       "days": [
         "rest",
         "hill6",
-        "rest",
+        "easy20",
         "gym",
         "easy35s",
         "rest",
@@ -792,7 +798,7 @@
       "days": [
         "rest",
         "tempo2x8",
-        "rest",
+        "easy20",
         "gym",
         "easy35s",
         "rest",
@@ -819,9 +825,9 @@
       "start": "2027-02-01",
       "phase": "進展",
       "days": [
-        "rest",
+        "crossOpt",
         "hillLong3",
-        "rest",
+        "easy25",
         "gym",
         "easy40s",
         "rest",
@@ -833,9 +839,9 @@
       "start": "2027-02-08",
       "phase": "進展",
       "days": [
-        "rest",
+        "crossOpt",
         "hillLong4",
-        "rest",
+        "easy25",
         "gym",
         "easy40",
         "rest",
@@ -850,7 +856,7 @@
       "days": [
         "rest",
         "tempo2x6",
-        "rest",
+        "easy20",
         "gym",
         "easy30",
         "rest",
@@ -897,9 +903,9 @@
       "icon": "warn",
       "title": "哪裡痛要停",
       "lines": [
-        "膝蓋、脛骨、腳踝刺痛，或越跑越痛：停下來用走的",
-        "只是肌肉痠：可以照常跑",
-        "隔天走路還會痛：休息一天，再痛就去看醫生"
+        "關節刺痛，或骨頭某一點按了會痛：停跑，3 天沒好去看醫生",
+        "早上心跳比平常高 5 下以上連兩天、腿一直很沉：這週退回 3 次",
+        "只是肌肉痠：可以照常跑"
       ]
     }
   ]
