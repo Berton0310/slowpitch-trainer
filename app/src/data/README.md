@@ -62,7 +62,7 @@
 
 半馬分頁（`/run`）的內容，不是從舊版抽出來的，直接改這個檔就好。型別是 `types.ts` 的 `RunPlan`。
 
-- `sessions`：一天的課（輕鬆跑、坡道跑、長跑、重訓、測試、休息、比賽、恢復），用鍵名被週次引用。重訓的 `programId` 對到 `schedule.json` 的課表 id，「去看課表」會帶 `?day=` 到今天頁選好那套。
+- `sessions`：一天的課（輕鬆跑、節奏跑、坡道跑、長跑、重訓、測試、休息、比賽、恢復；輕鬆跑可附加速跑），用鍵名被週次引用。重訓的 `programId` 對到 `schedule.json` 的課表 id，「去看課表」會帶 `?day=` 到今天頁選好那套。
 - `weeks`：從 `planStart`（第 1 週週一）起每週一筆，`days` 依序是週一到週日的 session 鍵。`longKm` 是週次清單右邊的長跑公里數，沒有長跑的週用 `longNote`。
 - `phases`：階段條的分段，週數加起來要等於 `weeks` 的筆數。
 - 最後一週之後到 `hideFrom` 前，每天顯示 `afterRace`；`hideFrom` 當天起分頁列不再出現「半馬」。

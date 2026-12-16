@@ -139,7 +139,7 @@ export interface Site {
 /* ---------- run-plan.json：大湖半馬準備課表（半馬分頁） ---------- */
 
 /** 輕鬆跑／坡道跑／長跑／重訓／測試／休息／比賽／賽後恢復 */
-export type RunKind = 'easy' | 'hill' | 'long' | 'gym' | 'test' | 'rest' | 'race' | 'recover';
+export type RunKind = 'easy' | 'tempo' | 'hill' | 'long' | 'gym' | 'test' | 'rest' | 'race' | 'recover';
 
 export interface RunStat {
   label: string;
