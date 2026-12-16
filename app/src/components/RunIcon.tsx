@@ -11,6 +11,8 @@ const PATHS: Record<Name, ReactNode> = {
       <path d="M4 15.5V18h16" />
     </>
   ),
+  // 閃電：節奏跑
+  tempo: <path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" />,
   // 山坡：坡道跑
   hill: <path d="M3 19 9 9l4 6 3-4 5 8z" />,
   // 路線：長跑
