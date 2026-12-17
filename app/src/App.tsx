@@ -4,7 +4,6 @@ import TabBar from './components/TabBar';
 import ExercisePage from './pages/Exercise/ExercisePage';
 import LibraryPage from './pages/Library/LibraryPage';
 import RigSheetPage from './pages/RigSheet/RigSheetPage';
-import RunPage from './pages/Run/RunPage';
 import TodayPage from './pages/Today/TodayPage';
 
 export default function App() {
@@ -20,7 +19,6 @@ export default function App() {
       <main className="page">
         <Routes>
           <Route path="/" element={<TodayPage />} />
-          <Route path="/run" element={<RunPage />} />
           <Route path="/library" element={<LibraryPage />} />
           <Route path="/exercise/:id" element={<ExercisePage />} />
           {/* 開發用：檢查 2D 示範的格子圖，正式版不會有 */}
