@@ -1,0 +1,327 @@
+/* Platework v2 3D Stage & Controls (UIUX-DESIGN spec) */
+
+.ex3d-wrap {
+  margin: 0 0 14px;
+}
+
+.ex3d-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: min(240px, 36vh);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  background: radial-gradient(circle at 50% 42%, #1d222d 0%, #101319 62%, #0b0d10 100%);
+  transition: border-color 150ms ease;
+}
+
+.ex3d-stage.is-error {
+  border-color: var(--bad);
+  box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.35) inset;
+}
+
+.ex3d-wrap.is-compact .ex3d-stage {
+  max-height: min(260px, 34vh);
+}
+
+.ex3d-canvas-host {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.ex3d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* Left/right 16px vertical scroll grip strips */
+.ex3d-grip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  z-index: 3;
+  touch-action: pan-y;
+  background: transparent;
+}
+.ex3d-grip-left {
+  left: 0;
+}
+.ex3d-grip-right {
+  right: 0;
+}
+
+/* Frosted top-right Correct | Error pill */
+.ex3d-mode-pill {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(11, 13, 16, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.ex3d-mode-pill button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.ex3d-mode-pill button.is-active-good {
+  background: rgba(52, 211, 153, 0.22);
+  color: #6ee7b7;
+}
+
+.ex3d-mode-pill button.is-active-bad {
+  background: rgba(248, 113, 113, 0.28);
+  color: #fecaca;
+}
+
+/* Bottom-left minimal legend */
+.ex3d-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(11, 13, 16, 0.62);
+  pointer-events: none;
+}
+
+.ex3d-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.ex3d-legend-item .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.ex3d-legend-item .dot.is-volt {
+  background: var(--accent);
+}
+.ex3d-legend-item .dot.is-ice {
+  background: #38bdf8;
+}
+.ex3d-legend-item .dot.is-amber {
+  background: var(--warn);
+}
+.ex3d-legend-item .dot.is-bad {
+  background: var(--bad);
+}
+
+/* Loading / Fallback overlays */
+.ex3d-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  background: radial-gradient(circle at 50% 42%, #1a1f29 0%, #0b0d10 100%);
+}
+
+.ex3d-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.72;
+  pointer-events: none;
+}
+.ex3d-fallback-img.is-dim {
+  opacity: 0.38;
+}
+
+.ex3d-progress-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.ex3d-progress-line::after {
+  content: '';
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--accent);
+  animation: ex3d-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes ex3d-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.ex3d-loading-label {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 13, 16, 0.72);
+}
+
+.ex3d-offline-badge {
+  position: relative;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--warn);
+  background: rgba(11, 13, 16, 0.85);
+  border: 1px solid var(--warn-line);
+  border-radius: 6px;
+  padding: 3px 9px;
+}
+
+.ex3d-fallback-note {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  font-size: 12px;
+  color: var(--text);
+  background: rgba(11, 13, 16, 0.78);
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.ex3d-retry-btn {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  border: 1px solid var(--accent);
+  background: rgba(230, 240, 90, 0.14);
+  color: var(--accent);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Independent 48px control bar below stage */
+.ex3d-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  height: 48px;
+  margin-top: 8px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.ex3d-ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--inset);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.ex3d-ctrl-btn {
+  appearance: none;
+  height: 36px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.ex3d-ctrl-btn.is-seg {
+  height: 32px;
+  min-width: 38px;
+  padding: 0 8px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.ex3d-ctrl-btn.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.ex3d-ctrl-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Quick-view sheet in Workout mode */
+.ex3d-sheet-panel {
+  max-height: 66vh;
+  min-height: 60vh;
+  overflow-y: auto;
+}
+.ex3d-sheet-panel .sheet-close {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ex3d-sheet-cues {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.ex3d-sheet-cues li {
+  margin-bottom: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex3d-progress-line::after {
+    animation: none;
+    width: 100%;
+    opacity: 0.6;
+  }
+}
