@@ -3,8 +3,9 @@
     "id": "db-rdl",
     "name": "啞鈴羅馬尼亞硬舉",
     "en": "Dumbbell Romanian Deadlift",
-    "category": "hitting",
-    "categoryLabel": "打擊力量",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "練大腿後側和屁股。揮棒時髖部用力轉、傳球時後腳推地，主要都靠這群肌肉，它們和揮棒速度的關係很密切。",
     "setup": "從啞鈴架拿一對啞鈴，找一塊空地站好，雙腳與髖同寬，不需要其他器材。",
@@ -30,14 +31,21 @@
     "pathLabel": "啞鈴貼著腿往下",
     "setupTags": [
       "雙手各拿一顆啞鈴"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "半馬",
+      "慢壘"
+    ],
+    "model3d": "deficit-dumbbell-romanian-deadlift"
   },
   {
     "id": "split-squat",
     "name": "保加利亞分腿蹲",
     "en": "Bulgarian Split Squat",
-    "category": "hitting",
-    "categoryLabel": "打擊力量",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "per_side",
     "equipment": "啞鈴組＋平椅（請現場確認）",
     "effect": "打擊跨步後，前腳要穩穩踩住地面「煞車」。前腳煞得越穩，髖部轉動時身體才不會往前衝，力量才會集中到揮棒上。",
     "setup": "需要一張高度大約到膝蓋的平椅。館方的器材清單沒有列平椅，請先到自由訓練區確認；沒有的話改做下面的「反向弓步」。",
@@ -63,14 +71,21 @@
     "pathLabel": "屁股直直往下",
     "setupTags": [
       "平椅高度約到膝蓋"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "半馬",
+      "慢壘"
+    ],
+    "model3d": "dumbbell-bulgarian-split-squat"
   },
   {
     "id": "db-squat",
     "name": "啞鈴深蹲",
     "en": "Dumbbell Squat",
-    "category": "hitting",
-    "categoryLabel": "打擊力量",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "練「腳往下踩地」的力量。",
     "setup": "從啞鈴架拿一對啞鈴，站在空地即可。新手也可以只拿一顆、雙手捧在胸前（叫「高腳杯深蹲」），上半身比較容易保持挺直。",
@@ -96,14 +111,20 @@
     "pathLabel": "屁股往後、往下坐",
     "setupTags": [
       "雙手各拿一顆啞鈴"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "半馬"
+    ],
+    "model3d": "dumbbell-squat"
   },
   {
     "id": "cable-rotation",
     "name": "滑輪水平轉體",
     "en": "Cable Horizontal Rotation",
-    "category": "hitting",
-    "categoryLabel": "打擊力量",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "per_side",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "沒有藥球時，這是最接近揮棒的練法：後腳蹬轉 → 髖部帶動 → 雙手跟著轉過去。",
     "setup": "把滑輪（拉繩出來的那個輪子）調到胸口高度，接上單手握把。重量插銷先插在最輕的那片，再一片一片往下加。",
@@ -130,47 +151,20 @@
     "setupTags": [
       "滑輪調到胸口高度",
       "插銷從最輕開始"
-    ]
-  },
-  {
-    "id": "lateral-bound",
-    "name": "側向單腳跳",
-    "en": "Lateral Bound",
-    "category": "throwing",
-    "categoryLabel": "長傳力量",
-    "equipment": "不需器材（空地）",
-    "effect": "長傳前的「墊步」，就是用後腳把體重往側邊推出去。這個動作練的正是側向推蹬，加上單腳落地站穩，讓下半身的力量接得到手臂上。",
-    "setup": "找一塊左右各有 2 公尺空間的地板（伸展區或空地），穿有抓地力的球鞋。",
-    "steps": [
-      "單腳站立，膝蓋和屁股微彎，把重心壓低，像準備起跑一樣。",
-      "站著的那隻腳往側邊用力推地，跳到另一邊。",
-      "用另一隻腳落地，膝蓋彎曲緩衝，停穩 2 秒不晃，再往回跳。"
     ],
-    "errorTitle": "常見錯誤：落地時膝蓋往內倒",
-    "errorDetail": "落地時膝蓋往內夾、身體歪掉，代表落地沒控制好，膝蓋容易受傷。寧可跳近一點，也要穩穩停住。",
-    "rx": {
-      "rm": "用自己的體重就好，不用拿重量",
-      "setsReps": "3 組 × 每邊 4 下",
-      "rest": "組間休息 60–90 秒",
-      "tempo": "用力推出 → 落地停 2 秒"
-    },
-    "weights": {
-      "beginner": "建議起手：先跳小一點（大約一個肩寬），重點是落地站穩、膝蓋對準腳尖。",
-      "intermediate": "建議強度：慢慢跳遠一點；熟練後可以落地就馬上往回跳，練連續推蹬。"
-    },
-    "alt": "空間不夠：改成原地「側向跨一大步再停住」，一樣能練推蹬和落地控制。",
-    "video": "lateral bound 側向跳 教學",
-    "pathLabel": "身體移動的路線",
-    "setupTags": [
-      "左右各留 2 公尺空地"
-    ]
+    "tags": [
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "cable-wood-chopper"
   },
   {
     "id": "lat-pulldown",
     "name": "高位下拉",
     "en": "Lat Pulldown",
-    "category": "throwing",
-    "categoryLabel": "長傳力量",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
     "equipment": "高位下拉訓練機（另有 2 台滑輪下拉機）",
     "effect": "背闊肌是身體最大的「往下拉」肌肉。傳球時手臂往前往下甩、揮棒時把球棒拉過擊球區，都會用到它。館內有 3 台下拉類機器，不用跟人搶繩索機。",
     "setup": "坐下後調整大腿擋墊的高度，讓大腿剛好被壓住、拉的時候屁股不會離開椅子。握住橫桿，雙手比肩膀稍寬。",
@@ -197,14 +191,21 @@
     "setupTags": [
       "擋墊剛好壓住大腿",
       "插銷從最輕開始"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "lat-pulldown"
   },
   {
     "id": "high-low-chop",
     "name": "滑輪高到低斜斬",
     "en": "High-to-Low Cable Chop",
-    "category": "throwing",
-    "categoryLabel": "長傳力量",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "per_side",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "模擬長傳時「一邊肩膀往另一邊屁股」的斜向甩動，把身體轉動的力量送進傳球手臂，傳得更遠，肩膀也比較省力。",
     "setup": "滑輪調到最高，接上單手握把（或繩索）。插銷從最輕的幾片開始。",
@@ -231,14 +232,20 @@
     "setupTags": [
       "滑輪調到最高",
       "插銷從最輕開始"
-    ]
+    ],
+    "tags": [
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "standing-high-to-low-cable-chop"
   },
   {
     "id": "pallof-press",
     "name": "帕洛夫抗旋轉推舉",
     "en": "Pallof Press",
-    "category": "care",
-    "categoryLabel": "核心・護肩",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "per_side",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "練核心「不被拉歪」的能力。揮棒和傳球時，核心不夠穩，腳傳上來的力量會在腰部散掉，球就飛不遠。",
     "setup": "滑輪調到胸口高度，接單手握把。可以接在「滑輪水平轉體」後面直接做，不用重新調整。",
@@ -265,14 +272,21 @@
     "setupTags": [
       "滑輪調到胸口高度",
       "插銷放最輕 1–2 片"
-    ]
+    ],
+    "tags": [
+      "慢壘",
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "cable-pallof-press"
   },
   {
     "id": "cable-ext-rot",
     "name": "滑輪肩外旋",
     "en": "Cable External Rotation",
-    "category": "care",
-    "categoryLabel": "核心・護肩",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "per_side",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "強化肩膀深層的小肌肉（旋轉肌群）。它們負責在球出手後幫手臂「煞車」，肩膀夠穩，大腦才敢讓你用力甩臂長傳。",
     "setup": "滑輪調到和手肘一樣高，接單手握把，插銷放在最輕那片。",
@@ -299,14 +313,20 @@
     "setupTags": [
       "滑輪調到手肘高度",
       "插銷放最輕那片"
-    ]
+    ],
+    "tags": [
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "cable-external-rotation"
   },
   {
     "id": "face-pull",
     "name": "滑輪臉拉＋W 字外旋",
     "en": "Cable Face Pull",
-    "category": "care",
-    "categoryLabel": "核心・護肩",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "改善打球常見的圓肩，練肩膀後側和上背，把肩胛骨拉回正確位置，長傳時肩膀比較不會卡卡刺痛。",
     "setup": "滑輪調到額頭高度，接「雙頭繩索」配件。不確定有沒有這個配件，可以問現場教練。",
@@ -333,14 +353,21 @@
     "setupTags": [
       "滑輪調到額頭高度，接雙頭繩",
       "插銷從最輕開始"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "cable-rope-face-pulls"
   },
   {
     "id": "wrist-forearm",
     "name": "啞鈴手腕屈伸與旋轉",
     "en": "DB Wrist Curl & Forearm Rotation",
-    "category": "care",
-    "categoryLabel": "核心・護肩",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "per_side",
     "equipment": "啞鈴組＋平椅或大腿",
     "effect": "強化前臂。可以保護手肘內側（減少傳球手肘痛），讓出手時壓腕更有力，也讓揮棒擊球時握得住球棒不晃。",
     "setup": "需要一個可以把前臂平放的地方：平椅、「坐式牧師椅訓練機」的斜墊，或是坐著把前臂放在自己大腿上都可以。",
@@ -366,14 +393,20 @@
     "pathLabel": "手腕往上捲",
     "setupTags": [
       "前臂平放在椅面或大腿上"
-    ]
+    ],
+    "tags": [
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-wrist-curl"
   },
   {
     "id": "db-bench-press",
     "name": "啞鈴臥推",
     "en": "Dumbbell Bench Press",
-    "category": "chest",
-    "categoryLabel": "胸部",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組＋平椅（請現場確認）",
     "effect": "練胸大肌、三角肌前束和三頭肌。胸和肩膀前側夠力，傳球時手臂往前甩的最後一段比較有力；用啞鈴做兩手各自出力，左右不平均很快就會發現。",
     "setup": "從啞鈴架拿一對啞鈴，坐在平椅尾端、啞鈴立在大腿上，躺下時用膝蓋把啞鈴頂到胸口兩側，雙腳踩穩地板。館方器材清單沒有列平椅，請現場確認；沒有就躺在地墊上做「地板臥推」。",
@@ -399,14 +432,21 @@
     "setupTags": [
       "頭、上背、屁股貼住椅面",
       "雙腳踩穩地板"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-bench-press"
   },
   {
     "id": "cable-fly",
     "name": "單手滑輪夾胸",
     "en": "Single-arm Cable Chest Fly",
-    "category": "chest",
-    "categoryLabel": "胸部",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "per_side",
     "equipment": "多功能綜合訓練機（館內僅 1 台）",
     "effect": "練胸大肌把手臂往身體中間抱的力量。滑輪全程都有拉力，最後夾緊的位置特別練得到；單手做，還順便練身體不被拉歪。",
     "setup": "滑輪（拉繩出來的那個輪子）調到肩膀高度，接單手握把。側身站，要練的那隻手在靠機器那側，往外走一步讓繩子有張力。重量從最輕開始。",
@@ -432,14 +472,20 @@
     "setupTags": [
       "滑輪調到肩膀高度，接單手握把",
       "插銷從最輕開始"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "single-arm-cable-fly"
   },
   {
     "id": "push-up",
     "name": "伏地挺身",
     "en": "Push-up",
-    "category": "chest",
-    "categoryLabel": "胸部",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "reps",
     "equipment": "不需器材（地墊）",
     "effect": "練胸、肩膀前側和三頭肌，同時要用核心把身體撐成一直線。肩胛骨可以自由活動，比臥推更護肩，是投傳選手很常用的胸部動作。",
     "setup": "找一塊地墊或空地。做不到標準的就把手撐在平椅、箱子或史密斯機的槓上，撐得越高越簡單。",
@@ -465,14 +511,20 @@
     "setupTags": [
       "雙手比肩膀稍寬",
       "頭到腳跟一直線"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘"
+    ],
+    "model3d": "push-up"
   },
   {
     "id": "db-shoulder-press",
     "name": "坐姿啞鈴肩推",
     "en": "Seated Dumbbell Shoulder Press",
-    "category": "shoulder",
-    "categoryLabel": "肩部",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組＋平椅（請現場確認）",
     "effect": "練三角肌前束、中束和三頭肌。肩膀整圈夠力，傳球時手臂舉高、甩出去比較穩。坐著做，下背比較不會代償。",
     "setup": "從啞鈴架拿一對啞鈴，坐在平椅尾端（有靠背更好），雙腳踩穩地板，把啞鈴舉到肩膀兩側、掌心朝前。館方清單沒有列平椅，請現場確認；沒有就坐在任何機器的椅子上，或站著做。",
@@ -498,14 +550,21 @@
     "setupTags": [
       "坐直，雙腳踩穩地板",
       "啞鈴從耳朵高度開始"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-seated-overhead-press"
   },
   {
     "id": "db-lateral-raise",
     "name": "啞鈴側平舉",
     "en": "Dumbbell Lateral Raise",
-    "category": "shoulder",
-    "categoryLabel": "肩部",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "專練三角肌中束，也就是肩膀側邊那一塊。肩膀側邊夠力，手臂舉起來時關節比較穩，傳球和揮棒收尾時肩膀比較不會痛。",
     "setup": "從啞鈴架拿一對輕的啞鈴（比你想的再輕一點），找空地站好，雙腳與肩同寬。",
@@ -531,14 +590,20 @@
     "setupTags": [
       "拿輕的啞鈴",
       "手肘微彎固定"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-lateral-raise"
   },
   {
     "id": "db-rear-fly",
     "name": "俯身啞鈴反向飛鳥",
     "en": "Bent-over Dumbbell Reverse Fly",
-    "category": "shoulder",
-    "categoryLabel": "肩部",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "練三角肌後束和上背中間（菱形肌、斜方肌中下束）。傳球時手臂往前甩出去，是靠肩膀後側把它煞住；這裡夠力，肩膀才不會越傳越痛。",
     "setup": "拿一對很輕的啞鈴（每手 2–4 kg），找空地站好，雙腳與髖同寬。",
@@ -564,14 +629,21 @@
     "setupTags": [
       "拿很輕的啞鈴",
       "上半身前傾，背打直"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-rear-delt-fly"
   },
   {
     "id": "db-row",
     "name": "單臂啞鈴划船",
     "en": "Single-arm Dumbbell Row",
-    "category": "back",
-    "categoryLabel": "背部",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "per_side",
     "equipment": "啞鈴組＋平椅（請現場確認）",
     "effect": "練單側背闊肌、菱形肌與肩胛後收控制。水平拉能平衡胸日與長傳前側出力、改善圓肩，單邊拉同時練軀幹抗旋轉穩定。",
     "setup": "從啞鈴架拿一顆啞鈴，找一張平椅讓單手與同側膝蓋撐在椅面上，另一腳踩穩地板。館方器材清單沒有列平椅，請現場確認；沒有平椅可改用雙腳前後站穩、單手扶深蹲架立柱或啞鈴架做三點支撐。",
@@ -598,14 +670,21 @@
     "setupTags": [
       "單手與同側膝蓋撐平椅",
       "另一腳踩穩地板"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-single-arm-row"
   },
   {
     "id": "seated-row",
     "name": "坐姿水平划船",
     "en": "Seated Machine Row",
-    "category": "back",
-    "categoryLabel": "背部",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
     "equipment": "固定式坐姿划船機（館內 3 台）",
     "effect": "練中背（菱形肌、斜方肌中下束）與背闊肌。館內有 3 台機器幾乎不用排隊，胸口靠墊撐住腰不會累，最適合接在硬舉後或平衡推胸動作。",
     "setup": "調整坐墊高度讓握把對準胸口下方，再調胸墊前後距離，讓坐穩時雙手剛好伸直握住握把（對握掌心相對）。",
@@ -632,14 +711,21 @@
     "setupTags": [
       "握把對準胸口下方",
       "胸口全程貼緊靠墊"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "machine-seated-cable-row"
   },
   {
     "id": "hammer-curl",
     "name": "啞鈴鎚式彎舉",
     "en": "Dumbbell Hammer Curl",
-    "category": "arms",
-    "categoryLabel": "手臂",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "同時練肱肌、肱橈肌（前臂上方）與肱二頭肌。這群肌肉負責長傳球出手後的「手肘煞車減速」，能保護手肘內側韌帶，也讓揮棒握把更穩。",
     "setup": "從啞鈴架拿一對中輕重量的啞鈴，找空地雙腳與肩同寬站穩，掌心相對（大拇指朝前）垂在身體兩側。",
@@ -666,14 +752,21 @@
     "setupTags": [
       "掌心相對大拇指朝前",
       "手肘貼緊身體兩側"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-hammer-curl"
   },
   {
     "id": "db-tricep-ext",
     "name": "過頭啞鈴三頭伸展",
     "en": "Overhead Dumbbell Tricep Extension",
-    "category": "arms",
-    "categoryLabel": "手臂",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "專練肱三頭肌長頭，也就是伸直手臂與推的力量。強化長傳放球前手臂快速鞭甩延伸，以及揮棒過擊球點後的雙臂延展，且只用一顆啞鈴不用排繩索機。",
     "setup": "從啞鈴架拿一顆啞鈴，雙手虎口扣住啞鈴上端槓片內側舉到頭頂，雙腳前後微錯步站穩、肚子與屁股收緊。",
@@ -700,14 +793,20 @@
     "setupTags": [
       "雙手托住單顆啞鈴槓片",
       "核心收緊不拱腰"
-    ]
+    ],
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-seated-overhead-tricep-extension"
   },
   {
     "id": "dead-bug",
     "name": "死蟲式",
     "en": "Dead Bug",
-    "category": "care",
-    "categoryLabel": "核心・護肩",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "time",
     "equipment": "不需器材（地墊）",
     "effect": "練核心「抗伸展（不拱腰）」能力。揮棒和長傳時上下半身要同時發力，若肚子撐不住讓腰椎折起來，力量就會漏掉還容易閃到腰，死蟲式能在零器材與零下背壓力下建立腹壓。",
     "setup": "在伸展區找一塊地墊仰躺，膝蓋彎曲抬起成 90 度（大腿垂直地面、小腿平行地面），雙手垂直伸向天花板。",
@@ -734,14 +833,21 @@
     "setupTags": [
       "下背全程貼緊地墊",
       "手腳對側交替延伸"
-    ]
+    ],
+    "tags": [
+      "半馬",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "dead-bug"
   },
   {
     "id": "lateral-lunge",
     "name": "啞鈴側弓步",
     "en": "Dumbbell Lateral Lunge",
-    "category": "throwing",
-    "categoryLabel": "長傳力量",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "per_side",
     "equipment": "啞鈴組 (2–32kg)",
     "effect": "強化大腿內收肌群（鼠蹊部）與臀大肌、臀中肌的橫向煞車力量。慢壘守備橫向追球急停與長傳墊步時，最容易拉傷大腿內側，這個動作把內側拉長同時練推蹬回位。",
     "setup": "從啞鈴架拿一顆啞鈴雙手捧在胸前（高腳杯握法），找左右各有 1.5 公尺空間的空地站直。新手前 1–2 週可先徒手做。",
@@ -768,6 +874,959 @@
     "setupTags": [
       "啞鈴捧在胸前",
       "左右留 1.5 公尺空地"
+    ],
+    "tags": [
+      "慢壘",
+      "半馬"
+    ],
+    "model3d": "dumbbell-lateral-lunge"
+  },
+  {
+    "id": "seated-calf-raise",
+    "name": "坐姿提踵",
+    "en": "Seated Calf Raise",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "weight_reps",
+    "tags": [
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "machine-seated-calf-raise",
+    "equipment": "坐姿提踵機（或坐姿啞鈴放膝上）",
+    "effect": "專攻深層比目魚肌。半馬落地吸震與後段抗疲勞極度仰賴比目魚肌，坐姿屈膝能減少前腳掌推蹬壓力。",
+    "setup": "調整膝墊高度壓在股四頭肌遠端、前腳掌踩踏板邊緣，先確認無痛活動範圍。",
+    "steps": [
+      "坐穩挺胸，雙手扶住膝墊穩定骨盆，腳跟先維持與踏板水平。",
+      "花約 2 秒將腳跟往上推起至無痛最高點，停頓 1 秒感受小腿深層收縮。",
+      "花約 3 秒慢離心放下至水平或微低於水平，切勿猛然彈底。"
+    ],
+    "errorTitle": "常見錯誤：彈跳借力 ＋ 下放過深拉扯跟腱",
+    "errorDetail": "用慣性上下彈會讓跟腱承受過度負荷；前腳掌與右腳踝有舊傷者，控制在中段無痛範圍最安全。",
+    "rx": {
+      "rm": "選一個能慢離心完成 12–15 下、且隔日晨起無僵硬加重的重量",
+      "setsReps": "3 組 × 12–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "2 秒上 → 停 1 秒 → 3 秒慢下"
+    },
+    "weights": {
+      "beginner": "建議起手：空機或 5–10 kg，先建立慢離心控制感。",
+      "intermediate": "建議強度：15–30 kg，以全程穩定無彈跳為準。"
+    },
+    "alt": "坐姿提踵機被佔用時，可坐於平椅、膝蓋上放一顆 6–12 kg 啞鈴於平地執行；或改用大腿推蹬機小腿推蹬（全腳掌控制）。",
+    "video": "坐姿提踵 教學 比目魚肌",
+    "setupTags": [
+      "膝墊壓穩大腿遠端",
+      "無痛中段慢離心"
+    ]
+  },
+  {
+    "id": "standing-calf-raise",
+    "name": "站姿提踵（平地小幅）",
+    "en": "Standing Calf Raise",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "reps",
+    "tags": [
+      "半馬",
+      "前腳掌注意"
+    ],
+    "model3d": "single-leg-standing-calf-raise",
+    "equipment": "平地（可扶牆或欄杆）",
+    "effect": "強化腓腸肌與腳踝支撐耐力。對 Chien 前腳掌不適族群，嚴格限定「平地小幅、無痛範圍」，不做階梯懸空大角度伸展。",
+    "setup": "找一處穩固平坦地面與牆面，雙腳與髖同寬站好，手指輕扶牆保持平衡。",
+    "steps": [
+      "雙腳全掌踩穩平地，身體直立不聳肩。",
+      "控制速度抬起腳跟至「小幅無痛高度」（不必墊到極限），短暫停留 1 秒。",
+      "慢速放回地面輕輕接觸，切勿重踩地面；若熟悉且無痛再進階到單腳版本。"
+    ],
+    "errorTitle": "常見錯誤：過度踮高壓迫前腳掌 ＋ 身體前傾晃動",
+    "errorDetail": "踮到極限會讓前腳掌蹠趾關節承受高壓；若出現刺痛或痛感 >3/10 應立即停止並改做坐姿提踵。",
+    "rx": {
+      "rm": "先以徒手雙腳平地小幅為主，穩定無痛再試單腳",
+      "setsReps": "2 組 × 12 下",
+      "rest": "組間休息 45 秒",
+      "tempo": "2 秒上 → 停 1 秒 → 2 秒下"
+    },
+    "weights": {
+      "beginner": "建議起手：徒手雙腳平地小幅，痛感必須 ≤ 2/10。",
+      "intermediate": "建議強度：確認無痛後可進階為徒手單腳平地小幅，不必額外負重。"
+    },
+    "alt": "前腳掌不適時直接跳過，改為坐姿提踵多加 1 組。",
+    "video": "standing calf raise form",
+    "setupTags": [
+      "平地小幅無痛範圍",
+      "痛>3/10立刻停"
+    ]
+  },
+  {
+    "id": "single-leg-rdl",
+    "name": "單腳 RDL",
+    "en": "Single-Leg Dumbbell RDL",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "per_side",
+    "tags": [
+      "半馬",
+      "慢壘"
+    ],
+    "model3d": "single-leg-dumbbell-romanian-deadlift",
+    "equipment": "啞鈴組 (2–32kg) 或徒手",
+    "effect": "同時鍛鍊單腳膕繩肌、臀大肌與右腳踝本體感覺，模擬跑步單腳支撐期穩定需求。",
+    "setup": "找平坦空地，初期可單手扶牆或椅背輔助平衡，右腳先練習找穩定重心。",
+    "steps": [
+      "單腳站立微彎膝蓋（不鎖死），另一手拿輕啞鈴垂於身前。",
+      "保持骨盆水平不外翻，臀部往後推、後腿向後延伸，讓軀幹與後腿呈一條直線。",
+      "感受支撐腿大腿後側被拉緊後，用臀部發力推回站姿。"
+    ],
+    "errorTitle": "常見錯誤：骨盆掀開歪斜 ＋ 腳踝過度內倒",
+    "errorDetail": "骨盆掀開會讓臀中肌偷懶；支撐腳拇指與腳跟須穩穩三點踩地，避免足弓塌陷。",
+    "rx": {
+      "rm": "寧輕勿重，以骨盆水平不晃動為第一標準",
+      "setsReps": "3 組 × 每邊 8 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "3 秒慢下 → 停 1 秒 → 穩健站起"
+    },
+    "weights": {
+      "beginner": "建議起手：徒手或單手輕扶牆，穩了再拿 2–4 kg 啞鈴。",
+      "intermediate": "建議強度：單手 6–12 kg 啞鈴，全程不需扶牆且骨盆不外翻。"
+    },
+    "alt": "若單腳不穩或腳踝不適，改做「單腳臀橋」搭配輕重量下背伸展。",
+    "video": "單腳羅馬尼亞硬舉 教學",
+    "setupTags": [
+      "支撐腳三點踩穩",
+      "初期可扶牆"
+    ]
+  },
+  {
+    "id": "step-up",
+    "name": "低箱登階",
+    "en": "Dumbbell Step-Up",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "per_side",
+    "tags": [
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "dumbbell-step-up-low",
+    "equipment": "低階箱（約 20–30cm）＋啞鈴組",
+    "effect": "建立跑步單腳向心推升與離心煞車能力，低箱高度能避免腳踝過度背屈與前腳掌過載。",
+    "setup": "使用高度低於膝蓋的穩固低箱或踏板，放在防滑地面上。",
+    "steps": [
+      "一腳全腳掌踩上低箱，重心稍微前移到前腳。",
+      "用前腳大腿與臀部發力直立站上箱面，避免用後腳用力彈跳。",
+      "控制 2 秒慢慢把後腳放回地面輕點，完成指定次數再換邊。"
+    ],
+    "errorTitle": "常見錯誤：後腳猛蹬借力 ＋ 膝蓋內扣",
+    "errorDetail": "后腳蹬地會失去單腳控制價值；下放時盯住前腳膝蓋朝腳尖方向對齊。",
+    "rx": {
+      "rm": "選能安靜、不重踩地面落下的重量",
+      "setsReps": "2 組 × 每邊 8–10 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "穩健上 → 2 秒慢下"
+    },
+    "weights": {
+      "beginner": "建議起手：徒手低箱 20–25 cm，專心控制下放。",
+      "intermediate": "建議強度：雙手各持 4–8 kg 啞鈴，不靠後腳蹬地。"
+    },
+    "alt": "無低箱時改做「保加利亞分腿蹲減重」或輕重量大腿推蹬機。",
+    "video": "dumbbell step up low box form",
+    "setupTags": [
+      "低箱高度低於膝蓋",
+      "全腳掌踩箱"
+    ]
+  },
+  {
+    "id": "single-leg-glute-bridge",
+    "name": "單腳臀橋",
+    "en": "Single-Leg Glute Bridge",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "per_side",
+    "tags": [
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "single-leg-glute-bridge",
+    "equipment": "瑜珈墊（徒手）",
+    "effect": "在完全零腳踝衝擊下強化單側臀大肌與後鏈，修正左右臀部發力不均。",
+    "setup": "平躺地墊上，雙膝彎曲、腳跟距離臀部約一個半手掌。",
+    "steps": [
+      "收緊腹部，將一腳抬離地面（膝蓋保持彎曲或微伸）。",
+      "另一腳腳跟踩穩地面，用力夾緊臀部將骨盆推起至肩、髖、膝呈直線。",
+      "頂端停頓 1 秒，再控制 2 秒緩慢放下骨盆，完成後換邊。"
+    ],
+    "errorTitle": "常見錯誤：過度拱腰代償 ＋ 骨盆歪斜",
+    "errorDetail": "腰部挺太高代表是用下背代償而非臀部；維持肋骨微收、骨盆左右等高。",
+    "rx": {
+      "rm": "徒手控制頂峰收縮，感覺臀部有灼熱感而非大腿抽筋",
+      "setsReps": "2 組 × 每邊 10–12 下",
+      "rest": "組間休息 45 秒",
+      "tempo": "上推 → 停 1 秒 → 2 秒慢下"
+    },
+    "weights": {
+      "beginner": "建議起手：徒手單腳 10 下；若後腿抽筋可先做雙腳臀橋。",
+      "intermediate": "建議強度：徒手 12–15 下，可於髖部輕放 5 kg 槓片或啞鈴。"
+    },
+    "alt": "若單腳控制吃力，改做雙腳臀橋或大腿外展機。",
+    "video": "單腳臀橋 教學",
+    "setupTags": [
+      "地墊平躺",
+      "腳跟踩穩發力"
+    ]
+  },
+  {
+    "id": "clamshell",
+    "name": "蚌殼式",
+    "en": "Banded Clamshell",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "per_side",
+    "tags": [
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "banded-clamshell",
+    "equipment": "彈力帶＋瑜珈墊",
+    "effect": "精準喚醒臀中肌與髖外旋肌群，防止長跑後段骨盆下墜與膝內扣，間接減少右腳踝內旋壓力。",
+    "setup": "側躺於地墊上，彈力帶套在膝蓋上方約一個手掌處，雙膝彎曲約 90 度、雙腳腳跟併攏。",
+    "steps": [
+      "下方手托住頭部，核心微收，骨盆垂直地面不可往後仰。",
+      "維持雙腳腳跟相貼，將上方膝蓋向外打開至臀側明顯收縮。",
+      "停頓 1 秒後花 2 秒控制合攏，每組做完再換側。"
+    ],
+    "errorTitle": "常見錯誤：整個骨盆跟著往後翻轉",
+    "errorDetail": "骨盆往後翻會用下背和髖屈肌代償，打開幅度不必貪大，感覺側臀酸緊就對了。",
+    "rx": {
+      "rm": "選輕至中阻力彈力帶，維持每下都能頂峰停頓 1 秒",
+      "setsReps": "2 組 × 每邊 12–15 下",
+      "rest": "組間休息 45 秒",
+      "tempo": "打開 1 秒 → 停 1 秒 → 2 秒慢合"
+    },
+    "weights": {
+      "beginner": "建議起手：徒手或最輕阻力彈力帶。",
+      "intermediate": "建議強度：中阻力彈力帶，做滿 15 下無骨盆代償。"
+    },
+    "alt": "無彈力帶或側躺不便時，直接改做北區運動中心的「大腿外展機」。",
+    "video": "蚌殼式 臀中肌 教學",
+    "setupTags": [
+      "彈力帶套膝上",
+      "骨盆固定不後翻"
+    ]
+  },
+  {
+    "id": "side-plank",
+    "name": "側棒式",
+    "en": "Side Plank",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "time",
+    "tags": [
+      "半馬",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "elbow-side-plank",
+    "equipment": "瑜珈墊（徒手）",
+    "effect": "強化側腹（腹斜肌）與臀中肌協同穩定，讓半馬跑步骨盆更平穩、慢壘轉體力量傳遞更直接。",
+    "setup": "側躺地墊，下方手肘位於肩膀正下方，雙腳併攏或前後錯開。",
+    "steps": [
+      "核心收緊、臀部用力將骨盆抬離地面。",
+      "維持頭、胸、骨盆、膝蓋呈一直線，頸部放鬆不聳肩。",
+      "均勻呼吸撐住目標秒數，換另一側重複。"
+    ],
+    "errorTitle": "常見錯誤：臀部下墜 ＋ 身體往前或往後倒",
+    "errorDetail": "腰部塌陷代表側面核心失守；若肩膀壓力大，可先改為屈膝側棒式縮短槓桿。",
+    "rx": {
+      "rm": "以身體能保持筆直不發抖的最大時間再少 5 秒為準",
+      "setsReps": "2 組 × 35 秒",
+      "rest": "組間休息 45 秒",
+      "tempo": "等長維持，均勻呼吸"
+    },
+    "weights": {
+      "beginner": "建議起手：屈膝側棒式每邊 20–30 秒。",
+      "intermediate": "建議強度：直腿側棒式每邊 35–45 秒。"
+    },
+    "alt": "肩膀不適時改做「死蟲式」。",
+    "video": "側棒式 正確姿勢 教學",
+    "setupTags": [
+      "手肘對齊肩膀",
+      "頭至腳一直線"
+    ]
+  },
+  {
+    "id": "tibialis-raise",
+    "name": "脛前肌勾腳",
+    "en": "Tibialis Raise",
+    "category": "run-ankle",
+    "categoryLabel": "跑步與腳踝穩定",
+    "trackingType": "reps",
+    "tags": [
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "tibialis-raise",
+    "equipment": "牆面（徒手）",
+    "effect": "鍛鍊小腿前側脛前肌，吸收跑步著地衝擊、預防脛骨前側疲勞與足底不適。",
+    "setup": "背部與臀部靠牆站立，雙腳腳跟離牆面約 20–40 公分，距離越遠難度越高。",
+    "steps": [
+      "膝蓋保持打直不彎曲，腳跟穩穩貼地。",
+      "盡量將雙腳腳尖用力往上勾起至脛前肌有明顯收縮感。",
+      "停頓 1 秒後花 2 秒控制放下腳尖，但盡量不完全碰地放鬆。"
+    ],
+    "errorTitle": "常見錯誤：彎曲膝蓋 ＋ 臀部離開牆面",
+    "errorDetail": "靠晃動身體抬腳尖會讓訓練效果大打折扣；如果離牆太遠做不到，把腳往牆邊收近一點。",
+    "rx": {
+      "rm": "靠牆距離調到最後 3 下微酸但動作不變形",
+      "setsReps": "2 組 × 15 下",
+      "rest": "組間休息 45 秒",
+      "tempo": "勾起 1 秒 → 停 1 秒 → 2 秒慢放"
+    },
+    "weights": {
+      "beginner": "建議起手：雙腳離牆約 20 cm，15 下。",
+      "intermediate": "建議強度：雙腳離牆約 35–45 cm，15–20 下。"
+    },
+    "alt": "若腳踝前側有卡痛或舊傷不適，暫停本動作並改做坐姿提踵或腳踝無負重畫圓。",
+    "video": "tibialis raise wall form",
+    "setupTags": [
+      "背臀貼牆",
+      "膝蓋保持伸直"
+    ]
+  },
+  {
+    "id": "pec-deck-fly",
+    "name": "蝴蝶機夾胸",
+    "en": "Pec Deck Fly",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "machine-pec-fly",
+    "equipment": "雙功能蝴蝶訓練機",
+    "effect": "穩定軌跡孤立刺激胸大肌內側與水平內收，適合增肌補強且對下肢與腳踝零負擔。",
+    "setup": "調整座椅高度，使握把與胸口中段齊高；插銷設定起始角度不要拉太開以免扯傷肩前側。",
+    "steps": [
+      "背部貼穩椅墊、挺胸沉肩，手肘保持微彎角度。",
+      "吐氣用胸大肌帶動雙臂往身體中線合攏，頂端夾緊停頓 1 秒。",
+      "吸氣花 2 秒控制打開，手肘略微超過軀幹平行線即準備下一下。"
+    ],
+    "errorTitle": "常見錯誤：聳肩代償 ＋ 打開過度拉扯肩關節",
+    "errorDetail": "打開太遠容易讓肩前側韌帶受壓；全程維持肩膀下沉貼靠椅背。",
+    "rx": {
+      "rm": "選一個能完成 10–15 下、頂端能停頓 1 秒的重量",
+      "setsReps": "3 組 × 10–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "2 秒打開 → 1 秒夾緊"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg，專心找胸口夾緊感。",
+      "intermediate": "建議強度：30–50 kg，不借身體前衝。"
+    },
+    "alt": "蝴蝶機被佔用時，改做「單手滑輪夾胸」或輕重量啞鈴飛鳥。",
+    "video": "蝴蝶機夾胸 教學",
+    "setupTags": [
+      "握把對齊胸口中段",
+      "沉肩貼背"
+    ]
+  },
+  {
+    "id": "machine-shoulder-press",
+    "name": "機械肩推",
+    "en": "Machine Shoulder Press",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "selectorized-overhead-press-machine",
+    "equipment": "肩部推舉機",
+    "effect": "固定軌道比啞鈴肩推更容易安全漸進加重，強化三角肌前束、中束與肱三頭肌，支援增肌與長傳肩力。",
+    "setup": "調整座椅高度，使握把起始位置約與下巴或耳朵齊高；頭與上背穩定貼靠椅墊。",
+    "steps": [
+      "雙腳踩穩地板，握緊握把、收緊腹部避免過度拱腰。",
+      "吐氣向上推至手肘接近伸直（不鎖死）。",
+      "吸氣花 2 秒控制下放至握把回到起始高度，立刻接下一下。"
+    ],
+    "errorTitle": "常見錯誤：腰部離墊過度反弓 ＋ 聳肩",
+    "errorDetail": "腰部拱起來會變成上斜胸推且傷下背；下放時不要過度拉低以免壓迫肩峰。",
+    "rx": {
+      "rm": "選一個做 8–12 下最後 2 下吃力、但腰不離墊的重量",
+      "setsReps": "3 組 × 8–12 下",
+      "rest": "組間休息 90 秒",
+      "tempo": "2 秒慢下 → 穩健上推"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg（依機台配重調整）。",
+      "intermediate": "建議強度：30–50 kg，每組保留 1–2 下餘力。"
+    },
+    "alt": "肩推機被佔用時，改做「坐姿啞鈴肩推」。",
+    "video": "機械肩推 教學",
+    "setupTags": [
+      "握把約與下巴齊高",
+      "下背貼緊椅墊"
+    ]
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "反向蝴蝶機",
+    "en": "Reverse Pec Deck",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "reverse-pec-deck",
+    "equipment": "雙功能蝴蝶訓練機",
+    "effect": "針對後三角肌、菱形肌與中下斜方肌，是慢壘長傳減速與肩袖平衡保護的核心機械動作。",
+    "setup": "將蝴蝶機轉臂調到最前方（面向椅背坐），調整椅高讓雙手平舉握把與肩膀同高。",
+    "steps": [
+      "胸口輕貼椅墊、挺胸沉肩，手肘保持微彎固定角度。",
+      "吐氣用肩膀後側與肩胛後收帶動雙臂往後平展至身體兩側。",
+      "頂端停頓 1 秒後花 2 秒控制回放，避免配重片撞擊。"
+    ],
+    "errorTitle": "常見錯誤：聳肩用力 ＋ 手肘過度彎曲變划船",
+    "errorDetail": "聳肩會讓上斜方肌吃力；手臂保持微彎固定，想像「手肘向外劃大圓弧」。",
+    "rx": {
+      "rm": "寧輕勿重，確保用後三角而非斜方肌拉動",
+      "setsReps": "3 組 × 12–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "後展 1 秒 → 停 1 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：10–20 kg。",
+      "intermediate": "建議強度：25–40 kg，全程不聳肩。"
+    },
+    "alt": "被佔用時直接改做「滑輪臉拉」或「俯身啞鈴反向飛鳥」。",
+    "video": "反向蝴蝶機 後三角 教學",
+    "setupTags": [
+      "面向椅背坐",
+      "握把與肩同高"
+    ]
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "輔助引體向上",
+    "en": "Assisted Pull-Up",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "machine-assisted-pull-up",
+    "equipment": "單雙槓訓練機（輔助配重）",
+    "effect": "上肢拉關鍵複合動作，建立背闊肌寬度與慢壘揮棒拉力。本動作「輔助重量越小＝越進步（減少輔助＝進步）」。",
+    "setup": "插銷選擇輔助重量（配重越重代表機器幫你撐越多、身體越輕）。踩穩踏板雙膝跪上輔助墊。",
+    "steps": [
+      "雙手寬握上方橫槓，身體自然垂掛伸展背部，肩膀下沉。",
+      "吐氣手肘往身體兩側下方拉，帶動胸口靠近橫槓（不靠踢腿甩動）。",
+      "吸氣花 2 秒控制下放至雙臂接近伸直，準備下一下。"
+    ],
+    "errorTitle": "常見錯誤：輔助配重記錯方向 ＋ 聳肩只拉半程",
+    "errorDetail": "記錄的是「機器輔助重量」，進步時應先增加次數再「減少」輔助重量（註：自動建議若顯示加重，請忽略並手動減少輔助重量）。",
+    "rx": {
+      "rm": "選一個能標準完成 6–10 下的輔助重量（輔助越大越輕鬆，減少輔助＝進步）",
+      "setsReps": "3 組 × 6–10 下",
+      "rest": "組間休息 90 秒",
+      "tempo": "2 秒慢下 → 穩健拉起"
+    },
+    "weights": {
+      "beginner": "建議起手（輔助重量）：體重減約 15–25 kg（如 56kg 者可先設輔助 30–35 kg）。減少輔助＝進步！",
+      "intermediate": "建議強度（輔助重量）：逐步把輔助降至 10–20 kg 以下；全組達 10 下時減少 2.5–5 kg 輔助。"
+    },
+    "alt": "單雙槓訓練機被佔用時，改做「高位下拉」。",
+    "video": "輔助引體向上 教學",
+    "setupTags": [
+      "記錄輔助重量（越少越強）",
+      "膝蓋跪穩輔助墊"
+    ]
+  },
+  {
+    "id": "chest-supported-row",
+    "name": "胸靠分動式划船",
+    "en": "Chest-Supported Row",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "machine-neutral-row",
+    "equipment": "分動式划船機（胸靠式）",
+    "effect": "胸墊提供完整支撐，消除下背代償，能安全加重強化中背厚度、菱形肌與背闊肌。",
+    "setup": "調整座椅與胸墊距離，讓身體前傾時雙手伸直剛好能抓握把，雙腳踩穩踏板。",
+    "steps": [
+      "胸口緊貼胸墊、沉肩，雙手自然對握或正握把手。",
+      "吐氣將手肘往後下方拉，感覺肩胛骨向脊椎靠攏，頂端停頓 1 秒。",
+      "吸氣花 2 秒控制回放，讓背部完整伸展但胸口不離墊。"
+    ],
+    "errorTitle": "常見錯誤：胸口離開墊子借腰力 ＋ 聳肩拉手腕",
+    "errorDetail": "用後仰慣性甩重會失去胸靠保護的意義；想像「手肘往後帶」而非用手掌硬拉。",
+    "rx": {
+      "rm": "選能完成 8–12 下且胸口全程貼墊的重量",
+      "setsReps": "3 組 × 8–12 下",
+      "rest": "組間休息 90 秒",
+      "tempo": "後拉 1 秒 → 停 1 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：每邊各掛 5–10 kg 或機台 20–30 kg。",
+      "intermediate": "建議強度：每邊各掛 15–25 kg 或機台 35–55 kg。"
+    },
+    "alt": "被佔用時改做「坐姿水平划船」或「單臂啞鈴划船」。",
+    "video": "胸靠划船機 教學",
+    "setupTags": [
+      "胸口貼緊胸墊",
+      "手肘往後帶"
+    ]
+  },
+  {
+    "id": "straight-arm-pulldown",
+    "name": "直臂繩索下拉",
+    "en": "Straight-Arm Cable Pulldown",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "straight-arm-lat-pulldown",
+    "equipment": "多功能綜合訓練機（高滑輪＋直槓/繩索）",
+    "effect": "純粹訓練背闊肌肩伸展功能，不靠肱二頭肌代償，對慢壘揮棒下壓與長傳收鞭非常有幫助。",
+    "setup": "滑輪調到最高點，裝上直槓或雙頭繩。向後退兩步站穩，上半身微前傾約 20–30 度。",
+    "steps": [
+      "雙臂伸直（手肘微彎鎖定），背闊肌提前拉長保持張力。",
+      "吐氣保持手肘角度不變，用腋下往下壓的力量將握把壓到大腿前側。",
+      "頂端夾背停頓 1 秒，再吸氣花 2 秒控制回放到與視線同高。"
+    ],
+    "errorTitle": "常見錯誤：彎曲手肘變成三頭下壓 ＋ 身體猛壓",
+    "errorDetail": "手肘反覆屈伸會變成三頭肌訓練；保持核心收緊、身體角度固定。",
+    "rx": {
+      "rm": "輕至中等重量，專注腋下外側背闊肌收縮感",
+      "setsReps": "3 組 × 10–12 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "下壓 1 秒 → 停 1 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：10–15 kg（依滑輪機倍率）。",
+      "intermediate": "建議強度：18–30 kg，不聳肩不彎肘。"
+    },
+    "alt": "繩索機被佔用時，改做「高位下拉」一組補強。",
+    "video": "直臂下拉 教學 背闊肌",
+    "setupTags": [
+      "滑輪調至最高",
+      "手肘微彎固定"
+    ]
+  },
+  {
+    "id": "preacher-curl",
+    "name": "牧師椅彎舉",
+    "en": "Preacher Curl",
+    "category": "upper-pull",
+    "categoryLabel": "上肢拉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "machine-preacher-curl",
+    "equipment": "坐式牧師椅訓練機",
+    "effect": "固定上臂排除身體晃動借力，提供肱二頭肌穩定且可量化的增肌刺激。",
+    "setup": "調整椅高，讓腋下與上臂後側完全貼平斜墊，不要留空隙。",
+    "steps": [
+      "雙手握緊握把、肩膀下沉，下臂自然放在斜墊前。",
+      "吐氣只動手肘向上彎舉至二頭肌頂峰收縮，手腕保持中立不折腕。",
+      "吸氣花 2–3 秒控制下放至接近伸直（留一點微彎避免關節鎖死拉傷）。"
+    ],
+    "errorTitle": "常見錯誤：底部突然彈起 ＋ 手腕過度內勾",
+    "errorDetail": "底部完全放鬆猛拉對二頭肌遠端肌腱壓力極大；保持慢下不停頓撞墊。",
+    "rx": {
+      "rm": "選一個能控制慢下 2–3 秒、不聳肩借力的重量",
+      "setsReps": "2 組 × 10–12 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "彎舉 1 秒 → 2–3 秒慢下"
+    },
+    "weights": {
+      "beginner": "建議起手：10–15 kg。",
+      "intermediate": "建議強度：20–35 kg。"
+    },
+    "alt": "牧師椅被佔用時，改做「啞鈴鎚式彎舉」或一般坐姿啞鈴彎舉。",
+    "video": "牧師椅彎舉 教學",
+    "setupTags": [
+      "腋下貼平斜墊",
+      "底部留微彎不鎖死"
+    ]
+  },
+  {
+    "id": "assisted-dip",
+    "name": "輔助雙槓撐體",
+    "en": "Assisted Dip",
+    "category": "upper-push",
+    "categoryLabel": "上肢推",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "machine-dips",
+    "equipment": "單雙槓訓練機（輔助配重）",
+    "effect": "上肢推複合動作，強化下胸、三頭肌與前三角。本動作「輔助重量越小＝越進步（減少輔助＝進步）」。",
+    "setup": "選擇輔助重量（配重越大代表機器幫你撐越多）。雙手握穩雙槓把手，膝蓋跪上輔助墊。",
+    "steps": [
+      "手臂伸直撐起、肩膀下沉遠離耳朵，軀幹微前傾約 15 度。",
+      "吸氣花 2 秒控制下放至手肘約 90 度（肩前側感覺拉緊即停，不必過深）。",
+      "吐氣用力推回上方，頂端接近伸直。"
+    ],
+    "errorTitle": "常見錯誤：下放過深傷肩 ＋ 輔助配重記錯方向",
+    "errorDetail": "肩前側若夾擠或刺痛立刻改做過頭三頭伸展或繩索三頭下壓。記錄的是「輔助重量」，減少輔助＝進步（註：若自動建議提示加重，請忽略並手動減少輔助重量）。",
+    "rx": {
+      "rm": "選能標準下放至約 90 度完成 8–12 下的輔助重量（減少輔助＝進步）",
+      "setsReps": "2 組 × 8–12 下",
+      "rest": "組間休息 90 秒",
+      "tempo": "2 秒慢下 → 穩健推起"
+    },
+    "weights": {
+      "beginner": "建議起手（輔助重量）：體重減約 15–25 kg（如 56kg 者可先設輔助 30 kg）。減少輔助＝進步！",
+      "intermediate": "建議強度（輔助重量）：逐步將輔助降至 10–15 kg 以下；達上限 12 下時減少輔助重量。"
+    },
+    "alt": "若單雙槓機被佔用或肩前側不適，立即改做「過頭啞鈴三頭伸展」或滑輪胸推。",
+    "video": "輔助雙槓撐體 教學",
+    "setupTags": [
+      "記錄輔助重量（越少越強）",
+      "下放至手肘約 90°"
+    ]
+  },
+  {
+    "id": "leg-press",
+    "name": "大腿推蹬機",
+    "en": "Leg Press",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "machine-leg-press",
+    "equipment": "大腿推蹬訓練機",
+    "effect": "增肌與半馬下肢肌力主力；全腳掌踩踏、免平衡需求，對右腳踝非常友善且可精準漸進加重。",
+    "setup": "坐穩將下背與臀部完全貼緊椅墊，雙腳踩在踏板中段偏上、與肩同寬，腳尖微朝外。",
+    "steps": [
+      "解開安全鎖扣，雙手握住座椅兩側把手穩定骨盆。",
+      "吸氣花 2 秒緩慢屈膝下放至約 90 度（確保臀部不捲起離墊）。",
+      "吐氣用整個腳掌（特別是腳跟）發力推起，頂端膝蓋保留微彎不鎖死。"
+    ],
+    "errorTitle": "常見錯誤：頂端膝蓋鎖死 ＋ 下背捲離椅墊",
+    "errorDetail": "膝蓋鎖死會讓關節直接吃重量；下背翹離椅墊代表下放太深，壓迫腰椎。",
+    "rx": {
+      "rm": "選一個做 8–12 下有挑戰、且下背全程貼墊的重量",
+      "setsReps": "3 組 × 8–12 下",
+      "rest": "組間休息 90 秒",
+      "tempo": "2 秒慢下 → 有力推起"
+    },
+    "weights": {
+      "beginner": "建議起手：40–60 kg（含座墊阻力，依機台感受調整）。",
+      "intermediate": "建議強度：70–110 kg，與史密斯深蹲同日時不兩者皆衝力竭。"
+    },
+    "alt": "被佔用時改做「保加利亞分腿蹲減重」或「啞鈴深蹲」。",
+    "video": "大腿推蹬機 正確姿勢 教學",
+    "setupTags": [
+      "全腳掌踩踏板中段",
+      "頂端膝蓋微彎不鎖死"
+    ]
+  },
+  {
+    "id": "leg-extension",
+    "name": "大腿伸展機",
+    "en": "Leg Extension",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "machine-leg-extension",
+    "equipment": "大腿伸展機",
+    "effect": "坐姿孤立強化股四頭肌，補足跑步支撐期膝伸展力量；腳踝完全無承重，非常適合腳踝不適日替代。",
+    "setup": "調整椅背讓膝蓋轉軸對齊機器轉軸，圓筒軟墊調整在腳踝上方（小腿下緣）。",
+    "steps": [
+      "雙手抓握兩側把手將臀部固定在椅墊上。",
+      "吐氣穩定踢直雙腿至膝蓋接近伸直，頂端停頓 1 秒擠壓股四頭肌。",
+      "吸氣花 2 秒緩慢放下，避免配重片碰撞。"
+    ],
+    "errorTitle": "常見錯誤：甩重猛踢 ＋ 軟墊壓在腳背上",
+    "errorDetail": "軟墊位置太低會壓迫腳背與腳踝；重量以無膝前側刺痛、可控制離心為準。",
+    "rx": {
+      "rm": "選能停頓頂峰 1 秒、無膝痛完成的重量",
+      "setsReps": "2 組 × 10–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "上踢 1 秒 → 停 1 秒 → 2 秒慢下"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg。",
+      "intermediate": "建議強度：30–50 kg。"
+    },
+    "alt": "被佔用時改做「坐姿腿後彎舉」或「低箱登階」。",
+    "video": "大腿伸展機 教學",
+    "setupTags": [
+      "膝蓋對齊機器轉軸",
+      "軟墊在腳踝上方"
+    ]
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "坐姿腿後彎舉",
+    "en": "Seated Leg Curl",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "半馬",
+      "腳踝友善"
+    ],
+    "model3d": "seated-leg-curl",
+    "equipment": "坐姿腿部彎曲機",
+    "effect": "保護半馬與慢壘衝刺的膕繩肌肌群；坐姿穩定且不壓迫前腳掌與右腳踝。",
+    "setup": "調整椅背讓膝關節對齊機器轉軸，腿後軟墊壓在跟腱上方小腿肚下緣，上方固定墊壓緊大腿。",
+    "steps": [
+      "挺胸坐直、雙手扶穩，雙腿伸直預先拉長大腿後側。",
+      "吐氣腳跟用力往椅下勾曲到底，頂峰停頓 1 秒。",
+      "吸氣花 2 秒控制伸直回放，不要被配重片拉回。"
+    ],
+    "errorTitle": "常見錯誤：骨盆前傾離墊 ＋ 下放太快",
+    "errorDetail": "離心控制才是預防跑步腿後拉傷的關鍵，回放務必放慢。",
+    "rx": {
+      "rm": "選一個能完成 10–15 下且回放穩定的重量",
+      "setsReps": "2 組 × 10–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "勾曲 1 秒 → 停 1 秒 → 2–3 秒慢放"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg。",
+      "intermediate": "建議強度：30–45 kg。"
+    },
+    "alt": "被佔用時改做「單腳 RDL」或「下背伸展」。",
+    "video": "坐姿腿後彎舉 教學",
+    "setupTags": [
+      "膝蓋對齊轉軸",
+      "上方護墊壓穩大腿"
+    ]
+  },
+  {
+    "id": "hip-abduction",
+    "name": "大腿外展機",
+    "en": "Hip Abduction Machine",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "半馬",
+      "增肌",
+      "腳踝友善"
+    ],
+    "model3d": "machine-hip-abduction",
+    "equipment": "大腿外展訓練機",
+    "effect": "加強臀中肌與臀小肌，防止半馬後段骨盆下墜與膝內扣，直接減輕右腳踝壓力。",
+    "setup": "雙腿外側貼住擋墊，調整起始間距至雙腿自然靠攏、坐姿穩定。",
+    "steps": [
+      "背部貼穩椅墊（也可略微前傾增加臀肌感受），核心微收。",
+      "吐氣雙腿同步向外推開至無痛最大幅度，頂端停頓 1 秒。",
+      "吸氣花 2 秒慢速合攏，保持張力不讓配重相撞。"
+    ],
+    "errorTitle": "常見錯誤：用上半身前後晃動借力 ＋ 放回太快",
+    "errorDetail": "動作要穩定有節奏，外展機的重點在側臀持續發力而非堆極大重量。",
+    "rx": {
+      "rm": "選一個做 12–15 下側臀明顯酸脹的重量",
+      "setsReps": "2 組 × 12–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "外推 1 秒 → 停 1 秒 → 2 秒慢合"
+    },
+    "weights": {
+      "beginner": "建議起手：20–30 kg。",
+      "intermediate": "建議強度：35–55 kg。"
+    },
+    "alt": "被佔用時改做「蚌殼式（彈力帶）」。",
+    "video": "大腿外展機 臀中肌 教學",
+    "setupTags": [
+      "雙腿外側靠穩軟墊",
+      "穩定控速不借力"
+    ]
+  },
+  {
+    "id": "smith-squat",
+    "name": "史密斯深蹲",
+    "en": "Smith Machine Squat",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "半馬"
+    ],
+    "model3d": "smith-machine-squat",
+    "equipment": "史密斯訓練機",
+    "effect": "軌道固定、安全性高，比自由啞鈴深蹲更容易安全漸進加重，是下肢增肌主力。",
+    "setup": "先設好安全掛鉤高度於最低蹲姿稍下方。槓鈴扛在上背斜方肌上（不壓頸椎），雙腳可比槓鈴垂直線稍微往前約半個腳掌。",
+    "steps": [
+      "旋轉槓鈴解鎖，雙腳全腳掌踩地、核心收緊，絕對不墊腳尖。",
+      "吸氣花 2 秒控制屁股往後坐蹲至大腿約與地面平行。",
+      "吐氣腳掌用力踩地穩健推起，頂端膝蓋保留微彎不鎖死。"
+    ],
+    "errorTitle": "常見錯誤：腳站太後壓迫前腳掌 ＋ 忘記設安全銷",
+    "errorDetail": "重心過前會讓腳跟離地並加重前腳掌負擔；任何時候都必須先設好安全擋銷。",
+    "rx": {
+      "rm": "選一個做 6–10 下保留 1–2 下餘力、全掌踩穩的重量",
+      "setsReps": "3 組 × 6–10 下",
+      "rest": "組間休息 2 分鐘",
+      "tempo": "2 秒慢蹲 → 穩健站起"
+    },
+    "weights": {
+      "beginner": "建議起手：空槓或兩側各加 5 kg（共約 20–30 kg）。",
+      "intermediate": "建議強度：兩側各加 10–25 kg（依個人控制力漸進）。"
+    },
+    "alt": "史密斯機被佔用時，改做「啞鈴深蹲」或「大腿推蹬機」。",
+    "video": "史密斯深蹲 正確站位 教學",
+    "setupTags": [
+      "務必設定安全掛鉤",
+      "全腳掌踩穩不墊腳"
+    ]
+  },
+  {
+    "id": "back-extension",
+    "name": "下背伸展",
+    "en": "Back Extension",
+    "category": "lower",
+    "categoryLabel": "下肢肌力",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "machine-back-extension",
+    "equipment": "下背訓練機",
+    "effect": "強化豎脊肌、臀大肌與後鏈耐力，支援慢壘打擊旋轉與半馬後段跑步挺拔姿勢。",
+    "setup": "調整椅面與腿部滾墊，確認腰背轉軸對齊機器轉軸，上背靠緊護墊。",
+    "steps": [
+      "雙手輕抓把手或抱胸，腹部微收保護腰椎。",
+      "吐氣用下背與臀部發力將上半身往後推直（到身體呈直線即可，切勿過度後仰）。",
+      "吸氣花 2 秒控制前傾回放至起始角度。"
+    ],
+    "errorTitle": "常見錯誤：過度往後反弓 ＋ 速度太快甩動",
+    "errorDetail": "下背訓練以耐力與穩定控制為主，寧可輕重量慢做，也不要衝大重量傷腰。",
+    "rx": {
+      "rm": "輕至中等重量，隔天腰部不應有刺痛",
+      "setsReps": "2 組 × 12–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "後推 1 秒 → 停 1 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg。",
+      "intermediate": "建議強度：30–45 kg。"
+    },
+    "alt": "被佔用時改做「啞鈴羅馬尼亞硬舉」或「單腳臀橋」。",
+    "video": "下背訓練機 教學",
+    "setupTags": [
+      "轉軸對齊髖腰",
+      "推直不反弓"
+    ]
+  },
+  {
+    "id": "machine-crunch",
+    "name": "機械捲腹",
+    "en": "Machine Crunch",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "weight_reps",
+    "tags": [
+      "增肌",
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "machine-crunch",
+    "equipment": "腹部訓練機",
+    "effect": "讓核心屈曲也能像重訓肌群一樣精準記錄重量並漸進超負荷，免除大量徒手捲腹的無效率感。",
+    "setup": "坐穩將下背靠墊貼合，雙腳勾穩下方踏墊，雙手輕抓肩上把手。",
+    "steps": [
+      "吐氣收緊腹直肌，想像把「肋骨捲向骨盆」帶動上半身向前捲曲。",
+      "最底部短暫停留 1 秒擠壓腹部，不要只用手臂猛往下拉。",
+      "吸氣花 2 秒控制還原，保持腹部微張力。"
+    ],
+    "errorTitle": "常見錯誤：只用雙手拉重量 ＋ 大腿代償抬起",
+    "errorDetail": "這動作要讓脊椎做有控制的「捲曲」，而不是整個人直背往前鞠躬。",
+    "rx": {
+      "rm": "選能完成 10–15 下且腹部明顯有收縮感的重量",
+      "setsReps": "2 組 × 10–15 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "捲腹 1 秒 → 停 1 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：15–25 kg。",
+      "intermediate": "建議強度：30–45 kg。"
+    },
+    "alt": "被佔用時改做「死蟲式」或「側棒式」。",
+    "video": "機械捲腹 教學",
+    "setupTags": [
+      "肋骨捲向骨盆",
+      "手不代償猛拉"
+    ]
+  },
+  {
+    "id": "torso-rotation",
+    "name": "腰部旋轉機",
+    "en": "Torso Rotation Machine",
+    "category": "core-rotation",
+    "categoryLabel": "核心與旋轉",
+    "trackingType": "per_side",
+    "tags": [
+      "慢壘",
+      "腳踝友善"
+    ],
+    "model3d": "selectorized-torso-rotation-machine",
+    "equipment": "腰部旋轉訓練機",
+    "effect": "直接訓練腹斜肌與軀幹旋轉肌群，貼近慢壘打擊與長傳的旋轉方向；嚴格要求輕至中重量與控速。",
+    "setup": "將旋轉椅座轉向左或右起始角（約 45 度），雙膝夾緊前方擋墊鎖住骨盆。",
+    "steps": [
+      "胸口靠穩前方軟墊、雙手抓握把手，放鬆肩膀。",
+      "吐氣用腹斜肌帶動「上半身」轉向正前方至略過中線（絕不做爆發式扭轉）。",
+      "吸氣花 2 秒慢慢轉回起始角；一側完成所有次數後調整方向換邊。"
+    ],
+    "errorTitle": "常見錯誤：重量太重爆發甩動 ＋ 骨盆跟著轉",
+    "errorDetail": "腰椎最怕負重高速扭轉！若腰部任何不適，立刻停止並改做「帕洛夫抗旋轉推舉」。",
+    "rx": {
+      "rm": "僅限輕至中等重量，全程控制速度不甩動",
+      "setsReps": "2 組 × 每邊 10 下",
+      "rest": "組間休息 60 秒",
+      "tempo": "控速轉 1–2 秒 → 2 秒慢回"
+    },
+    "weights": {
+      "beginner": "建議起手：10–15 kg，絕不追大重量。",
+      "intermediate": "建議強度：18–28 kg，全程慢轉無慣性。"
+    },
+    "alt": "被佔用或腰部不適時，直接改做「帕洛夫抗旋轉推舉」或「側棒式」。",
+    "video": "torso rotation machine form",
+    "setupTags": [
+      "輕至中重量控速",
+      "禁止爆發扭轉"
     ]
   }
 ]
