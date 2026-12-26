@@ -1,30 +1,22 @@
 [
   {
-    "id": "hitting",
-    "label": "打擊力量"
+    "id": "upper-push",
+    "label": "上肢推"
   },
   {
-    "id": "throwing",
-    "label": "長傳力量"
+    "id": "upper-pull",
+    "label": "上肢拉"
   },
   {
-    "id": "care",
-    "label": "核心・護肩"
+    "id": "lower",
+    "label": "下肢肌力"
   },
   {
-    "id": "chest",
-    "label": "胸部"
+    "id": "core-rotation",
+    "label": "核心與旋轉"
   },
   {
-    "id": "shoulder",
-    "label": "肩部"
-  },
-  {
-    "id": "back",
-    "label": "背部"
-  },
-  {
-    "id": "arms",
-    "label": "手臂"
+    "id": "run-ankle",
+    "label": "跑步與腳踝穩定"
   }
 ]
