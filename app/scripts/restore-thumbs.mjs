@@ -3,22 +3,32 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const jsonPath = path.join(scriptDir, 'thumbs-base64.json');
+const jsonFiles = [
+  'thumbs-base64-1.json',
+  'thumbs-base64-2.json',
+  'thumbs-base64-3.json',
+];
 const outDir = path.resolve(scriptDir, '..', 'public', '3d-thumbs');
 
-const raw = fs.readFileSync(jsonPath, 'utf8').trim();
-if (!raw) {
-  throw new Error(`thumbs-base64.json is empty: ${jsonPath}`);
-}
+const data = {};
+for (const file of jsonFiles) {
+  const jsonPath = path.join(scriptDir, file);
+  const raw = fs.readFileSync(jsonPath, 'utf8').trim();
+  if (!raw) {
+    throw new Error(`${file} is empty: ${jsonPath}`);
+  }
 
-const data = JSON.parse(raw);
-if (!data || typeof data !== 'object' || Array.isArray(data)) {
-  throw new Error('thumbs-base64.json must be a JSON object mapping filename to base64 string');
+  const chunk = JSON.parse(raw);
+  if (!chunk || typeof chunk !== 'object' || Array.isArray(chunk)) {
+    throw new Error(`${file} must be a JSON object mapping filename to base64 string`);
+  }
+
+  Object.assign(data, chunk);
 }
 
 const entries = Object.entries(data);
 if (entries.length === 0) {
-  throw new Error('thumbs-base64.json contains 0 files');
+  throw new Error('thumbs-base64 files contain 0 files');
 }
 
 fs.rmSync(outDir, { recursive: true, force: true });
