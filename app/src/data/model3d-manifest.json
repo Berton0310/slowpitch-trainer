@@ -1,0 +1,2273 @@
+{
+  "db-rdl": {
+    "id": "db-rdl",
+    "slug": "deficit-dumbbell-romanian-deadlift",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell",
+      "set-64b211cd2053"
+    ],
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.65
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.35
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "back",
+        "label": "Back rounds",
+        "region": "back"
+      },
+      {
+        "id": "squat",
+        "label": "Squatting instead of hinging",
+        "region": "knees"
+      },
+      {
+        "id": "over",
+        "label": "Leaning back at the top",
+        "region": "back"
+      }
+    ],
+    "hasGuides": [
+      "back",
+      "squat",
+      "over"
+    ]
+  },
+  "split-squat": {
+    "id": "split-squat",
+    "slug": "dumbbell-bulgarian-split-squat",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell",
+      "set-f3863c4833b2"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.45
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      },
+      {
+        "name": "Forearms",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "lean",
+        "label": "Torso tips over the front leg",
+        "region": "torso"
+      },
+      {
+        "id": "half",
+        "label": "Back knee stays too high",
+        "region": "knees"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "lean",
+      "half"
+    ]
+  },
+  "db-squat": {
+    "id": "db-squat",
+    "slug": "dumbbell-squat",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.85
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "heels",
+        "label": "Heels come off the floor",
+        "region": "feet"
+      },
+      {
+        "id": "back",
+        "label": "Back rounds",
+        "region": "back"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "heels",
+      "back"
+    ]
+  },
+  "cable-rotation": {
+    "id": "cable-rotation",
+    "slug": "cable-wood-chopper",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-1f44d0f81de2",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Lats",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arms",
+        "label": "Only the arms move",
+        "region": "torso"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "arms",
+      "slouch",
+      "tempo"
+    ]
+  },
+  "lat-pulldown": {
+    "id": "lat-pulldown",
+    "slug": "lat-pulldown",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-8b38d9c629a6",
+      "gym-lat-pulldown",
+      "gym-lat-pulldown-1",
+      "gym-lat-pulldown-2"
+    ],
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.4
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Leaning far back",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Bar stops too high",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ],
+    "hasGuides": [
+      "swing",
+      "half",
+      "shrug"
+    ]
+  },
+  "high-low-chop": {
+    "id": "high-low-chop",
+    "slug": "standing-high-to-low-cable-chop",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-342e14d41aa8",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Lats",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arms",
+        "label": "Only the arms move",
+        "region": "torso"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "arms",
+      "slouch",
+      "tempo"
+    ]
+  },
+  "pallof-press": {
+    "id": "pallof-press",
+    "slug": "cable-pallof-press",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-a0bd4508226e",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "twist",
+        "label": "Trunk gives way to the pull",
+        "region": "torso"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Arms do not straighten",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "twist",
+      "slouch",
+      "half"
+    ]
+  },
+  "cable-ext-rot": {
+    "id": "cable-ext-rot",
+    "slug": "cable-external-rotation",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-0003ea45e21d",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.5
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "away",
+        "label": "Elbow leaves the side",
+        "region": "elbows"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "arms"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "away",
+      "half",
+      "tempo"
+    ]
+  },
+  "face-pull": {
+    "id": "face-pull",
+    "slug": "cable-rope-face-pulls",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-6e04e797db9d",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.8
+      },
+      {
+        "name": "Traps",
+        "share": 0.7
+      },
+      {
+        "name": "Biceps",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "low",
+        "label": "Elbows drop",
+        "region": "elbows"
+      },
+      {
+        "id": "swing",
+        "label": "Leaning back to pull",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ],
+    "hasGuides": [
+      "low",
+      "swing",
+      "shrug"
+    ]
+  },
+  "wrist-forearm": {
+    "id": "wrist-forearm",
+    "slug": "dumbbell-wrist-curl",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "dumbbell",
+      "gym-bench-0"
+    ],
+    "muscles": [
+      {
+        "name": "Forearms",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "wrists"
+      },
+      {
+        "id": "lift",
+        "label": "Forearms lift off the legs",
+        "region": "elbows"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "lift",
+      "tempo"
+    ]
+  },
+  "db-bench-press": {
+    "id": "db-bench-press",
+    "slug": "dumbbell-bench-press",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "dumbbell",
+      "gym-bench-0"
+    ],
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Triceps",
+        "share": 0.6
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "flare",
+        "label": "Elbows flare out",
+        "region": "elbows"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "chest"
+      },
+      {
+        "id": "hips",
+        "label": "Hips come off the bench",
+        "region": "hips"
+      }
+    ],
+    "hasGuides": [
+      "flare",
+      "half",
+      "hips"
+    ]
+  },
+  "cable-fly": {
+    "id": "cable-fly",
+    "slug": "single-arm-cable-fly",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-67e49367e51f",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "bent",
+      "slouch",
+      "tempo"
+    ]
+  },
+  "push-up": {
+    "id": "push-up",
+    "slug": "push-up",
+    "rig": "body-palm-flat-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [],
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.8
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "sag",
+        "label": "Hips sag",
+        "region": "hips"
+      },
+      {
+        "id": "pike",
+        "label": "Hips are too high",
+        "region": "hips"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "sag",
+      "pike",
+      "half"
+    ]
+  },
+  "db-shoulder-press": {
+    "id": "db-shoulder-press",
+    "slug": "dumbbell-seated-overhead-press",
+    "rig": "body-overhead-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "dumbbell",
+      "gym-bench-75"
+    ],
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Arms stop short",
+        "region": "elbows"
+      },
+      {
+        "id": "front",
+        "label": "Weight drifts forward",
+        "region": "arms"
+      }
+    ],
+    "hasGuides": [
+      "arch",
+      "half",
+      "front"
+    ]
+  },
+  "db-lateral-raise": {
+    "id": "db-lateral-raise",
+    "slug": "dumbbell-lateral-raise",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Side Delts",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      },
+      {
+        "id": "high",
+        "label": "Arms go too high",
+        "region": "shoulders"
+      },
+      {
+        "id": "bent",
+        "label": "Elbows bend too much",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "swing",
+      "high",
+      "bent"
+    ]
+  },
+  "db-rear-fly": {
+    "id": "db-rear-fly",
+    "slug": "dumbbell-rear-delt-fly",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a row",
+        "region": "elbows"
+      },
+      {
+        "id": "swing",
+        "label": "Chest swings up",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ],
+    "hasGuides": [
+      "bent",
+      "swing",
+      "shrug"
+    ]
+  },
+  "db-row": {
+    "id": "db-row",
+    "slug": "dumbbell-single-arm-row",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell",
+      "set-3f9c55fc0bda"
+    ],
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "back",
+        "label": "Back rounds",
+        "region": "back"
+      },
+      {
+        "id": "swing",
+        "label": "Body jerks up",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Elbows stop too early",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "back",
+      "swing",
+      "half"
+    ]
+  },
+  "seated-row": {
+    "id": "seated-row",
+    "slug": "machine-seated-cable-row",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-ba75372099a1",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Leaning far back",
+        "region": "back"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ],
+    "hasGuides": [
+      "swing",
+      "slouch",
+      "shrug"
+    ]
+  },
+  "hammer-curl": {
+    "id": "hammer-curl",
+    "slug": "dumbbell-hammer-curl",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 0.9
+      },
+      {
+        "name": "Forearms",
+        "share": 0.8
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      },
+      {
+        "id": "drift",
+        "label": "Elbows drift forward",
+        "region": "elbows"
+      },
+      {
+        "id": "wrists",
+        "label": "Wrists bend back",
+        "region": "wrists"
+      }
+    ],
+    "hasGuides": [
+      "swing",
+      "drift",
+      "wrists"
+    ]
+  },
+  "db-tricep-ext": {
+    "id": "db-tricep-ext",
+    "slug": "dumbbell-seated-overhead-tricep-extension",
+    "rig": "body-overhead-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "goblet-dumbbell",
+      "gym-bench-75"
+    ],
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "wide",
+        "label": "Elbows flare out",
+        "region": "elbows"
+      },
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Arms do not straighten",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "wide",
+      "arch",
+      "half"
+    ]
+  },
+  "dead-bug": {
+    "id": "dead-bug",
+    "slug": "dead-bug",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-bb3a770fa26f"
+    ],
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Hip Flexors",
+        "share": 0.5
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.2
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arch",
+        "label": "Lower back lifts off the floor",
+        "region": "back"
+      },
+      {
+        "id": "neck",
+        "label": "Chin is pulled to the chest",
+        "region": "neck"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "arch",
+      "neck",
+      "tempo"
+    ]
+  },
+  "lateral-lunge": {
+    "id": "lateral-lunge",
+    "slug": "dumbbell-lateral-lunge",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "goblet-dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Adductors",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Quads",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "back",
+        "label": "Back rounds",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Not deep enough",
+        "region": "hips"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "back",
+      "half"
+    ]
+  },
+  "seated-calf-raise": {
+    "id": "seated-calf-raise",
+    "slug": "machine-seated-calf-raise",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-cf3950235519"
+    ],
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Heels rise only half of the way",
+        "region": "feet"
+      },
+      {
+        "id": "soft",
+        "label": "Body rocks forward",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "soft",
+      "tempo"
+    ]
+  },
+  "standing-calf-raise": {
+    "id": "standing-calf-raise",
+    "slug": "single-leg-standing-calf-raise",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-e24079f3e5f5"
+    ],
+    "muscles": [
+      {
+        "name": "Calves",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Heels rise only half of the way",
+        "region": "feet"
+      },
+      {
+        "id": "soft",
+        "label": "Body rocks forward",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "soft",
+      "tempo"
+    ]
+  },
+  "single-leg-rdl": {
+    "id": "single-leg-rdl",
+    "slug": "single-leg-dumbbell-romanian-deadlift",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell"
+    ],
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.65
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.35
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.3
+      },
+      {
+        "name": "Abductors",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "back",
+        "label": "Back rounds",
+        "region": "back"
+      },
+      {
+        "id": "squat",
+        "label": "Squatting instead of hinging",
+        "region": "knees"
+      },
+      {
+        "id": "over",
+        "label": "Leaning back at the top",
+        "region": "back"
+      }
+    ],
+    "hasGuides": [
+      "back",
+      "squat",
+      "over"
+    ]
+  },
+  "step-up": {
+    "id": "step-up",
+    "slug": "dumbbell-step-up-low",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "dumbbell",
+      "set-a4aae00faa10"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.45
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "lean",
+        "label": "Leaning over to push off",
+        "region": "torso"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "lean",
+      "slouch"
+    ]
+  },
+  "single-leg-glute-bridge": {
+    "id": "single-leg-glute-bridge",
+    "slug": "single-leg-glute-bridge",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-79dfbecc5446"
+    ],
+    "muscles": [
+      {
+        "name": "Glutes",
+        "share": 1
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.8
+      },
+      {
+        "name": "Core",
+        "share": 0.4
+      },
+      {
+        "name": "Abductors",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Hips stop too low",
+        "region": "hips"
+      },
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "arch",
+      "tempo"
+    ]
+  },
+  "clamshell": {
+    "id": "clamshell",
+    "slug": "banded-clamshell",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-95f1b64c7196"
+    ],
+    "muscles": [
+      {
+        "name": "Abductors",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.9
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Legs open only halfway",
+        "region": "knees"
+      },
+      {
+        "id": "roll",
+        "label": "Hips roll back",
+        "region": "hips"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "roll",
+      "tempo"
+    ]
+  },
+  "side-plank": {
+    "id": "side-plank",
+    "slug": "elbow-side-plank",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-46c0135eb14b"
+    ],
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.9
+      },
+      {
+        "name": "Glutes",
+        "share": 0.4
+      },
+      {
+        "name": "Abductors",
+        "share": 0.5
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "sag",
+        "label": "Hips drop",
+        "region": "hips"
+      },
+      {
+        "id": "roll",
+        "label": "Chest rolls forward",
+        "region": "torso"
+      },
+      {
+        "id": "neck",
+        "label": "Head drops forward",
+        "region": "neck"
+      }
+    ],
+    "hasGuides": [
+      "sag",
+      "roll",
+      "neck"
+    ]
+  },
+  "tibialis-raise": {
+    "id": "tibialis-raise",
+    "slug": "tibialis-raise",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": false,
+    "equipment": [
+      "set-ed6a3d95af25"
+    ],
+    "muscles": [
+      {
+        "name": "Tibialis",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Toes lift only half of the way",
+        "region": "feet"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "tempo"
+    ]
+  },
+  "pec-deck-fly": {
+    "id": "pec-deck-fly",
+    "slug": "machine-pec-fly",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-53ae595396fc",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Chest",
+        "share": 1
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "bent",
+      "slouch",
+      "tempo"
+    ]
+  },
+  "machine-shoulder-press": {
+    "id": "machine-shoulder-press",
+    "slug": "selectorized-overhead-press-machine",
+    "rig": "body-overhead-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-e40898b1a96a",
+      "gym-shoulder-press",
+      "gym-shoulder-press-1",
+      "gym-shoulder-press-2",
+      "gym-shoulder-press-3"
+    ],
+    "muscles": [
+      {
+        "name": "Front Delts",
+        "share": 1
+      },
+      {
+        "name": "Side Delts",
+        "share": 0.7
+      },
+      {
+        "name": "Triceps",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arch",
+        "label": "Lower back arches",
+        "region": "back"
+      },
+      {
+        "id": "half",
+        "label": "Arms stop short",
+        "region": "elbows"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "arch",
+      "half",
+      "tempo"
+    ]
+  },
+  "reverse-pec-deck": {
+    "id": "reverse-pec-deck",
+    "slug": "reverse-pec-deck",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-4020dd4be86c",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Rear Delts",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.7
+      },
+      {
+        "name": "Traps",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend into a press",
+        "region": "elbows"
+      },
+      {
+        "id": "far",
+        "label": "Arms go too far back",
+        "region": "shoulders"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "bent",
+      "far",
+      "tempo"
+    ]
+  },
+  "assisted-pull-up": {
+    "id": "assisted-pull-up",
+    "slug": "machine-assisted-pull-up",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-2a3cce69d9d3",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Upper Back",
+        "share": 0.8
+      },
+      {
+        "name": "Biceps",
+        "share": 0.7
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.4
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      },
+      {
+        "name": "Traps",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Chin stays below the bar",
+        "region": "elbows"
+      },
+      {
+        "id": "neck",
+        "label": "Chin reaches for the bar",
+        "region": "neck"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "neck",
+      "tempo"
+    ]
+  },
+  "chest-supported-row": {
+    "id": "chest-supported-row",
+    "slug": "machine-neutral-row",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "gym-iso-row",
+      "gym-iso-row-1",
+      "gym-iso-row-2"
+    ],
+    "muscles": [
+      {
+        "name": "Upper Back",
+        "share": 1
+      },
+      {
+        "name": "Lats",
+        "share": 0.9
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.6
+      },
+      {
+        "name": "Biceps",
+        "share": 0.6
+      },
+      {
+        "name": "Traps",
+        "share": 0.5
+      },
+      {
+        "name": "Lower Back",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Elbows stop too early",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "slouch",
+      "shrug"
+    ]
+  },
+  "straight-arm-pulldown": {
+    "id": "straight-arm-pulldown",
+    "slug": "straight-arm-lat-pulldown",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-41f31f28a609",
+      "gym-cable-column",
+      "gym-cable-column-3",
+      "gym-cable-column-1",
+      "gym-cable-column-2"
+    ],
+    "muscles": [
+      {
+        "name": "Lats",
+        "share": 1
+      },
+      {
+        "name": "Triceps",
+        "share": 0.4
+      },
+      {
+        "name": "Chest",
+        "share": 0.3
+      },
+      {
+        "name": "Rear Delts",
+        "share": 0.3
+      },
+      {
+        "name": "Core",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "bent",
+        "label": "Elbows bend, it becomes a pushdown",
+        "region": "elbows"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "swing",
+        "label": "Body swings to help",
+        "region": "back"
+      }
+    ],
+    "hasGuides": [
+      "bent",
+      "slouch",
+      "swing"
+    ]
+  },
+  "preacher-curl": {
+    "id": "preacher-curl",
+    "slug": "machine-preacher-curl",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-3f7ac65eb246",
+      "gym-biceps-curl",
+      "gym-biceps-curl-1",
+      "gym-biceps-curl-2"
+    ],
+    "muscles": [
+      {
+        "name": "Biceps",
+        "share": 1
+      },
+      {
+        "name": "Forearms",
+        "share": 0.5
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "shrug",
+      "tempo"
+    ]
+  },
+  "assisted-dip": {
+    "id": "assisted-dip",
+    "slug": "machine-dips",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-fc06412132f2",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Triceps",
+        "share": 1
+      },
+      {
+        "name": "Chest",
+        "share": 0.7
+      },
+      {
+        "name": "Front Delts",
+        "share": 0.5
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "elbows"
+      },
+      {
+        "id": "shrug",
+        "label": "Shoulders creep up to the ears",
+        "region": "shoulders"
+      },
+      {
+        "id": "flare",
+        "label": "Elbows flare out",
+        "region": "elbows"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "shrug",
+      "flare"
+    ]
+  },
+  "leg-press": {
+    "id": "leg-press",
+    "slug": "machine-leg-press",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-141a082f98d3",
+      "gym-leg-press-45",
+      "gym-leg-press-45-1"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.35
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way down",
+        "region": "knees"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "half"
+    ]
+  },
+  "leg-extension": {
+    "id": "leg-extension",
+    "slug": "machine-leg-extension",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-b907a9810e01",
+      "gym-leg-extension",
+      "gym-leg-extension-1",
+      "gym-leg-extension-2"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Knees do not straighten",
+        "region": "knees"
+      },
+      {
+        "id": "lift",
+        "label": "Back leaves the pad",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "lift",
+      "tempo"
+    ]
+  },
+  "seated-leg-curl": {
+    "id": "seated-leg-curl",
+    "slug": "seated-leg-curl",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-579835869ddb",
+      "gym-seated-leg-curl",
+      "gym-seated-leg-curl-1",
+      "gym-seated-leg-curl-2"
+    ],
+    "muscles": [
+      {
+        "name": "Hamstrings",
+        "share": 1
+      },
+      {
+        "name": "Calves",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "knees"
+      },
+      {
+        "id": "lean",
+        "label": "Body leans forward to help",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "lean",
+      "tempo"
+    ]
+  },
+  "hip-abduction": {
+    "id": "hip-abduction",
+    "slug": "machine-hip-abduction",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-62c77be1c2a1",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Abductors",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.8
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "half",
+        "label": "Legs open only halfway",
+        "region": "knees"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "half",
+      "slouch",
+      "tempo"
+    ]
+  },
+  "smith-squat": {
+    "id": "smith-squat",
+    "slug": "smith-machine-squat",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-d71447dec0e3",
+      "gym-smith-machine",
+      "gym-smith-machine-1",
+      "gym-smith-machine-2"
+    ],
+    "muscles": [
+      {
+        "name": "Quads",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.85
+      },
+      {
+        "name": "Adductors",
+        "share": 0.4
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "knees",
+        "label": "Knees cave in",
+        "region": "knees"
+      },
+      {
+        "id": "lean",
+        "label": "Chest falls forward",
+        "region": "torso"
+      },
+      {
+        "id": "half",
+        "label": "Squat is too shallow",
+        "region": "hips"
+      }
+    ],
+    "hasGuides": [
+      "knees",
+      "lean",
+      "half"
+    ]
+  },
+  "back-extension": {
+    "id": "back-extension",
+    "slug": "machine-back-extension",
+    "rig": "body-palm-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-81b3ebc64c79",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Lower Back",
+        "share": 1
+      },
+      {
+        "name": "Glutes",
+        "share": 0.6
+      },
+      {
+        "name": "Hamstrings",
+        "share": 0.4
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "over",
+        "label": "Going up too far",
+        "region": "back"
+      },
+      {
+        "id": "neck",
+        "label": "Head is thrown back",
+        "region": "neck"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "over",
+      "neck",
+      "tempo"
+    ]
+  },
+  "machine-crunch": {
+    "id": "machine-crunch",
+    "slug": "machine-crunch",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-71f5db9d1246",
+      "gym-ab-crunch",
+      "gym-ab-crunch-1",
+      "gym-ab-crunch-2",
+      "gym-ab-crunch-3"
+    ],
+    "muscles": [
+      {
+        "name": "Core",
+        "share": 1
+      },
+      {
+        "name": "Obliques",
+        "share": 0.3
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "neck",
+        "label": "Pulling on the neck",
+        "region": "neck"
+      },
+      {
+        "id": "half",
+        "label": "Only half of the way",
+        "region": "torso"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "neck",
+      "half",
+      "tempo"
+    ]
+  },
+  "torso-rotation": {
+    "id": "torso-rotation",
+    "slug": "selectorized-torso-rotation-machine",
+    "rig": "body-grip-male",
+    "fps": 30,
+    "hasGym3d": true,
+    "equipment": [
+      "set-35162d314553",
+      "gym-cable-column",
+      "gym-cable-column-1"
+    ],
+    "muscles": [
+      {
+        "name": "Obliques",
+        "share": 1
+      },
+      {
+        "name": "Core",
+        "share": 0.7
+      }
+    ],
+    "mistakes": [
+      {
+        "id": "arms",
+        "label": "Only the arms move",
+        "region": "torso"
+      },
+      {
+        "id": "slouch",
+        "label": "Upper back slouches",
+        "region": "back"
+      },
+      {
+        "id": "tempo",
+        "label": "Rushing the reps",
+        "region": "torso"
+      }
+    ],
+    "hasGuides": [
+      "arms",
+      "slouch",
+      "tempo"
+    ]
+  }
+}
