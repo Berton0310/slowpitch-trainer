@@ -7,6 +7,10 @@ const jsonFiles = [
   'thumbs-base64-1.json',
   'thumbs-base64-2.json',
   'thumbs-base64-3.json',
+  'thumbs-base64-4.json',
+  'thumbs-base64-5.json',
+  'thumbs-base64-6.json',
+  'thumbs-base64-7.json',
 ];
 const outDir = path.resolve(scriptDir, '..', 'public', '3d-thumbs');
 
