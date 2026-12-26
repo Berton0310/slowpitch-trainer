@@ -39,9 +39,35 @@ const ICONS: Record<string, ReactNode> = {
       <path d="m10.948 21l1.13-3.41c.404-1.215.606-1.823.304-2.244c-.301-.42-.94-.42-2.215-.42H8.933m0 0H7.925c-.948 0-1.423 0-1.725-.373c-.302-.374-.216-.793-.043-1.633c.29-1.406.872-3.153 1.935-4.341c.294-.328.44-.492.763-.56s.581.05 1.097.286l1.862.85l.783.358c.92.42 1.38.63 1.865.608s.924-.275 1.802-.779L18 8.345m-9.067 6.58c.241-1.315 1.155-4.312 2.88-5.77" />
     </>
   ),
+  // 腳踝穩定（盾牌＋曲線）
+  dayAnkle: (
+    <>
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
+  // 半馬跑步輔助（跑步）
+  dayHalfMarathon: (
+    <>
+      <circle cx="15" cy="5" r="2" />
+      <path d="M4 17l4-1 2.5-5L13 9l4 2 2 1" />
+      <path d="M10.5 11L9 16l4 2v4" />
+      <path d="M7 13l2-3.5 4-0.5" />
+    </>
+  ),
+};
+
+const ICON_ALIAS: Record<string, string> = {
+  dayPush: 'dayC',
+  dayPull: 'dayE',
+  dayLegCore: 'dayF',
+  daySoftball: 'dayA',
+  dayHalfMarathon: 'dayHalfMarathon',
+  dayAnkle: 'dayAnkle',
 };
 
 export default function ProgramIcon({ id, size = 20 }: { id: string; size?: number }) {
+  const key = ICON_ALIAS[id] ?? id;
   return (
     <svg
       width={size}
@@ -54,7 +80,7 @@ export default function ProgramIcon({ id, size = 20 }: { id: string; size?: numb
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      {ICONS[id] ?? ICONS.dayA}
+      {ICONS[key] ?? ICONS.dayA}
     </svg>
   );
 }
