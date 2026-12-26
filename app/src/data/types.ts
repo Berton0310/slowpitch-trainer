@@ -135,7 +135,6 @@ export interface Site {
   rxLabels: Record<keyof Exercise['rx'], string>;
   levelLabels: Record<WeightLevel, string>;
   videoLinkLabel: string;
-  videoNote: string;
   warmupBadge: string;
   glossaryBadge: string;
   scheduleNotes: ScheduleNote[];
