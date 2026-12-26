@@ -29,7 +29,7 @@
 
 ### site.json 內容
 
-`title`（頁面 `<h1>`）、`equipPill`（館內器材摘要）、`tabLabels`（全部動作／分類／一週 2 練課表）、`sectionLabels`（教學卡各區塊標題）、`rxLabels`（重量怎麼選／組數 × 次數…）、`levelLabels`（健身新手／有重訓經驗）、`videoLinkLabel`、`videoNote`、`warmupBadge`、`glossaryBadge`、`scheduleNotes`（課表頁底「排程與場館提醒」等三段；原 HTML 的 `<strong>` 以 `{ "text": "…", "bold": true }` 分段表示，HTML 換行縮排的空白已依瀏覽器規則合併）。
+`title`（頁面 `<h1>`）、`equipPill`（館內器材摘要）、`tabLabels`（全部動作／分類／一週 2 練課表）、`sectionLabels`（教學卡各區塊標題）、`rxLabels`（重量怎麼選／組數 × 次數…）、`levelLabels`（健身新手／有重訓經驗）、`videoLinkLabel`、`warmupBadge`、`glossaryBadge`、`scheduleNotes`（課表頁底「排程與場館提醒」等三段；原 HTML 的 `<strong>` 以 `{ "text": "…", "bold": true }` 分段表示，HTML 換行縮排的空白已依瀏覽器規則合併）。
 
 ## 刻意沒抽的欄位
 
@@ -52,8 +52,7 @@
 
 ## 需要接手者注意
 
-1. `site.json` 有兩段內容仍提到舊動畫，**依規則沒改**，新版上線前要由人決定怎麼改寫：
+1. `site.json` 有一段內容仍提到舊動畫，**依規則沒改**，新版上線前要由人決定怎麼改寫：
    - `sectionLabels.error`：「⚠️ 常見錯誤（按動畫下方「❌ 常見錯誤」可看錯誤動作）」
-   - `videoNote`：「動畫是簡化的示意圖……」
 2. 分類名稱與 `docs/plan-app.md` 不同：舊版是「打擊力量／長傳力量／核心・護肩」，計畫書寫「打擊力量／傳球與擺臂／核心與護肩」。這裡照舊版（已和使用者對過）；是否改名請使用者決定。
 3. 舊版部分文字曾用 `innerHTML` 渲染（`errorTitle`／`errorDetail`／`steps`）；已檢查這些字串都不含 HTML 標籤，可直接當純文字顯示。
