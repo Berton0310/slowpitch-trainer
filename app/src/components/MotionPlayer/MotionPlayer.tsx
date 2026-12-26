@@ -13,11 +13,33 @@ interface Props {
   /** 動作 id，也是 public/motion/<id>/ 的資料夾名 */
   id: string;
   name: string;
+  equipment?: string;
+  categoryLabel?: string;
 }
 
 /** 換動作時請帶 key={id}，讓播放狀態重來。 */
-export default function MotionPlayer({ id, name }: Props) {
+export default function MotionPlayer({ id, name, equipment, categoryLabel }: Props) {
+  const hasRig = Boolean(rigs[id]);
   const state = useTimeline(id);
+
+  // 新動作尚無 2D rig（Phase 3 將接入 3D 舞台）：約 120px 深色解剖藍圖卡（剪影 + 分類/器材 + 3D·Phase 3 藥丸）
+  if (!hasRig) {
+    return (
+      <div className="player">
+        <div className="player-blueprint">
+          <div className="blueprint-art" aria-hidden="true">
+            <ExerciseArt id={id} />
+          </div>
+          <div className="blueprint-info">
+            <strong>{name}</strong>
+            {categoryLabel && <span className="blueprint-meta">肌群／分類：{categoryLabel}</span>}
+            {equipment && <span className="blueprint-meta">器材：{equipment}</span>}
+          </div>
+          <span className="blueprint-pill">3D · Phase 3</span>
+        </div>
+      </div>
+    );
+  }
 
   if (state.status === 'loading') {
     return (
