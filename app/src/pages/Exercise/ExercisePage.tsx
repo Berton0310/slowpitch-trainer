@@ -228,7 +228,6 @@ export default function ExercisePage() {
         </svg>
         看真人示範（YouTube）
       </a>
-      <p className="video-note">{site.videoNote}</p>
 
       <footer className="ex-credit-foot">
         <Link to="/records#licenses">3D 模型與動作授權聲明（MIT · 含器材授權）</Link>
