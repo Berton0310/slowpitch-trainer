@@ -6,3 +6,7 @@ __pycache__/
 
 # Blender 算圖輸出（約 190 MB），可用 motion-pipeline/blender/render.py 重新產生
 motion-pipeline/blender/out/
+
+# CI 生成物：build 時從上游抓取 3D 資產與還原 webp 縮圖
+app/public/3d/
+app/public/3d-thumbs/
