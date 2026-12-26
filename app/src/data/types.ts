@@ -1,33 +1,44 @@
-// Types for app/src/data/*.json (extracted from the legacy index.html; see README.md).
+// Types for app/src/data/*.json (Platework v2 Phase 2).
 
-export type CategoryId = 'hitting' | 'throwing' | 'care' | 'chest' | 'shoulder' | 'back' | 'arms';
+export type CategoryId = 'upper-push' | 'upper-pull' | 'lower' | 'core-rotation' | 'run-ankle';
+
+export type ExerciseTag = '增肌' | '半馬' | '慢壘' | '腳踝友善' | '前腳掌注意';
 
 /** categories.json */
 export interface Category {
   id: CategoryId;
-  /** e.g. 「打擊力量」「長傳力量」「核心・護肩」 */
+  /** e.g. 「上肢推」「上肢拉」「下肢肌力」 */
   label: string;
 }
 
 export type WeightLevel = 'beginner' | 'intermediate';
 
-/** exercises.json — one entry per exercise (24). */
+/** 記錄欄位型別：重量×次數 / 徒手次數 / 計時 / 單邊 */
+export type TrackingType = 'weight_reps' | 'reps' | 'time' | 'per_side';
+
+/** exercises.json — one entry per exercise (46). */
 export interface Exercise {
-  /** Also the folder name under public/motion/<id>/ */
+  /** Also the folder name under public/motion/<id>/ (for legacy rigged exercises) */
   id: string;
   name: string;
   en: string;
   category: CategoryId;
   /** Same text as the matching Category.label. */
   categoryLabel: string;
+  /** Tracking input shape for workout logging. */
+  trackingType: TrackingType;
+  /** Target and safety tags (增肌/半馬/慢壘/腳踝友善/前腳掌注意). */
+  tags: ExerciseTag[];
+  /** TalktoFit 3D Exercises catalog slug for Phase 3. */
+  model3d: string;
   equipment: string;
-  /** 對慢壘有什麼幫助 */
+  /** 這個動作練什麼、有什麼幫助 */
   effect: string;
   /** 器材怎麼調 */
   setup: string;
   /** 3 步驟正確做法 */
   steps: string[];
-  /** 常見錯誤 title (bold in the old UI) */
+  /** 常見錯誤 title */
   errorTitle: string;
   /** 常見錯誤 detail, shown right after errorTitle */
   errorDetail: string;
@@ -44,39 +55,42 @@ export interface Exercise {
   weights: Record<WeightLevel, string>;
   /** 器材被佔用或沒有時，改做這個 */
   alt: string;
-  /** YouTube search keywords (old UI linked to youtube.com/results?search_query=<video>). */
+  /** YouTube search keywords. */
   video: string;
   /** Label of the dashed motion path in the old animation. Absent for some exercises. */
   pathLabel?: string;
-  /** Equipment-setup hints, text only (old tags' anchor/offset coordinates dropped). Empty array if none. */
+  /** Equipment-setup hints, text only. Empty array if none. */
   setupTags: string[];
 }
 
-/** schedule.json — Day A / Day B. */
+/** schedule.json */
 export interface ScheduleItem {
   /** References Exercise.id */
   exId: string;
-  /** e.g. 「1. 旋轉爆發（繩索機）」 */
+  /** e.g. 「1. 下肢主力（史密斯機）」 */
   order: string;
-  /** Sets × reps note, e.g. 「3 組 × 每邊 5 下（每下全速，休 90 秒）」 */
+  /** Sets × reps note, e.g. 「3 組 × 8–10 下（休 90 秒）」 */
   note: string;
 }
 
-/** 課表分組：慢壘專項／部位分化 */
-export type ScheduleGroup = 'sport' | 'split';
+/** 課表分組：基礎增肌／半馬與保護／專項訓練 */
+export type ScheduleGroup = 'base' | 'run-protect' | 'sport';
 
 export interface ScheduleDay {
-  /** 'dayA' .. 'dayF' */
   id: string;
   group: ScheduleGroup;
-  /** 1 字徽章（顯示在課表主卡左側方塊）：打／傳／胸／背／肩／腿 */
+  /** 1 字徽章：推／拉／腿／壘／跑／踝 */
   glyph: string;
-  /** 選擇器卡片短名：打擊／長傳／胸＋三頭／背＋二頭／肩＋核心／腿＋核心 */
+  /** 選擇器卡片短名 */
   shortName: string;
   badge: string;
   title: string;
   subtitle: string;
   duration: string;
+  /** 每週建議頻率 */
+  frequency: string;
+  /** 防衝突與安全提示 */
+  caution: string;
   /** 選用：不再綁定固定星期 */
   weekday?: number;
   items: ScheduleItem[];
@@ -107,31 +121,23 @@ export interface ScheduleNote {
 
 /** site.json — page-level texts that sit outside the data arrays. */
 export interface Site {
-  /** Old page <h1> */
   title: string;
-  /** Old header pill: venue equipment summary */
   equipPill: string;
-  /** Old nav tab labels; keys are 'all' | 'schedule' | CategoryId */
   tabLabels: Record<'all' | 'schedule' | CategoryId, string>;
-  /** Headings of the coaching-card sections */
   sectionLabels: {
     effect: string;
     setup: string;
     steps: string;
-    /** NOTE: contains a hint about the old 2D UI button (「按動畫下方…」); needs rewording for the new app. */
     error: string;
     alt: string;
     weights: string;
   };
-  /** Labels for Exercise.rx fields */
   rxLabels: Record<keyof Exercise['rx'], string>;
   levelLabels: Record<WeightLevel, string>;
   videoLinkLabel: string;
-  /** NOTE: says 「動畫」 (old 2D animation); needs rewording for the new video-based app. */
   videoNote: string;
   warmupBadge: string;
   glossaryBadge: string;
   scheduleNotes: ScheduleNote[];
-  /** 通常打球的日子（1＝週一 … 7＝週日），週曆上標「賽」 */
   gameDays: number[];
 }
